@@ -358,16 +358,6 @@ __RAM_CODE void PendSV_Handler(void)
 }
 #endif // ((ADV_EVENT_NOT_RUN_XIP ==1) || (CONN_EVENT_NOT_RUN_XIP == 0) || (CONN_EVENT_NOT_RUN_XIP == 1))
 
-#if (CONFIG_BT_WAKEUP_VIA_GPIO)
-void gpio_intr_callback(uint64_t intr_sta)
-{
-    uint32_t value  = ((*(volatile uint32_t *)(0x53022044)));
-
-    value          |= 1 << 14;
-    ((*(volatile uint32_t *)(0x53022044))) = value;
-}
-#endif
-
 #if (CONN_EVENT_NOT_RUN_XIP == 3)
 
 #define     	__write_hw_reg32(reg,val)  ((*reg) = (val))

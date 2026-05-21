@@ -485,24 +485,34 @@
               <FilePath>..\app\src\battery_voltage.h</FilePath>
             </File>
             <File>
-              <FileName>temperature.c</FileName>
+              <FileName>key_interrupt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\app\src\temperature.c</FilePath>
+              <FilePath>..\app\src\key_interrupt.c</FilePath>
             </File>
             <File>
-              <FileName>temperature.h</FileName>
+              <FileName>key_interrupt.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\app\src\temperature.h</FilePath>
+              <FilePath>..\app\src\key_interrupt.h</FilePath>
             </File>
             <File>
-              <FileName>breathing_light.c</FileName>
+              <FileName>motor_driver.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\app\src\breathing_light.c</FilePath>
+              <FilePath>..\app\src\motor_driver.c</FilePath>
             </File>
             <File>
-              <FileName>breathing_light.h</FileName>
+              <FileName>motor_driver.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\app\src\breathing_light.h</FilePath>
+              <FilePath>..\app\src\motor_driver.h</FilePath>
+            </File>
+            <File>
+              <FileName>rgb_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\src\rgb_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>rgb_led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\app\src\rgb_led.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -1192,24 +1202,34 @@
               <FilePath>..\app\src\battery_voltage.h</FilePath>
             </File>
             <File>
-              <FileName>temperature.c</FileName>
+              <FileName>key_interrupt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\app\src\temperature.c</FilePath>
+              <FilePath>..\app\src\key_interrupt.c</FilePath>
             </File>
             <File>
-              <FileName>temperature.h</FileName>
+              <FileName>key_interrupt.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\app\src\temperature.h</FilePath>
+              <FilePath>..\app\src\key_interrupt.h</FilePath>
             </File>
             <File>
-              <FileName>breathing_light.c</FileName>
+              <FileName>motor_driver.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\app\src\breathing_light.c</FilePath>
+              <FilePath>..\app\src\motor_driver.c</FilePath>
             </File>
             <File>
-              <FileName>breathing_light.h</FileName>
+              <FileName>motor_driver.h</FileName>
               <FileType>5</FileType>
-              <FilePath>..\app\src\breathing_light.h</FilePath>
+              <FilePath>..\app\src\motor_driver.h</FilePath>
+            </File>
+            <File>
+              <FileName>rgb_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\src\rgb_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>rgb_led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\app\src\rgb_led.h</FilePath>
             </File>
           </Files>
         </Group>

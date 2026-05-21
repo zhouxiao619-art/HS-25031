@@ -14,12 +14,13 @@
 #include "usr_server.h"
 //#include "battery_voltage.h"
 #include "app_business.h"
-#include "breathing_light.h"
 #include "app_task.h"
 #include "co_utils.h"
 #include "gatt.h"
 #include "xc_drv_systick.h"
 #include "scheduler.h"  // 任务调度系统，用于获取系统时钟
+#include "motor_driver.h"
+#include "rgb_led.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -249,17 +250,16 @@ static void ble_apply_mode(uint8_t mode)
     g_current_mode = mode;
     switch (mode) {
     case BLE_MODE_OFF:
-        breathing_light_set_mode(BREATHING_MODE_OFF);
+        motor_set_mode(MOTOR_MODE_STANDBY);
+        rgb_led_set_effect(RGB_EFFECT_WHITE_SOLID);
         break;
     case BLE_MODE_BREATH:
-        /* CMD1=1：1s 亮/1s 灭 闪烁（update 周期 50ms，半周期 20 tick） */
-        breathing_light_set_blink_half_period_ticks(20);
-        breathing_light_set_mode(BREATHING_MODE_BLINK);
+        motor_set_mode(MOTOR_MODE_ALT_1S);
+        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_BLUE);
         break;
     case BLE_MODE_ON:
-        /* CMD1=2：0.5s 亮/0.5s 灭 闪烁（半周期 10 tick） */
-        breathing_light_set_blink_half_period_ticks(10);
-        breathing_light_set_mode(BREATHING_MODE_BLINK);
+        motor_set_mode(MOTOR_MODE_ALT_500MS);
+        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_PINK);
         break;
     default:
         break;
@@ -318,6 +318,11 @@ int ble_mac_pair_send(void)
 }
 
 int ble_mac_pair_reply_to_host_req(void)
+{
+    return ble_mac_pair_send_ex(true);
+}
+
+int ble_mac_pair_uplink_direct(void)
 {
     return ble_mac_pair_send_ex(true);
 }

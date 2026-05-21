@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 11:41:51 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 16:07:43 2026
 ;VERSION 0.2
 ;FILE aes.o
 __asm___5_aes_c____REV16 <= USED 0
@@ -14,6 +14,7 @@ app_batt_send_lvl <= USED 0
 __asm___14_app_business_c_83868257____REV16 <= USED 0
 __asm___14_app_business_c_83868257____REVSH <= USED 0
 ble_periodic_upload_send <= USED 0
+business_task_ble_periodic_upload <= USED 0
 ;FILE app_sec.o
 __asm___9_app_sec_c_9f4819f3____REV16 <= USED 0
 __asm___9_app_sec_c_9f4819f3____REVSH <= USED 0
@@ -45,15 +46,23 @@ ble_mode_report_uplink <= USED 0
 ble_pack_battery <= USED 0
 ble_report_all_device_status <= USED 0
 ble_send_data_to_app <= USED 0
-;FILE breathing_light.o
-__asm___17_breathing_light_c_led_set____REV16 <= USED 0
-__asm___17_breathing_light_c_led_set____REVSH <= USED 0
-breathing_light_get_mode <= USED 0
-breathing_light_set_period <= USED 0
+;FILE key_interrupt.o
+Key_Int_Reset <= USED 0
+__asm___15_key_interrupt_c_3cb9a2fb____REV16 <= USED 0
+__asm___15_key_interrupt_c_3cb9a2fb____REVSH <= USED 0
+;FILE motor_driver.o
+__asm___14_motor_driver_c_0a34c51d____REV16 <= USED 0
+__asm___14_motor_driver_c_0a34c51d____REVSH <= USED 0
+motor_get_mode <= USED 0
 ;FILE nvds.o
 __asm___6_nvds_c_4f985c9b____REV16 <= USED 0
 __asm___6_nvds_c_4f985c9b____REVSH <= USED 0
 nvds_lock <= USED 0
+;FILE rgb_led.o
+__asm___9_rgb_led_c_226ef8dd____REV16 <= USED 0
+__asm___9_rgb_led_c_226ef8dd____REVSH <= USED 0
+rgb_led_get_effect <= USED 0
+rgb_led_set_solid_color <= USED 0
 ;FILE ringbuffer.o
 ring_buffer_create <= USED 0
 ring_buffer_dequeue <= USED 0
@@ -84,12 +93,6 @@ xc_ble_sleep <= USED 0
 __asm___13_system_xinc_c_bf2b7dca____REV16 <= USED 0
 __asm___13_system_xinc_c_bf2b7dca____REVSH <= USED 0
 _ttywrch <= USED 0
-;FILE temperature.o
-__asm___13_temperature_c_c9cb62aa____REV16 <= USED 0
-__asm___13_temperature_c_c9cb62aa____REVSH <= USED 0
-temperature_calibrate <= USED 0
-temperature_get_calibration <= USED 0
-temperature_reset_calibration <= USED 0
 ;FILE usr_server.o
 __asm___12_usr_server_c_16ab253a____REV16 <= USED 0
 __asm___12_usr_server_c_16ab253a____REVSH <= USED 0
@@ -196,7 +199,6 @@ xc_pwm_lowpower_countdirection_set <= USED 0
 xc_pwm_lowpower_disable <= USED 0
 xc_pwm_lowpower_enable <= USED 0
 xc_pwm_start_all <= USED 0
-xc_pwm_stop <= USED 0
 xc_pwm_stop_all <= USED 0
 xc_pwm_timer_deinit <= USED 0
 xc_pwm_timer_init <= USED 0

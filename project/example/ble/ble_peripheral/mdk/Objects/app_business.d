@@ -132,6 +132,7 @@
 .\objects\app_business.o: ..\..\..\..\..\component\ble\ip\ble\hl\src\gatt\gatt_db.h
 .\objects\app_business.o: ..\app\src\ble_data_handler.h
 .\objects\app_business.o: ..\app\src\battery_voltage.h
-.\objects\app_business.o: ..\app\src\temperature.h
-.\objects\app_business.o: ..\app\src\breathing_light.h
 .\objects\app_business.o: ..\app\src\sleep.h
+.\objects\app_business.o: ..\app\src\motor_driver.h
+.\objects\app_business.o: ..\app\src\rgb_led.h
+.\objects\app_business.o: ..\app\src\key_interrupt.h

@@ -37,6 +37,8 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len);
 
 int ble_mac_pair_send(void);
 int ble_mac_pair_reply_to_host_req(void);
+/** 主动上行本机 MAC（长按等；已配对也发送） */
+int ble_mac_pair_uplink_direct(void);
 int ble_mode_report_uplink(uint8_t mode);
 bool ble_is_mac_paired(void);
 uint8_t ble_get_current_mode(void);

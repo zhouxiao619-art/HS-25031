@@ -20,6 +20,8 @@
 static scheduler_task_t *g_tasks = NULL;
 static uint16_t g_task_size = 0;
 volatile uint16_t g_tick = 0;
+volatile uint16_t tick = 0;
+static uint8_t s_tick_div_10ms = 0;
 static bool     g_timer_inited = false;
 
 /*------------------------------------------------------------------------------------
@@ -42,7 +44,9 @@ int scheduler_init(scheduler_task_t *tasks, uint16_t task_size)
     g_tasks = tasks;
     g_task_size = task_size;
     g_tick = 0;
-    
+    tick = 0;
+    s_tick_div_10ms = 0;
+
     return 0;
 }
 
@@ -199,6 +203,8 @@ int scheduler_timer_init(void)
 
     g_timer_inited = true;
     g_tick         = 0;
+    tick           = 0;
+    s_tick_div_10ms = 0;
 
     return 0;
 }
@@ -224,7 +230,13 @@ __RAM_CODE void timer1_callback(void *context)
 {
     (void)context;
     scheduler_tick_update();
-    
-    // 更新LVGL时钟（每1ms调用一次）
-//    lv_tick_inc(1);
+
+    s_tick_div_10ms++;
+    if (s_tick_div_10ms >= 10) {
+        s_tick_div_10ms = 0;
+        tick++;
+        if (tick >= 6000) {
+            tick = 0;
+        }
+    }
 }

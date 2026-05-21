@@ -18,11 +18,12 @@
 #include "usr_server.h"        // 蓝牙服务接口
 #include "ble_data_handler.h"  // 蓝牙业务数据打包/解析
 #include "battery_voltage.h"
-#include "temperature.h"
 #include "xc_drv_wdt.h"        // 看门狗驱动
 #include <stdio.h>             // 标准输入输出函数
-#include "breathing_light.h"
 #include "sleep.h"
+#include "motor_driver.h"
+#include "rgb_led.h"
+#include "key_interrupt.h"
 
 
 
@@ -58,7 +59,47 @@ volatile bool s_lights_only_mode = false;
 
 extern bool is_paired ;
 
+typedef struct {
+    motor_mode_t motor;
+    rgb_effect_t rgb;
+} vibe_profile_t;
 
+/* 单击轮询 3 档：1s震+蓝 -> 0.5s震+粉 -> 待机白常亮（与主机一致） */
+static const vibe_profile_t s_vibe_click_cycle[] = {
+    { MOTOR_MODE_ALT_1S,      RGB_EFFECT_MOTOR_SYNC_BLUE },
+    { MOTOR_MODE_ALT_500MS,   RGB_EFFECT_MOTOR_SYNC_PINK },
+    { MOTOR_MODE_STANDBY,     RGB_EFFECT_WHITE_SOLID },
+};
+#define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
+static uint8_t s_vibe_click_idx;
+
+static void app_apply_vibe_profile(const vibe_profile_t *profile)
+{
+    if (profile == NULL) {
+        return;
+    }
+    motor_set_mode(profile->motor);
+    rgb_led_set_effect(profile->rgb);
+    printf("[VIBE] motor=%d rgb=%d\r\n", (int)profile->motor, (int)profile->rgb);
+}
+
+static void key_int_process(void)
+{
+    Key_Int_Check_Memory();
+    Key_Int_Process();
+}
+
+void callback(KeyIntEventType_t event)
+{
+    if (event == KEY_INT_EVENT_FIRST_CLICK) {
+        const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
+        s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
+        app_apply_vibe_profile(profile);
+    } else if (event == KEY_INT_EVENT_LONG_PRESS) {
+        printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC uplink direct\r\n");
+        (void)ble_mac_pair_uplink_direct();
+    }
+}
 
 
 
@@ -121,10 +162,7 @@ extern bool is_paired ;
          if ((uint32_t)elapsed_ticks * 10 >= 300) {
              // 达到1秒稳定高电平：只关闭所有功能，仅保留灯光显示（不进入深度睡眠）
                      printf("s_lights_only_mode start");
-                    breathing_light_clear_connection_state_pending();
-                     breathing_light_set_low_battery_lock(false);
-                     breathing_light_set_mode(BREATHING_MODE_BREATH_FOREVER);
-                     breathing_light_conn_led_set(false);
+                    
              s_lights_only_mode = true;
              // 进入仅灯光模式后立即挂起非灯光任务
              (void)scheduler_task_suspend(TASK_IDX_BATTERY_CHECK);
@@ -206,15 +244,21 @@ void app_business_task_exec(void)
     scheduler_task_exec();
 }
 
+static void motor_rgb_task_process(void)
+{
+    motor_update();
+    rgb_led_update();
+}
+
 void battery_check_task()
 {
     read_battery_level();
     // 电量低于5%时开启闪烁提示
     if (g_battery_level <= 5) {
-        breathing_light_set_low_battery_lock(true);
-        breathing_light_set_mode(BREATHING_MODE_BLINK);
+//        breathing_light_set_low_battery_lock(true);
+//        breathing_light_set_mode(BREATHING_MODE_BLINK);
     } else {
-        breathing_light_set_low_battery_lock(false);
+ //       breathing_light_set_low_battery_lock(false);
     }
 }
 /*------------------------------------------------------------------------------------
@@ -223,12 +267,9 @@ void battery_check_task()
 
 // 业务任务数组
 static scheduler_task_t g_business_tasks[] = {
-// 计数器   周期        任务函数
-  //  {0,        10,       task},    // 每5秒执行一次
     {0,       5000,       battery_check_task},
-    {0,        10000,       business_task_ble_periodic_upload},    // 每5秒执行一次 - 蓝牙定时上传任务
-    {0,        5000,       read_temperature},
-    {0,        50,       breathing_light_update},
+    {0,         10,       key_int_process},
+    {0,         10,       motor_rgb_task_process},
     {0,        100,       charging_Status_detection},
 };
 
@@ -259,17 +300,18 @@ int app_business_init(void)
 			 power_on_check_s1s2();
 	    //电量测试初始化
 	battery_adc_init();
-    //温度传感器初始化
-    adc_init();
-    // 启动时统一读取温度校准参数
-    temperature_init_nvds_state();
-    //呼吸灯初始化
-   breathing_light_init(1500);
-
+    
     // 统一在初始化阶段读取一次NVDS状态（后续仅使用全局变量）
     ble_data_handler_init_nvds_state();
-	
-	
+
+    Key_Int_Init(KEY_INT_PIN);
+    Key_Int_SetCallback(callback);
+
+    motor_init();
+    rgb_led_init();
+    s_vibe_click_idx = 0;
+    app_apply_vibe_profile(&s_vibe_click_cycle[2]);
+
  // 初始化任务调度器
  ret = scheduler_init(g_business_tasks, task_size);
 	if (ret != 0) {
