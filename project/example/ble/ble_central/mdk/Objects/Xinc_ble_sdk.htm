@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 16:52:52 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 18:01:48 2026
 <BR><P>
 <H3>Maximum Stack Usage =        792 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -291,8 +291,8 @@ Global Symbols
 <P><STRONG><a name="[16]"></a>PendSV_Handler</STRONG> (Thumb, 34 bytes, Stack size 0 bytes, arch_main.o(ram_code))
 <BR>[Address Reference Count : 1]<UL><LI> startup_xinc.o(RESET)
 </UL>
-<P><STRONG><a name="[b]"></a>timer1_callback</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, scheduler.o(ram_code))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = timer1_callback
+<P><STRONG><a name="[b]"></a>timer1_callback</STRONG> (Thumb, 42 bytes, Stack size 4 bytes, scheduler.o(ram_code))
+<BR><BR>[Stack]<UL><LI>Max Depth = 4<LI>Call Chain = timer1_callback
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_tick_update (via Veneer)
 </UL>
@@ -2598,7 +2598,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;board_init
 </UL>
 
-<P><STRONG><a name="[e1]"></a>scheduler_init</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, scheduler.o(i.scheduler_init))
+<P><STRONG><a name="[e1]"></a>scheduler_init</STRONG> (Thumb, 60 bytes, Stack size 8 bytes, scheduler.o(i.scheduler_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = scheduler_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
@@ -2614,7 +2614,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;timer1_callback (via Veneer)
 </UL>
 
-<P><STRONG><a name="[e2]"></a>scheduler_timer_init</STRONG> (Thumb, 68 bytes, Stack size 32 bytes, scheduler.o(i.scheduler_timer_init))
+<P><STRONG><a name="[e2]"></a>scheduler_timer_init</STRONG> (Thumb, 62 bytes, Stack size 32 bytes, scheduler.o(i.scheduler_timer_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = scheduler_timer_init &rArr; xc_timer_set_value &rArr; xc_timer_us_to_ticks
 </UL>
 <BR>[Calls]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_start

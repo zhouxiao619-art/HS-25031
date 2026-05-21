@@ -1553,7 +1553,7 @@ __rt_entry_main => main => bluetooth_init => flash_init => xc_unique_identificat
 
 Maximum stack usage per global function.
 
-Maximum Stack Usage for timer1_callback 0x8 bytes.
+Maximum Stack Usage for timer1_callback 0x4 bytes.
 Call chain for maximum stack usage:
 timer1_callback
 
@@ -2390,7 +2390,7 @@ Stack Usage for fputc 0x0 bytes.
 Stack Usage for timer0_callback 0x0 bytes.
 Stack Usage for rf_rssi_convert 0x0 bytes.
 Stack Usage for PendSV_Handler 0x0 bytes.
-Stack Usage for timer1_callback 0x8 bytes.
+Stack Usage for timer1_callback 0x4 bytes.
 Stack Usage for gpio_intr_callback 0x10 bytes.
 Stack Usage for xc_fmc_spi_init_oprt 0x8 bytes.
 Stack Usage for xc_fmc_spi_flash_wake_up 0x8 bytes.
@@ -2968,59 +2968,83 @@ Image Symbol Table
     ../clib/../cmprslib/zerorunl2.c          0x00000000   Number         0  __dczerorl2.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit3.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit2.o ABSOLUTE
-    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
     ../clib/angel/boardlib.s                 0x00000000   Number         0  boardshut.o ABSOLUTE
-    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
+    ../clib/angel/boardlib.s                 0x00000000   Number         0  boardinit1.o ABSOLUTE
     ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_zi.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
-    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/handlers.s                 0x00000000   Number         0  __scatter_copy.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry.o ABSOLUTE
     ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_div0.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry2.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  __rtentry4.o ABSOLUTE
+    ../clib/angel/kernel.s                   0x00000000   Number         0  rtexit2.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_ctype_table.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0_sigfpe.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale_intlibspace.o ABSOLUTE
-    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_div0.o ABSOLUTE
     ../clib/angel/rt.s                       0x00000000   Number         0  rt_raise.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  aeabi_idiv0.o ABSOLUTE
+    ../clib/angel/rt.s                       0x00000000   Number         0  rt_locale_intlibspace.o ABSOLUTE
     ../clib/angel/scatterp.s                 0x00000000   Number         0  __scatter.o ABSOLUTE
     ../clib/angel/startup.s                  0x00000000   Number         0  __main.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  indicate_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  sys_stackheap_outer.o ABSOLUTE
+    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  libspace.o ABSOLUTE
     ../clib/angel/sys.s                      0x00000000   Number         0  tempstk.o ABSOLUTE
-    ../clib/angel/sys.s                      0x00000000   Number         0  use_no_semi.o ABSOLUTE
     ../clib/angel/sysapp.c                   0x00000000   Number         0  sys_command.o ABSOLUTE
+    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  _get_argv_nomalloc.o ABSOLUTE
     ../clib/armsys.c                         0x00000000   Number         0  argv_veneer.o ABSOLUTE
-    ../clib/armsys.c                         0x00000000   Number         0  no_argv.o ABSOLUTE
     ../clib/bigflt.c                         0x00000000   Number         0  bigflt0.o ABSOLUTE
     ../clib/btod.c                           0x00000000   Number         0  btod.o ABSOLUTE
-    ../clib/division.c                       0x00000000   Number         0  rtudiv10.o ABSOLUTE
     ../clib/division.c                       0x00000000   Number         0  lludiv10.o ABSOLUTE
-    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv_div0.o ABSOLUTE
+    ../clib/division.c                       0x00000000   Number         0  rtudiv10.o ABSOLUTE
     ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv.o ABSOLUTE
+    ../clib/division.s                       0x00000000   Number         0  aeabi_sdiv_div0.o ABSOLUTE
     ../clib/heapalloc.c                      0x00000000   Number         0  hrguard.o ABSOLUTE
     ../clib/heapaux.c                        0x00000000   Number         0  heapauxi.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
-    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libinit2.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libshutdown.o ABSOLUTE
     ../clib/libinit.s                        0x00000000   Number         0  libshutdown2.o ABSOLUTE
+    ../clib/libinit.s                        0x00000000   Number         0  libinit.o ABSOLUTE
     ../clib/locale.c                         0x00000000   Number         0  _wcrtomb.o ABSOLUTE
     ../clib/locale.s                         0x00000000   Number         0  lc_ctype_c.o ABSOLUTE
     ../clib/locale.s                         0x00000000   Number         0  lc_numeric_c.o ABSOLUTE
     ../clib/longlong.c                       0x00000000   Number         0  llshl.o ABSOLUTE
-    ../clib/memcpset.c                       0x00000000   Number         0  rt_memclr.o ABSOLUTE
+    ../clib/memcpset.c                       0x00000000   Number         0  rt_memcpy.o ABSOLUTE
+    ../clib/memcpset.c                       0x00000000   Number         0  rt_memcpy.o ABSOLUTE
     ../clib/memcpset.c                       0x00000000   Number         0  aeabi_memset.o ABSOLUTE
-    ../clib/memcpset.c                       0x00000000   Number         0  rt_memcpy.o ABSOLUTE
-    ../clib/memcpset.c                       0x00000000   Number         0  rt_memcpy.o ABSOLUTE
+    ../clib/memcpset.c                       0x00000000   Number         0  rt_memclr.o ABSOLUTE
     ../clib/misc.s                           0x00000000   Number         0  printf_stubs.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_nopercent.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_infnan.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_hex_ll.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_dec.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_str.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_pad.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_wchar.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_char_common.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  noretval__2printf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __2printf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  printf.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_hex.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_dec.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_int.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_ll.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_longlong_dec.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_wctomb.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_char_file.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_char.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_charcount.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_intcommon.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss_wp.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_ss_wp.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_flags_wp.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_wp.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  __printf_flags_ss.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_truncate.o ABSOLUTE
+    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_int_ll.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_ss.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  __printf_flags.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  _printf_hex_int_ll_ptr.o ABSOLUTE
@@ -3029,70 +3053,46 @@ Image Symbol Table
     ../clib/printf.c                         0x00000000   Number         0  _printf_hex_ptr.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  _printf_hex_int_ll.o ABSOLUTE
     ../clib/printf.c                         0x00000000   Number         0  _printf_hex_int.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_hex_ll.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_dec.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_str.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_pad.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_truncate.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __2printf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  printf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_intcommon.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_charcount.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_char.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_char_file.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_wctomb.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_longlong_dec.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_ll.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_int.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_oct_int_ll.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  noretval__2printf.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_dec.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_hex.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_char_common.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_wchar.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  _printf_fp_infnan.o ABSOLUTE
-    ../clib/printf.c                         0x00000000   Number         0  __printf_nopercent.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_l.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_g.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llo.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_i.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_o.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_d.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_ls.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lc.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_p.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_ll.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llu.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lld.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_x.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lli.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_e.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llx.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_c.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_d.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_s.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_n.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_f.o ABSOLUTE
-    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_u.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_o.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lc.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_l.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_e.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lld.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_lli.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent_end.o ABSOLUTE
     ../clib/printf_percent.s                 0x00000000   Number         0  _printf_a.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_g.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_i.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_n.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_x.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_u.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llu.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llx.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_f.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_percent.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_p.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_c.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_ls.o ABSOLUTE
+    ../clib/printf_percent.s                 0x00000000   Number         0  _printf_llo.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  __raise.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_exit.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_other.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_segv_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_stak_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_formal.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_outer.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtmem_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_rtred_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_abrt_inner.o ABSOLUTE
-    ../clib/signal.c                         0x00000000   Number         0  defsig_general.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_pvfn_inner.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_cppl_inner.o ABSOLUTE
     ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_outer.o ABSOLUTE
+    ../clib/signal.c                         0x00000000   Number         0  defsig_fpe_formal.o ABSOLUTE
     ../clib/signal.s                         0x00000000   Number         0  defsig.o ABSOLUTE
     ../clib/stdlib.c                         0x00000000   Number         0  exit.o ABSOLUTE
     ../clib/string.c                         0x00000000   Number         0  memcmp.o ABSOLUTE
@@ -3100,8 +3100,8 @@ Image Symbol Table
     ../fplib/cfplib/daddsub.c                0x00000000   Number         0  daddsub.o ABSOLUTE
     ../fplib/cfplib/dmul.c                   0x00000000   Number         0  dmul.o ABSOLUTE
     ../fplib/cfplib/fdiv.c                   0x00000000   Number         0  fdiv.o ABSOLUTE
-    ../fplib/cfplib/ffix.c                   0x00000000   Number         0  dfixui.o ABSOLUTE
     ../fplib/cfplib/ffix.c                   0x00000000   Number         0  ffixui.o ABSOLUTE
+    ../fplib/cfplib/ffix.c                   0x00000000   Number         0  dfixui.o ABSOLUTE
     ../fplib/cfplib/fflt.c                   0x00000000   Number         0  dflti.o ABSOLUTE
     ../fplib/cfplib/fflt.c                   0x00000000   Number         0  fflti.o ABSOLUTE
     ../fplib/cfplib/fpinit.c                 0x00000000   Number         0  fpinit.o ABSOLUTE
@@ -3185,82 +3185,80 @@ Image Symbol Table
     ram_code                                 0x100032f0   Section        0  sleep.o(ram_code)
     ram_code                                 0x100032f4   Section        0  arch_main.o(ram_code)
     ram_code                                 0x10003330   Section        0  scheduler.o(ram_code)
-    ram_code                                 0x10003380   Section        0  key_interrupt.o(ram_code)
-    ram_code                                 0x100033b0   Section        0  xc_drv_fmc_spi.o(ram_code)
-    ram_memcpy_bytes                         0x100033b1   Thumb Code    62  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_write_nbyte                   0x100033ef   Thumb Code   172  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_read_nbyte                    0x1000349b   Thumb Code   120  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_wait_busy               0x100035c5   Thumb Code    62  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_write_enable            0x10003603   Thumb Code    42  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_status_wait_idle                  0x10003917   Thumb Code    10  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_enable                        0x10003921   Thumb Code    28  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_disable                       0x1000393d   Thumb Code    24  xc_drv_fmc_spi.o(ram_code)
-    ram_code                                 0x10003958   Section        0  xc_drv_bor.o(ram_code)
-    .data                                    0x10003a10   Section        4  system_xinc.o(.data)
-    .data                                    0x10003a14   Section        9  app_task.o(.data)
-    g_scan_name_len                          0x10003a15   Data           1  app_task.o(.data)
-    g_use_mac_connect                        0x10003a16   Data           1  app_task.o(.data)
-    g_target_addr                            0x10003a17   Data           6  app_task.o(.data)
-    .data                                    0x10003a1d   Section        1  app_task.o(.data)
-    .data                                    0x10003a1e   Section        8  usr_client.o(.data)
-    .data                                    0x10003a26   Section        2  ble_central_data_handler.o(.data)
-    s_slave_rx_hdl                           0x10003a26   Data           2  ble_central_data_handler.o(.data)
-    .data                                    0x10003a28   Section        2  app_sec.o(.data)
-    .data                                    0x10003a2a   Section        4  usr_server.o(.data)
-    .data                                    0x10003a30   Section       60  app_business.o(.data)
-    current_bat_state                        0x10003a33   Data           1  app_business.o(.data)
-    last_battery_level                       0x10003a34   Data           1  app_business.o(.data)
-    s_vibe_click_idx                         0x10003a35   Data           1  app_business.o(.data)
-    g_business_tasks                         0x10003a3c   Data          48  app_business.o(.data)
-    .data                                    0x10003a6c   Section       16  scheduler.o(.data)
-    g_timer_inited                           0x10003a6c   Data           1  scheduler.o(.data)
-    tick_div10ms                             0x10003a6d   Data           1  scheduler.o(.data)
-    irq_div_ms                               0x10003a6e   Data           1  scheduler.o(.data)
-    seg_scan_div                             0x10003a6f   Data           1  scheduler.o(.data)
-    g_task_size                              0x10003a70   Data           2  scheduler.o(.data)
-    g_tick                                   0x10003a72   Data           2  scheduler.o(.data)
-    g_tasks                                  0x10003a78   Data           4  scheduler.o(.data)
-    .data                                    0x10003a7c   Section       20  battery_voltage.o(.data)
-    g_last_smooth_battery_level              0x10003a7d   Data           1  battery_voltage.o(.data)
-    g_battery_trend                          0x10003a7e   Data           1  battery_voltage.o(.data)
-    g_first_read                             0x10003a7f   Data           1  battery_voltage.o(.data)
-    last_charging_state                      0x10003a81   Data           1  battery_voltage.o(.data)
-    charging_start_level                     0x10003a82   Data           1  battery_voltage.o(.data)
-    charging_start_level_set                 0x10003a83   Data           1  battery_voltage.o(.data)
-    last_charging_state_for_record           0x10003a84   Data           1  battery_voltage.o(.data)
-    charging_start_tick                      0x10003a88   Data           2  battery_voltage.o(.data)
-    .data                                    0x10003a90   Section       32  key_interrupt.o(.data)
-    g_key_int                                0x10003a90   Data          32  key_interrupt.o(.data)
-    .data                                    0x10003ab0   Section        6  motor_driver.o(.data)
-    s_mode                                   0x10003ab0   Data           1  motor_driver.o(.data)
-    s_phase                                  0x10003ab1   Data           1  motor_driver.o(.data)
-    s_pwm_inited                             0x10003ab2   Data           1  motor_driver.o(.data)
-    s_phase_start_tick                       0x10003ab4   Data           2  motor_driver.o(.data)
-    .data                                    0x10003ab6   Section        6  rgb_led.o(.data)
-    s_inited                                 0x10003ab6   Data           1  rgb_led.o(.data)
-    s_effect                                 0x10003ab7   Data           1  rgb_led.o(.data)
-    s_solid_color                            0x10003ab8   Data           1  rgb_led.o(.data)
-    s_blink_on                               0x10003ab9   Data           1  rgb_led.o(.data)
-    s_blink_phase_start                      0x10003aba   Data           2  rgb_led.o(.data)
-    .data                                    0x10003abc   Section       16  xc_drv_timer.o(.data)
-    .data                                    0x10003acc   Section        2  xc_drv_adc.o(.data)
-    adc_it_val                               0x10003acc   Data           2  xc_drv_adc.o(.data)
-    .data                                    0x10003ad0   Section       16  xc_drv_pwm.o(.data)
-    pwm_clk_init_state                       0x10003ad0   Data           4  xc_drv_pwm.o(.data)
-    .data                                    0x10003ae0   Section        4  nvds.o(.data)
-    ram_em                                   0x10003ae4   Section      102  app_task.o(ram_em)
-    ram_em                                   0x10003b4a   Section      512  nvds.o(ram_em)
-    .bss                                     0x10003d4c   Section       19  app_task.o(.bss)
-    g_scan_name                              0x10003d4c   Data          19  app_task.o(.bss)
-    .bss                                     0x10003d5f   Section       28  arch_main.o(.bss)
-    .bss                                     0x10003d7c   Section       16  xc_drv_clock.o(.bss)
-    .bss                                     0x10003d8c   Section       12  xc_drv_uart.o(.bss)
-    .bss                                     0x10003d98   Section       64  xc_drv_adc.o(.bss)
-    adc_value                                0x10003d98   Data          64  xc_drv_adc.o(.bss)
-    .bss                                     0x10003dd8   Section       24  nvds.o(.bss)
-    .bss                                     0x10003df0   Section       96  libspace.o(.bss)
-    HEAP                                     0x10003e50   Section        0  startup_xinc.o(HEAP)
-    Heap_Mem                                 0x10003e50   Data           0  startup_xinc.o(HEAP)
+    ram_code                                 0x10003364   Section        0  key_interrupt.o(ram_code)
+    ram_code                                 0x10003394   Section        0  xc_drv_fmc_spi.o(ram_code)
+    ram_memcpy_bytes                         0x10003395   Thumb Code    62  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_write_nbyte                   0x100033d3   Thumb Code   172  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_read_nbyte                    0x1000347f   Thumb Code   120  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_wait_busy               0x100035a9   Thumb Code    62  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_write_enable            0x100035e7   Thumb Code    42  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_status_wait_idle                  0x100038fb   Thumb Code    10  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_enable                        0x10003905   Thumb Code    28  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_disable                       0x10003921   Thumb Code    24  xc_drv_fmc_spi.o(ram_code)
+    ram_code                                 0x1000393c   Section        0  xc_drv_bor.o(ram_code)
+    .data                                    0x100039f4   Section        4  system_xinc.o(.data)
+    .data                                    0x100039f8   Section        9  app_task.o(.data)
+    g_scan_name_len                          0x100039f9   Data           1  app_task.o(.data)
+    g_use_mac_connect                        0x100039fa   Data           1  app_task.o(.data)
+    g_target_addr                            0x100039fb   Data           6  app_task.o(.data)
+    .data                                    0x10003a01   Section        1  app_task.o(.data)
+    .data                                    0x10003a02   Section        8  usr_client.o(.data)
+    .data                                    0x10003a0a   Section        2  ble_central_data_handler.o(.data)
+    s_slave_rx_hdl                           0x10003a0a   Data           2  ble_central_data_handler.o(.data)
+    .data                                    0x10003a0c   Section        2  app_sec.o(.data)
+    .data                                    0x10003a0e   Section        4  usr_server.o(.data)
+    .data                                    0x10003a14   Section       60  app_business.o(.data)
+    current_bat_state                        0x10003a17   Data           1  app_business.o(.data)
+    last_battery_level                       0x10003a18   Data           1  app_business.o(.data)
+    s_vibe_click_idx                         0x10003a19   Data           1  app_business.o(.data)
+    g_business_tasks                         0x10003a20   Data          48  app_business.o(.data)
+    .data                                    0x10003a50   Section       12  scheduler.o(.data)
+    g_timer_inited                           0x10003a50   Data           1  scheduler.o(.data)
+    s_tick_div_10ms                          0x10003a51   Data           1  scheduler.o(.data)
+    g_task_size                              0x10003a52   Data           2  scheduler.o(.data)
+    g_tick                                   0x10003a54   Data           2  scheduler.o(.data)
+    g_tasks                                  0x10003a58   Data           4  scheduler.o(.data)
+    .data                                    0x10003a5c   Section       20  battery_voltage.o(.data)
+    g_last_smooth_battery_level              0x10003a5d   Data           1  battery_voltage.o(.data)
+    g_battery_trend                          0x10003a5e   Data           1  battery_voltage.o(.data)
+    g_first_read                             0x10003a5f   Data           1  battery_voltage.o(.data)
+    last_charging_state                      0x10003a61   Data           1  battery_voltage.o(.data)
+    charging_start_level                     0x10003a62   Data           1  battery_voltage.o(.data)
+    charging_start_level_set                 0x10003a63   Data           1  battery_voltage.o(.data)
+    last_charging_state_for_record           0x10003a64   Data           1  battery_voltage.o(.data)
+    charging_start_tick                      0x10003a68   Data           2  battery_voltage.o(.data)
+    .data                                    0x10003a70   Section       32  key_interrupt.o(.data)
+    g_key_int                                0x10003a70   Data          32  key_interrupt.o(.data)
+    .data                                    0x10003a90   Section        6  motor_driver.o(.data)
+    s_mode                                   0x10003a90   Data           1  motor_driver.o(.data)
+    s_phase                                  0x10003a91   Data           1  motor_driver.o(.data)
+    s_pwm_inited                             0x10003a92   Data           1  motor_driver.o(.data)
+    s_phase_start_tick                       0x10003a94   Data           2  motor_driver.o(.data)
+    .data                                    0x10003a96   Section        6  rgb_led.o(.data)
+    s_inited                                 0x10003a96   Data           1  rgb_led.o(.data)
+    s_effect                                 0x10003a97   Data           1  rgb_led.o(.data)
+    s_solid_color                            0x10003a98   Data           1  rgb_led.o(.data)
+    s_blink_on                               0x10003a99   Data           1  rgb_led.o(.data)
+    s_blink_phase_start                      0x10003a9a   Data           2  rgb_led.o(.data)
+    .data                                    0x10003a9c   Section       16  xc_drv_timer.o(.data)
+    .data                                    0x10003aac   Section        2  xc_drv_adc.o(.data)
+    adc_it_val                               0x10003aac   Data           2  xc_drv_adc.o(.data)
+    .data                                    0x10003ab0   Section       16  xc_drv_pwm.o(.data)
+    pwm_clk_init_state                       0x10003ab0   Data           4  xc_drv_pwm.o(.data)
+    .data                                    0x10003ac0   Section        4  nvds.o(.data)
+    ram_em                                   0x10003ac4   Section      102  app_task.o(ram_em)
+    ram_em                                   0x10003b2a   Section      512  nvds.o(ram_em)
+    .bss                                     0x10003d2c   Section       19  app_task.o(.bss)
+    g_scan_name                              0x10003d2c   Data          19  app_task.o(.bss)
+    .bss                                     0x10003d3f   Section       28  arch_main.o(.bss)
+    .bss                                     0x10003d5c   Section       16  xc_drv_clock.o(.bss)
+    .bss                                     0x10003d6c   Section       12  xc_drv_uart.o(.bss)
+    .bss                                     0x10003d78   Section       64  xc_drv_adc.o(.bss)
+    adc_value                                0x10003d78   Data          64  xc_drv_adc.o(.bss)
+    .bss                                     0x10003db8   Section       24  nvds.o(.bss)
+    .bss                                     0x10003dd0   Section       96  libspace.o(.bss)
+    HEAP                                     0x10003e30   Section        0  startup_xinc.o(HEAP)
+    Heap_Mem                                 0x10003e30   Data           0  startup_xinc.o(HEAP)
     RESET                                    0x11016000   Section      192  startup_xinc.o(RESET)
     !!!main                                  0x110160c0   Section        8  __main.o(!!!main)
     !!!scatter                               0x110160c8   Section       60  __scatter.o(!!!scatter)
@@ -3552,153 +3550,153 @@ Image Symbol Table
     rgb_show_color                           0x1101b799   Thumb Code   104  rgb_led.o(i.rgb_show_color)
     i.rom_env_host_init                      0x1101b804   Section        0  arch_main.o(i.rom_env_host_init)
     i.scheduler_init                         0x1101b82c   Section        0  scheduler.o(i.scheduler_init)
-    i.scheduler_task_exec                    0x1101b868   Section        0  scheduler.o(i.scheduler_task_exec)
-    i.scheduler_tick_update                  0x1101b8d8   Section        0  scheduler.o(i.scheduler_tick_update)
-    i.scheduler_timer_init                   0x1101b8f8   Section        0  scheduler.o(i.scheduler_timer_init)
-    i.set_single_addr_name                   0x1101b944   Section        0  arch_main.o(i.set_single_addr_name)
-    i.set_vector                             0x1101b9ac   Section        0  system_xinc.o(i.set_vector)
-    i.slave_send_data                        0x1101b9e8   Section        0  usr_server.o(i.slave_send_data)
-    i.sleep_init                             0x1101ba84   Section        0  sleep.o(i.sleep_init)
-    i.srv_get_hdl_from_att_idx               0x1101bab4   Section        0  usr_server.o(i.srv_get_hdl_from_att_idx)
-    i.system_lightsleep_cfg                  0x1101bac4   Section        0  arch_main.o(i.system_lightsleep_cfg)
-    i.system_sleep_init                      0x1101bae8   Section        0  sleep.o(i.system_sleep_init)
-    i.systick_callback                       0x1101bb04   Section        0  xc_drv_systick.o(i.systick_callback)
-    i.therm_checksum                         0x1101bb06   Section        0  ble_central_data_handler.o(i.therm_checksum)
-    therm_checksum                           0x1101bb07   Thumb Code    26  ble_central_data_handler.o(i.therm_checksum)
-    i.therm_pack_cmd2                        0x1101bb20   Section        0  ble_central_data_handler.o(i.therm_pack_cmd2)
-    therm_pack_cmd2                          0x1101bb21   Thumb Code    62  ble_central_data_handler.o(i.therm_pack_cmd2)
-    i.therm_pack_mode                        0x1101bb5e   Section        0  ble_central_data_handler.o(i.therm_pack_mode)
-    therm_pack_mode                          0x1101bb5f   Thumb Code    40  ble_central_data_handler.o(i.therm_pack_mode)
-    i.therm_write_packet                     0x1101bb88   Section        0  ble_central_data_handler.o(i.therm_write_packet)
-    therm_write_packet                       0x1101bb89   Thumb Code    52  ble_central_data_handler.o(i.therm_write_packet)
-    i.timer2_callback                        0x1101bbc0   Section        0  xc_drv_timer.o(i.timer2_callback)
-    i.timer3_callback                        0x1101bbc2   Section        0  xc_drv_timer.o(i.timer3_callback)
-    i.uart_user_handler                      0x1101bbc4   Section        0  xc_drv_uart.o(i.uart_user_handler)
-    i.usr_cli_feat_enable                    0x1101bc74   Section        0  usr_client.o(i.usr_cli_feat_enable)
-    i.wdt_init                               0x1101bd68   Section        0  arch_main.o(i.wdt_init)
-    i.xc_adc_channel_gpio_config             0x1101bd84   Section        0  xc_drv_adc.o(i.xc_adc_channel_gpio_config)
-    i.xc_adc_data_average                    0x1101bdf4   Section        0  xc_drv_adc.o(i.xc_adc_data_average)
-    i.xc_adc_fifo_flush                      0x1101be70   Section        0  xc_drv_adc.o(i.xc_adc_fifo_flush)
-    xc_adc_fifo_flush                        0x1101be71   Thumb Code    20  xc_drv_adc.o(i.xc_adc_fifo_flush)
-    i.xc_adc_init                            0x1101be88   Section        0  xc_drv_adc.o(i.xc_adc_init)
-    i.xc_adc_start_get_value                 0x1101bf64   Section        0  xc_drv_adc.o(i.xc_adc_start_get_value)
-    i.xc_ble_gatt_cli_event_register         0x1101c04c   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_event_register)
-    i.xc_ble_gatt_cli_indicate_cfm           0x1101c054   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_indicate_cfm)
-    i.xc_ble_gatt_cli_write                  0x1101c05c   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_write)
-    i.xc_ble_gatt_service_add                0x1101c0a6   Section        0  xc_gatt_server_api.o(i.xc_ble_gatt_service_add)
-    i.xc_ble_gatt_user_cli_register          0x1101c0bc   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_user_cli_register)
-    i.xc_ble_init_create                     0x1101c0c4   Section        0  xc_gap_api.o(i.xc_ble_init_create)
-    i.xc_ble_init_start                      0x1101c0e8   Section        0  xc_gap_api.o(i.xc_ble_init_start)
-    i.xc_ble_scan_create                     0x1101c124   Section        0  xc_gap_api.o(i.xc_ble_scan_create)
-    i.xc_ble_scan_start                      0x1101c148   Section        0  xc_gap_api.o(i.xc_ble_scan_start)
-    i.xc_ble_set_irk                         0x1101c174   Section        0  xc_gap_api.o(i.xc_ble_set_irk)
-    i.xc_bor_init                            0x1101c1a0   Section        0  xc_drv_bor.o(i.xc_bor_init)
-    i.xc_clock_bbpll_common_cfg              0x1101c1d0   Section        0  xc_drv_clock.o(i.xc_clock_bbpll_common_cfg)
-    i.xc_clock_bbpll_freq_cfg                0x1101c210   Section        0  xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg)
-    i.xc_clock_hfclk_in_get                  0x1101c2fc   Section        0  xc_drv_clock.o(i.xc_clock_hfclk_in_get)
-    i.xc_clock_hfclk_set                     0x1101c308   Section        0  xc_drv_clock.o(i.xc_clock_hfclk_set)
-    i.xc_clock_init_cfg                      0x1101c3e4   Section        0  xc_drv_clock.o(i.xc_clock_init_cfg)
-    i.xc_clock_lfclk_in_get                  0x1101c3fc   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_in_get)
-    i.xc_clock_lfclk_set                     0x1101c408   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_set)
-    i.xc_clock_lfclk_src_get                 0x1101c474   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_src_get)
-    i.xc_gpio_direction_config               0x1101c480   Section        0  xc_drv_gpio.o(i.xc_gpio_direction_config)
-    i.xc_gpio_fun_sel                        0x1101c49c   Section        0  xc_drv_gpio.o(i.xc_gpio_fun_sel)
-    i.xc_gpio_init                           0x1101c4c4   Section        0  xc_drv_gpio.o(i.xc_gpio_init)
-    i.xc_gpio_it_config                      0x1101c4f4   Section        0  xc_drv_gpio.o(i.xc_gpio_it_config)
-    i.xc_gpio_mux_ctl                        0x1101c528   Section        0  xc_drv_gpio.o(i.xc_gpio_mux_ctl)
-    i.xc_gpio_pull_config                    0x1101c574   Section        0  xc_drv_gpio.o(i.xc_gpio_pull_config)
-    i.xc_gpio_read_pin                       0x1101c65c   Section        0  xc_drv_gpio.o(i.xc_gpio_read_pin)
-    i.xc_hfclk_set                           0x1101c680   Section        0  xc_drv_clock.o(i.xc_hfclk_set)
-    i.xc_pwm_dutycycle_set                   0x1101c6c0   Section        0  xc_drv_pwm.o(i.xc_pwm_dutycycle_set)
-    i.xc_pwm_init                            0x1101c730   Section        0  xc_drv_pwm.o(i.xc_pwm_init)
-    i.xc_pwm_start                           0x1101c810   Section        0  xc_drv_pwm.o(i.xc_pwm_start)
-    i.xc_pwm_stop                            0x1101c830   Section        0  xc_drv_pwm.o(i.xc_pwm_stop)
-    i.xc_pwr_gpio_sleep_config               0x1101c84c   Section        0  xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config)
-    i.xc_pwr_vol_set                         0x1101c8d0   Section        0  xc_drv_pwr.o(i.xc_pwr_vol_set)
-    i.xc_system_param_check                  0x1101c92c   Section        0  xc_drv_clock.o(i.xc_system_param_check)
-    i.xc_systick_unit_get                    0x1101cb48   Section        0  xc_drv_clock.o(i.xc_systick_unit_get)
-    i.xc_timer_init                          0x1101cb54   Section        0  xc_drv_timer.o(i.xc_timer_init)
-    i.xc_timer_set_value                     0x1101cc74   Section        0  xc_drv_timer.o(i.xc_timer_set_value)
-    i.xc_timer_start                         0x1101cc9c   Section        0  xc_drv_timer.o(i.xc_timer_start)
-    i.xc_timer_us_to_ticks                   0x1101ccd8   Section        0  xc_drv_timer.o(i.xc_timer_us_to_ticks)
-    xc_timer_us_to_ticks                     0x1101ccd9   Thumb Code   188  xc_drv_timer.o(i.xc_timer_us_to_ticks)
-    i.xc_uart_init                           0x1101cda4   Section        0  xc_drv_uart.o(i.xc_uart_init)
-    i.xc_unique_identification_read          0x1101cf94   Section        0  xc_drv_fmc_spi.o(i.xc_unique_identification_read)
-    i.xc_wdt_init                            0x1101d07c   Section        0  xc_drv_wdt.o(i.xc_wdt_init)
-    i.xc_wdt_refresh                         0x1101d0e4   Section        0  xc_drv_wdt.o(i.xc_wdt_refresh)
-    i.xc_wdt_reload                          0x1101d124   Section        0  xc_drv_wdt.o(i.xc_wdt_reload)
-    i.xc_wdt_start                           0x1101d168   Section        0  xc_drv_wdt.o(i.xc_wdt_start)
-    locale$$code                             0x1101d19c   Section       44  lc_numeric_c.o(locale$$code)
-    locale$$code                             0x1101d1c8   Section       44  lc_ctype_c.o(locale$$code)
-    x$fpl$fadd                               0x1101d1f4   Section      140  faddsub.o(x$fpl$fadd)
-    _fadd1                                   0x1101d201   Thumb Code     0  faddsub.o(x$fpl$fadd)
-    x$fpl$fmul                               0x1101d280   Section      176  fmul.o(x$fpl$fmul)
-    x$fpl$frsb                               0x1101d330   Section       24  faddsub.o(x$fpl$frsb)
-    x$fpl$fsub                               0x1101d348   Section      208  faddsub.o(x$fpl$fsub)
-    _fsub1                                   0x1101d355   Thumb Code     0  faddsub.o(x$fpl$fsub)
-    x$fpl$printf1                            0x1101d418   Section       16  printf1.o(x$fpl$printf1)
-    x$fpl$printf2                            0x1101d428   Section       16  printf2.o(x$fpl$printf2)
-    .constdata                               0x1101d438   Section       68  app_task.o(.constdata)
-    x$fpl$usenofp                            0x1101d438   Section        0  usenofp.o(x$fpl$usenofp)
-    g_scan_name_default                      0x1101d438   Data          12  app_task.o(.constdata)
-    .constdata                               0x1101d47c   Section        8  app_task.o(.constdata)
-    .constdata                               0x1101d484   Section      146  usr_client.o(.constdata)
-    cli_cb                                   0x1101d484   Data          48  usr_client.o(.constdata)
-    __func__                                 0x1101d4b4   Data          20  usr_client.o(.constdata)
-    __func__                                 0x1101d4c8   Data          16  usr_client.o(.constdata)
-    __func__                                 0x1101d4d8   Data          11  usr_client.o(.constdata)
-    __func__                                 0x1101d4e3   Data          16  usr_client.o(.constdata)
-    __func__                                 0x1101d4f3   Data          16  usr_client.o(.constdata)
-    __func__                                 0x1101d503   Data          19  usr_client.o(.constdata)
-    .constdata                               0x1101d518   Section        2  arch_main.o(.constdata)
-    .constdata                               0x1101d51c   Section       40  app_sec.o(.constdata)
-    .constdata                               0x1101d544   Section        8  app_sec.o(.constdata)
-    .constdata                               0x1101d54c   Section      222  usr_server.o(.constdata)
-    custom_server_atts                       0x1101d550   Data         120  usr_server.o(.constdata)
-    custom_src_cb                            0x1101d5c8   Data          20  usr_server.o(.constdata)
-    __func__                                 0x1101d5dc   Data          25  usr_server.o(.constdata)
-    __func__                                 0x1101d5f5   Data          27  usr_server.o(.constdata)
-    __func__                                 0x1101d610   Data          26  usr_server.o(.constdata)
-    .constdata                               0x1101d62a   Section        6  app_business.o(.constdata)
-    s_vibe_click_cycle                       0x1101d62a   Data           6  app_business.o(.constdata)
-    .constdata                               0x1101d630   Section        4  xc_drv_timer.o(.constdata)
-    timer_offset                             0x1101d630   Data           4  xc_drv_timer.o(.constdata)
-    .constdata                               0x1101d634   Section        6  xc_drv_uart.o(.constdata)
-    uart_offset                              0x1101d634   Data           6  xc_drv_uart.o(.constdata)
-    .constdata                               0x1101d63a   Section       31  xc_drv_pwm.o(.constdata)
-    pwm_offset                               0x1101d63a   Data          12  xc_drv_pwm.o(.constdata)
-    __func__                                 0x1101d646   Data          19  xc_drv_pwm.o(.constdata)
-    .constdata                               0x1101d659   Section        4  nvds.o(.constdata)
-    .constdata                               0x1101d65d   Section       40  _printf_hex_int_ll_ptr.o(.constdata)
-    uc_hextab                                0x1101d65d   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
-    lc_hextab                                0x1101d671   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
-    .constdata                               0x1101d685   Section       17  __printf_flags_ss_wp.o(.constdata)
-    maptable                                 0x1101d685   Data          17  __printf_flags_ss_wp.o(.constdata)
-    .constdata                               0x1101d696   Section       64  fdiv.o(.constdata)
-    fdiv_tab                                 0x1101d696   Data          64  fdiv.o(.constdata)
-    .constdata                               0x1101d6d8   Section        8  _printf_wctomb.o(.constdata)
-    initial_mbstate                          0x1101d6d8   Data           8  _printf_wctomb.o(.constdata)
-    .constdata                               0x1101d6e0   Section       38  _printf_fp_hex.o(.constdata)
-    lc_hextab                                0x1101d6e0   Data          19  _printf_fp_hex.o(.constdata)
-    uc_hextab                                0x1101d6f3   Data          19  _printf_fp_hex.o(.constdata)
-    .constdata                               0x1101d708   Section      148  bigflt0.o(.constdata)
-    tenpwrs_x                                0x1101d708   Data          60  bigflt0.o(.constdata)
-    tenpwrs_i                                0x1101d744   Data          64  bigflt0.o(.constdata)
-    .conststring                             0x1101d79c   Section      443  app_task.o(.conststring)
-    .conststring                             0x1101d958   Section      420  usr_client.o(.conststring)
-    .conststring                             0x1101dafc   Section       74  usr_server.o(.conststring)
-    .conststring                             0x1101db48   Section       98  xc_drv_pwm.o(.conststring)
-    locale$$data                             0x1101dbec   Section       28  lc_numeric_c.o(locale$$data)
-    __lcnum_c_name                           0x1101dbf0   Data           2  lc_numeric_c.o(locale$$data)
-    __lcnum_c_start                          0x1101dbf8   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_point                          0x1101dc04   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_thousands                      0x1101dc06   Data           0  lc_numeric_c.o(locale$$data)
-    __lcnum_c_grouping                       0x1101dc07   Data           0  lc_numeric_c.o(locale$$data)
-    locale$$data                             0x1101dc08   Section      272  lc_ctype_c.o(locale$$data)
-    __lcnum_c_end                            0x1101dc08   Data           0  lc_numeric_c.o(locale$$data)
-    __lcctype_c_name                         0x1101dc0c   Data           2  lc_ctype_c.o(locale$$data)
-    __lcctype_c_start                        0x1101dc14   Data           0  lc_ctype_c.o(locale$$data)
-    __lcctype_c_end                          0x1101dd18   Data           0  lc_ctype_c.o(locale$$data)
+    i.scheduler_task_exec                    0x1101b86c   Section        0  scheduler.o(i.scheduler_task_exec)
+    i.scheduler_tick_update                  0x1101b8dc   Section        0  scheduler.o(i.scheduler_tick_update)
+    i.scheduler_timer_init                   0x1101b8fc   Section        0  scheduler.o(i.scheduler_timer_init)
+    i.set_single_addr_name                   0x1101b940   Section        0  arch_main.o(i.set_single_addr_name)
+    i.set_vector                             0x1101b9a8   Section        0  system_xinc.o(i.set_vector)
+    i.slave_send_data                        0x1101b9e4   Section        0  usr_server.o(i.slave_send_data)
+    i.sleep_init                             0x1101ba80   Section        0  sleep.o(i.sleep_init)
+    i.srv_get_hdl_from_att_idx               0x1101bab0   Section        0  usr_server.o(i.srv_get_hdl_from_att_idx)
+    i.system_lightsleep_cfg                  0x1101bac0   Section        0  arch_main.o(i.system_lightsleep_cfg)
+    i.system_sleep_init                      0x1101bae4   Section        0  sleep.o(i.system_sleep_init)
+    i.systick_callback                       0x1101bb00   Section        0  xc_drv_systick.o(i.systick_callback)
+    i.therm_checksum                         0x1101bb02   Section        0  ble_central_data_handler.o(i.therm_checksum)
+    therm_checksum                           0x1101bb03   Thumb Code    26  ble_central_data_handler.o(i.therm_checksum)
+    i.therm_pack_cmd2                        0x1101bb1c   Section        0  ble_central_data_handler.o(i.therm_pack_cmd2)
+    therm_pack_cmd2                          0x1101bb1d   Thumb Code    62  ble_central_data_handler.o(i.therm_pack_cmd2)
+    i.therm_pack_mode                        0x1101bb5a   Section        0  ble_central_data_handler.o(i.therm_pack_mode)
+    therm_pack_mode                          0x1101bb5b   Thumb Code    40  ble_central_data_handler.o(i.therm_pack_mode)
+    i.therm_write_packet                     0x1101bb84   Section        0  ble_central_data_handler.o(i.therm_write_packet)
+    therm_write_packet                       0x1101bb85   Thumb Code    52  ble_central_data_handler.o(i.therm_write_packet)
+    i.timer2_callback                        0x1101bbbc   Section        0  xc_drv_timer.o(i.timer2_callback)
+    i.timer3_callback                        0x1101bbbe   Section        0  xc_drv_timer.o(i.timer3_callback)
+    i.uart_user_handler                      0x1101bbc0   Section        0  xc_drv_uart.o(i.uart_user_handler)
+    i.usr_cli_feat_enable                    0x1101bc70   Section        0  usr_client.o(i.usr_cli_feat_enable)
+    i.wdt_init                               0x1101bd64   Section        0  arch_main.o(i.wdt_init)
+    i.xc_adc_channel_gpio_config             0x1101bd80   Section        0  xc_drv_adc.o(i.xc_adc_channel_gpio_config)
+    i.xc_adc_data_average                    0x1101bdf0   Section        0  xc_drv_adc.o(i.xc_adc_data_average)
+    i.xc_adc_fifo_flush                      0x1101be6c   Section        0  xc_drv_adc.o(i.xc_adc_fifo_flush)
+    xc_adc_fifo_flush                        0x1101be6d   Thumb Code    20  xc_drv_adc.o(i.xc_adc_fifo_flush)
+    i.xc_adc_init                            0x1101be84   Section        0  xc_drv_adc.o(i.xc_adc_init)
+    i.xc_adc_start_get_value                 0x1101bf60   Section        0  xc_drv_adc.o(i.xc_adc_start_get_value)
+    i.xc_ble_gatt_cli_event_register         0x1101c048   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_event_register)
+    i.xc_ble_gatt_cli_indicate_cfm           0x1101c050   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_indicate_cfm)
+    i.xc_ble_gatt_cli_write                  0x1101c058   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_cli_write)
+    i.xc_ble_gatt_service_add                0x1101c0a2   Section        0  xc_gatt_server_api.o(i.xc_ble_gatt_service_add)
+    i.xc_ble_gatt_user_cli_register          0x1101c0b8   Section        0  xc_gatt_client_api.o(i.xc_ble_gatt_user_cli_register)
+    i.xc_ble_init_create                     0x1101c0c0   Section        0  xc_gap_api.o(i.xc_ble_init_create)
+    i.xc_ble_init_start                      0x1101c0e4   Section        0  xc_gap_api.o(i.xc_ble_init_start)
+    i.xc_ble_scan_create                     0x1101c120   Section        0  xc_gap_api.o(i.xc_ble_scan_create)
+    i.xc_ble_scan_start                      0x1101c144   Section        0  xc_gap_api.o(i.xc_ble_scan_start)
+    i.xc_ble_set_irk                         0x1101c170   Section        0  xc_gap_api.o(i.xc_ble_set_irk)
+    i.xc_bor_init                            0x1101c19c   Section        0  xc_drv_bor.o(i.xc_bor_init)
+    i.xc_clock_bbpll_common_cfg              0x1101c1cc   Section        0  xc_drv_clock.o(i.xc_clock_bbpll_common_cfg)
+    i.xc_clock_bbpll_freq_cfg                0x1101c20c   Section        0  xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg)
+    i.xc_clock_hfclk_in_get                  0x1101c2f8   Section        0  xc_drv_clock.o(i.xc_clock_hfclk_in_get)
+    i.xc_clock_hfclk_set                     0x1101c304   Section        0  xc_drv_clock.o(i.xc_clock_hfclk_set)
+    i.xc_clock_init_cfg                      0x1101c3e0   Section        0  xc_drv_clock.o(i.xc_clock_init_cfg)
+    i.xc_clock_lfclk_in_get                  0x1101c3f8   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_in_get)
+    i.xc_clock_lfclk_set                     0x1101c404   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_set)
+    i.xc_clock_lfclk_src_get                 0x1101c470   Section        0  xc_drv_clock.o(i.xc_clock_lfclk_src_get)
+    i.xc_gpio_direction_config               0x1101c47c   Section        0  xc_drv_gpio.o(i.xc_gpio_direction_config)
+    i.xc_gpio_fun_sel                        0x1101c498   Section        0  xc_drv_gpio.o(i.xc_gpio_fun_sel)
+    i.xc_gpio_init                           0x1101c4c0   Section        0  xc_drv_gpio.o(i.xc_gpio_init)
+    i.xc_gpio_it_config                      0x1101c4f0   Section        0  xc_drv_gpio.o(i.xc_gpio_it_config)
+    i.xc_gpio_mux_ctl                        0x1101c524   Section        0  xc_drv_gpio.o(i.xc_gpio_mux_ctl)
+    i.xc_gpio_pull_config                    0x1101c570   Section        0  xc_drv_gpio.o(i.xc_gpio_pull_config)
+    i.xc_gpio_read_pin                       0x1101c658   Section        0  xc_drv_gpio.o(i.xc_gpio_read_pin)
+    i.xc_hfclk_set                           0x1101c67c   Section        0  xc_drv_clock.o(i.xc_hfclk_set)
+    i.xc_pwm_dutycycle_set                   0x1101c6bc   Section        0  xc_drv_pwm.o(i.xc_pwm_dutycycle_set)
+    i.xc_pwm_init                            0x1101c72c   Section        0  xc_drv_pwm.o(i.xc_pwm_init)
+    i.xc_pwm_start                           0x1101c80c   Section        0  xc_drv_pwm.o(i.xc_pwm_start)
+    i.xc_pwm_stop                            0x1101c82c   Section        0  xc_drv_pwm.o(i.xc_pwm_stop)
+    i.xc_pwr_gpio_sleep_config               0x1101c848   Section        0  xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config)
+    i.xc_pwr_vol_set                         0x1101c8cc   Section        0  xc_drv_pwr.o(i.xc_pwr_vol_set)
+    i.xc_system_param_check                  0x1101c928   Section        0  xc_drv_clock.o(i.xc_system_param_check)
+    i.xc_systick_unit_get                    0x1101cb44   Section        0  xc_drv_clock.o(i.xc_systick_unit_get)
+    i.xc_timer_init                          0x1101cb50   Section        0  xc_drv_timer.o(i.xc_timer_init)
+    i.xc_timer_set_value                     0x1101cc70   Section        0  xc_drv_timer.o(i.xc_timer_set_value)
+    i.xc_timer_start                         0x1101cc98   Section        0  xc_drv_timer.o(i.xc_timer_start)
+    i.xc_timer_us_to_ticks                   0x1101ccd4   Section        0  xc_drv_timer.o(i.xc_timer_us_to_ticks)
+    xc_timer_us_to_ticks                     0x1101ccd5   Thumb Code   188  xc_drv_timer.o(i.xc_timer_us_to_ticks)
+    i.xc_uart_init                           0x1101cda0   Section        0  xc_drv_uart.o(i.xc_uart_init)
+    i.xc_unique_identification_read          0x1101cf90   Section        0  xc_drv_fmc_spi.o(i.xc_unique_identification_read)
+    i.xc_wdt_init                            0x1101d078   Section        0  xc_drv_wdt.o(i.xc_wdt_init)
+    i.xc_wdt_refresh                         0x1101d0e0   Section        0  xc_drv_wdt.o(i.xc_wdt_refresh)
+    i.xc_wdt_reload                          0x1101d120   Section        0  xc_drv_wdt.o(i.xc_wdt_reload)
+    i.xc_wdt_start                           0x1101d164   Section        0  xc_drv_wdt.o(i.xc_wdt_start)
+    locale$$code                             0x1101d198   Section       44  lc_numeric_c.o(locale$$code)
+    locale$$code                             0x1101d1c4   Section       44  lc_ctype_c.o(locale$$code)
+    x$fpl$fadd                               0x1101d1f0   Section      140  faddsub.o(x$fpl$fadd)
+    _fadd1                                   0x1101d1fd   Thumb Code     0  faddsub.o(x$fpl$fadd)
+    x$fpl$fmul                               0x1101d27c   Section      176  fmul.o(x$fpl$fmul)
+    x$fpl$frsb                               0x1101d32c   Section       24  faddsub.o(x$fpl$frsb)
+    x$fpl$fsub                               0x1101d344   Section      208  faddsub.o(x$fpl$fsub)
+    _fsub1                                   0x1101d351   Thumb Code     0  faddsub.o(x$fpl$fsub)
+    x$fpl$printf1                            0x1101d414   Section       16  printf1.o(x$fpl$printf1)
+    x$fpl$printf2                            0x1101d424   Section       16  printf2.o(x$fpl$printf2)
+    .constdata                               0x1101d434   Section       68  app_task.o(.constdata)
+    x$fpl$usenofp                            0x1101d434   Section        0  usenofp.o(x$fpl$usenofp)
+    g_scan_name_default                      0x1101d434   Data          12  app_task.o(.constdata)
+    .constdata                               0x1101d478   Section        8  app_task.o(.constdata)
+    .constdata                               0x1101d480   Section      146  usr_client.o(.constdata)
+    cli_cb                                   0x1101d480   Data          48  usr_client.o(.constdata)
+    __func__                                 0x1101d4b0   Data          20  usr_client.o(.constdata)
+    __func__                                 0x1101d4c4   Data          16  usr_client.o(.constdata)
+    __func__                                 0x1101d4d4   Data          11  usr_client.o(.constdata)
+    __func__                                 0x1101d4df   Data          16  usr_client.o(.constdata)
+    __func__                                 0x1101d4ef   Data          16  usr_client.o(.constdata)
+    __func__                                 0x1101d4ff   Data          19  usr_client.o(.constdata)
+    .constdata                               0x1101d514   Section        2  arch_main.o(.constdata)
+    .constdata                               0x1101d518   Section       40  app_sec.o(.constdata)
+    .constdata                               0x1101d540   Section        8  app_sec.o(.constdata)
+    .constdata                               0x1101d548   Section      222  usr_server.o(.constdata)
+    custom_server_atts                       0x1101d54c   Data         120  usr_server.o(.constdata)
+    custom_src_cb                            0x1101d5c4   Data          20  usr_server.o(.constdata)
+    __func__                                 0x1101d5d8   Data          25  usr_server.o(.constdata)
+    __func__                                 0x1101d5f1   Data          27  usr_server.o(.constdata)
+    __func__                                 0x1101d60c   Data          26  usr_server.o(.constdata)
+    .constdata                               0x1101d626   Section        6  app_business.o(.constdata)
+    s_vibe_click_cycle                       0x1101d626   Data           6  app_business.o(.constdata)
+    .constdata                               0x1101d62c   Section        4  xc_drv_timer.o(.constdata)
+    timer_offset                             0x1101d62c   Data           4  xc_drv_timer.o(.constdata)
+    .constdata                               0x1101d630   Section        6  xc_drv_uart.o(.constdata)
+    uart_offset                              0x1101d630   Data           6  xc_drv_uart.o(.constdata)
+    .constdata                               0x1101d636   Section       31  xc_drv_pwm.o(.constdata)
+    pwm_offset                               0x1101d636   Data          12  xc_drv_pwm.o(.constdata)
+    __func__                                 0x1101d642   Data          19  xc_drv_pwm.o(.constdata)
+    .constdata                               0x1101d655   Section        4  nvds.o(.constdata)
+    .constdata                               0x1101d659   Section       40  _printf_hex_int_ll_ptr.o(.constdata)
+    uc_hextab                                0x1101d659   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
+    lc_hextab                                0x1101d66d   Data          20  _printf_hex_int_ll_ptr.o(.constdata)
+    .constdata                               0x1101d681   Section       17  __printf_flags_ss_wp.o(.constdata)
+    maptable                                 0x1101d681   Data          17  __printf_flags_ss_wp.o(.constdata)
+    .constdata                               0x1101d692   Section       64  fdiv.o(.constdata)
+    fdiv_tab                                 0x1101d692   Data          64  fdiv.o(.constdata)
+    .constdata                               0x1101d6d4   Section        8  _printf_wctomb.o(.constdata)
+    initial_mbstate                          0x1101d6d4   Data           8  _printf_wctomb.o(.constdata)
+    .constdata                               0x1101d6dc   Section       38  _printf_fp_hex.o(.constdata)
+    lc_hextab                                0x1101d6dc   Data          19  _printf_fp_hex.o(.constdata)
+    uc_hextab                                0x1101d6ef   Data          19  _printf_fp_hex.o(.constdata)
+    .constdata                               0x1101d704   Section      148  bigflt0.o(.constdata)
+    tenpwrs_x                                0x1101d704   Data          60  bigflt0.o(.constdata)
+    tenpwrs_i                                0x1101d740   Data          64  bigflt0.o(.constdata)
+    .conststring                             0x1101d798   Section      443  app_task.o(.conststring)
+    .conststring                             0x1101d954   Section      420  usr_client.o(.conststring)
+    .conststring                             0x1101daf8   Section       74  usr_server.o(.conststring)
+    .conststring                             0x1101db44   Section       98  xc_drv_pwm.o(.conststring)
+    locale$$data                             0x1101dbe8   Section       28  lc_numeric_c.o(locale$$data)
+    __lcnum_c_name                           0x1101dbec   Data           2  lc_numeric_c.o(locale$$data)
+    __lcnum_c_start                          0x1101dbf4   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_point                          0x1101dc00   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_thousands                      0x1101dc02   Data           0  lc_numeric_c.o(locale$$data)
+    __lcnum_c_grouping                       0x1101dc03   Data           0  lc_numeric_c.o(locale$$data)
+    locale$$data                             0x1101dc04   Section      272  lc_ctype_c.o(locale$$data)
+    __lcnum_c_end                            0x1101dc04   Data           0  lc_numeric_c.o(locale$$data)
+    __lcctype_c_name                         0x1101dc08   Data           2  lc_ctype_c.o(locale$$data)
+    __lcctype_c_start                        0x1101dc10   Data           0  lc_ctype_c.o(locale$$data)
+    __lcctype_c_end                          0x1101dd14   Data           0  lc_ctype_c.o(locale$$data)
 
     Global Symbols
 
@@ -4022,50 +4020,50 @@ Image Symbol Table
     timer0_callback                          0x100032f1   Thumb Code     2  sleep.o(ram_code)
     rf_rssi_convert                          0x100032f5   Thumb Code    14  arch_main.o(ram_code)
     PendSV_Handler                           0x10003303   Thumb Code    34  arch_main.o(ram_code)
-    timer1_callback                          0x10003331   Thumb Code    70  scheduler.o(ram_code)
-    gpio_intr_callback                       0x10003381   Thumb Code    44  key_interrupt.o(ram_code)
-    xc_fmc_spi_init_oprt                     0x10003513   Thumb Code   138  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_wake_up                 0x1000359d   Thumb Code    40  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_write_page              0x1000362d   Thumb Code   122  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_otp_read_page                 0x100036a7   Thumb Code   166  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_read_page               0x1000374d   Thumb Code   126  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_read                    0x100037cb   Thumb Code   142  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_ruid                    0x10003859   Thumb Code   104  xc_drv_fmc_spi.o(ram_code)
-    xc_fmc_spi_flash_rdid                    0x100038c1   Thumb Code    86  xc_drv_fmc_spi.o(ram_code)
-    MPU_Handler                              0x10003959   Thumb Code   170  xc_drv_bor.o(ram_code)
-    __stdout                                 0x10003a10   Data           4  system_xinc.o(.data)
-    connect_idle                             0x10003a14   Data           1  app_task.o(.data)
-    app_state                                0x10003a1d   Data           1  app_task.o(.data)
-    cli_user_lid                             0x10003a1e   Data           1  usr_client.o(.data)
-    cli_tx_hdl                               0x10003a20   Data           2  usr_client.o(.data)
-    cli_rx_hdl                               0x10003a22   Data           2  usr_client.o(.data)
-    cli_ntf_ccc_hdl                          0x10003a24   Data           2  usr_client.o(.data)
-    bond_flag                                0x10003a28   Data           1  app_sec.o(.data)
-    app_sec_env                              0x10003a29   Data           1  app_sec.o(.data)
-    srv_user_lid                             0x10003a2a   Data           1  usr_server.o(.data)
-    custom_svc_tx_char_notify                0x10003a2b   Data           1  usr_server.o(.data)
-    custom_svc_start_hdl                     0x10003a2c   Data           2  usr_server.o(.data)
-    last_che_state                           0x10003a30   Data           1  app_business.o(.data)
-    last_bat_state                           0x10003a31   Data           1  app_business.o(.data)
-    charging_stable                          0x10003a32   Data           1  app_business.o(.data)
-    che_high_time                            0x10003a38   Data           4  app_business.o(.data)
-    tick                                     0x10003a74   Data           2  scheduler.o(.data)
-    g_battery_level                          0x10003a7c   Data           1  battery_voltage.o(.data)
-    g_is_charging                            0x10003a80   Data           1  battery_voltage.o(.data)
-    g_battery_adc_val                        0x10003a86   Data           2  battery_voltage.o(.data)
-    g_battery_voltage                        0x10003a8c   Data           4  battery_voltage.o(.data)
-    timer_n_callback                         0x10003abc   Data          16  xc_drv_timer.o(.data)
-    period                                   0x10003ad8   Data           8  xc_drv_pwm.o(.data)
-    nvds_temp_buf                            0x10003ae0   Data           4  nvds.o(.data)
-    conn_dev                                 0x10003ae4   Data          45  app_task.o(ram_em)
-    app_env                                  0x10003b12   Data          56  app_task.o(ram_em)
-    write_buffer                             0x10003b4a   Data         512  nvds.o(ram_em)
-    adv_info                                 0x10003d5f   Data          28  arch_main.o(.bss)
-    clock_cb                                 0x10003d7c   Data          16  xc_drv_clock.o(.bss)
-    uart_ctl_block                           0x10003d8c   Data          12  xc_drv_uart.o(.bss)
-    nvds_env                                 0x10003dd8   Data          24  nvds.o(.bss)
-    __libspace_start                         0x10003df0   Data          96  libspace.o(.bss)
-    __temporary_stack_top$libspace           0x10003e50   Data           0  libspace.o(.bss)
+    timer1_callback                          0x10003331   Thumb Code    42  scheduler.o(ram_code)
+    gpio_intr_callback                       0x10003365   Thumb Code    44  key_interrupt.o(ram_code)
+    xc_fmc_spi_init_oprt                     0x100034f7   Thumb Code   138  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_wake_up                 0x10003581   Thumb Code    40  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_write_page              0x10003611   Thumb Code   122  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_otp_read_page                 0x1000368b   Thumb Code   166  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_read_page               0x10003731   Thumb Code   126  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_read                    0x100037af   Thumb Code   142  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_ruid                    0x1000383d   Thumb Code   104  xc_drv_fmc_spi.o(ram_code)
+    xc_fmc_spi_flash_rdid                    0x100038a5   Thumb Code    86  xc_drv_fmc_spi.o(ram_code)
+    MPU_Handler                              0x1000393d   Thumb Code   170  xc_drv_bor.o(ram_code)
+    __stdout                                 0x100039f4   Data           4  system_xinc.o(.data)
+    connect_idle                             0x100039f8   Data           1  app_task.o(.data)
+    app_state                                0x10003a01   Data           1  app_task.o(.data)
+    cli_user_lid                             0x10003a02   Data           1  usr_client.o(.data)
+    cli_tx_hdl                               0x10003a04   Data           2  usr_client.o(.data)
+    cli_rx_hdl                               0x10003a06   Data           2  usr_client.o(.data)
+    cli_ntf_ccc_hdl                          0x10003a08   Data           2  usr_client.o(.data)
+    bond_flag                                0x10003a0c   Data           1  app_sec.o(.data)
+    app_sec_env                              0x10003a0d   Data           1  app_sec.o(.data)
+    srv_user_lid                             0x10003a0e   Data           1  usr_server.o(.data)
+    custom_svc_tx_char_notify                0x10003a0f   Data           1  usr_server.o(.data)
+    custom_svc_start_hdl                     0x10003a10   Data           2  usr_server.o(.data)
+    last_che_state                           0x10003a14   Data           1  app_business.o(.data)
+    last_bat_state                           0x10003a15   Data           1  app_business.o(.data)
+    charging_stable                          0x10003a16   Data           1  app_business.o(.data)
+    che_high_time                            0x10003a1c   Data           4  app_business.o(.data)
+    tick                                     0x10003a56   Data           2  scheduler.o(.data)
+    g_battery_level                          0x10003a5c   Data           1  battery_voltage.o(.data)
+    g_is_charging                            0x10003a60   Data           1  battery_voltage.o(.data)
+    g_battery_adc_val                        0x10003a66   Data           2  battery_voltage.o(.data)
+    g_battery_voltage                        0x10003a6c   Data           4  battery_voltage.o(.data)
+    timer_n_callback                         0x10003a9c   Data          16  xc_drv_timer.o(.data)
+    period                                   0x10003ab8   Data           8  xc_drv_pwm.o(.data)
+    nvds_temp_buf                            0x10003ac0   Data           4  nvds.o(.data)
+    conn_dev                                 0x10003ac4   Data          45  app_task.o(ram_em)
+    app_env                                  0x10003af2   Data          56  app_task.o(ram_em)
+    write_buffer                             0x10003b2a   Data         512  nvds.o(ram_em)
+    adv_info                                 0x10003d3f   Data          28  arch_main.o(.bss)
+    clock_cb                                 0x10003d5c   Data          16  xc_drv_clock.o(.bss)
+    uart_ctl_block                           0x10003d6c   Data          12  xc_drv_uart.o(.bss)
+    nvds_env                                 0x10003db8   Data          24  nvds.o(.bss)
+    __libspace_start                         0x10003dd0   Data          96  libspace.o(.bss)
+    __temporary_stack_top$libspace           0x10003e30   Data           0  libspace.o(.bss)
     co_rand_word                             0x110041f9   Thumb Code     0  rom_symdefs.o ABSOLUTE
     co_random_init                           0x11004201   Thumb Code     0  rom_symdefs.o ABSOLUTE
     gapc_get_bdaddr                          0x1100526d   Thumb Code     0  rom_symdefs.o ABSOLUTE
@@ -4427,92 +4425,92 @@ Image Symbol Table
     rgb_led_set_effect                       0x1101b691   Thumb Code    46  rgb_led.o(i.rgb_led_set_effect)
     rgb_led_update                           0x1101b6c9   Thumb Code    92  rgb_led.o(i.rgb_led_update)
     rom_env_host_init                        0x1101b805   Thumb Code    24  arch_main.o(i.rom_env_host_init)
-    scheduler_init                           0x1101b82d   Thumb Code    56  scheduler.o(i.scheduler_init)
-    scheduler_task_exec                      0x1101b869   Thumb Code   102  scheduler.o(i.scheduler_task_exec)
-    scheduler_tick_update                    0x1101b8d9   Thumb Code    22  scheduler.o(i.scheduler_tick_update)
-    scheduler_timer_init                     0x1101b8f9   Thumb Code    68  scheduler.o(i.scheduler_timer_init)
-    set_single_addr_name                     0x1101b945   Thumb Code    92  arch_main.o(i.set_single_addr_name)
-    set_vector                               0x1101b9ad   Thumb Code    46  system_xinc.o(i.set_vector)
-    slave_send_data                          0x1101b9e9   Thumb Code    82  usr_server.o(i.slave_send_data)
-    sleep_init                               0x1101ba85   Thumb Code    38  sleep.o(i.sleep_init)
-    srv_get_hdl_from_att_idx                 0x1101bab5   Thumb Code    10  usr_server.o(i.srv_get_hdl_from_att_idx)
-    system_lightsleep_cfg                    0x1101bac5   Thumb Code    24  arch_main.o(i.system_lightsleep_cfg)
-    system_sleep_init                        0x1101bae9   Thumb Code    18  sleep.o(i.system_sleep_init)
-    systick_callback                         0x1101bb05   Thumb Code     2  xc_drv_systick.o(i.systick_callback)
-    timer2_callback                          0x1101bbc1   Thumb Code     2  xc_drv_timer.o(i.timer2_callback)
-    timer3_callback                          0x1101bbc3   Thumb Code     2  xc_drv_timer.o(i.timer3_callback)
-    uart_user_handler                        0x1101bbc5   Thumb Code   138  xc_drv_uart.o(i.uart_user_handler)
-    usr_cli_feat_enable                      0x1101bc75   Thumb Code   114  usr_client.o(i.usr_cli_feat_enable)
-    wdt_init                                 0x1101bd69   Thumb Code    26  arch_main.o(i.wdt_init)
-    xc_adc_channel_gpio_config               0x1101bd85   Thumb Code   106  xc_drv_adc.o(i.xc_adc_channel_gpio_config)
-    xc_adc_data_average                      0x1101bdf5   Thumb Code   120  xc_drv_adc.o(i.xc_adc_data_average)
-    xc_adc_init                              0x1101be89   Thumb Code   210  xc_drv_adc.o(i.xc_adc_init)
-    xc_adc_start_get_value                   0x1101bf65   Thumb Code   182  xc_drv_adc.o(i.xc_adc_start_get_value)
-    xc_ble_gatt_cli_event_register           0x1101c04d   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_cli_event_register)
-    xc_ble_gatt_cli_indicate_cfm             0x1101c055   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_cli_indicate_cfm)
-    xc_ble_gatt_cli_write                    0x1101c05d   Thumb Code    74  xc_gatt_client_api.o(i.xc_ble_gatt_cli_write)
-    xc_ble_gatt_service_add                  0x1101c0a7   Thumb Code    22  xc_gatt_server_api.o(i.xc_ble_gatt_service_add)
-    xc_ble_gatt_user_cli_register            0x1101c0bd   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_user_cli_register)
-    xc_ble_init_create                       0x1101c0c5   Thumb Code    36  xc_gap_api.o(i.xc_ble_init_create)
-    xc_ble_init_start                        0x1101c0e9   Thumb Code    54  xc_gap_api.o(i.xc_ble_init_start)
-    xc_ble_scan_create                       0x1101c125   Thumb Code    36  xc_gap_api.o(i.xc_ble_scan_create)
-    xc_ble_scan_start                        0x1101c149   Thumb Code    38  xc_gap_api.o(i.xc_ble_scan_start)
-    xc_ble_set_irk                           0x1101c175   Thumb Code    40  xc_gap_api.o(i.xc_ble_set_irk)
-    xc_bor_init                              0x1101c1a1   Thumb Code    40  xc_drv_bor.o(i.xc_bor_init)
-    xc_clock_bbpll_common_cfg                0x1101c1d1   Thumb Code    50  xc_drv_clock.o(i.xc_clock_bbpll_common_cfg)
-    xc_clock_bbpll_freq_cfg                  0x1101c211   Thumb Code   224  xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg)
-    xc_clock_hfclk_in_get                    0x1101c2fd   Thumb Code     6  xc_drv_clock.o(i.xc_clock_hfclk_in_get)
-    xc_clock_hfclk_set                       0x1101c309   Thumb Code   192  xc_drv_clock.o(i.xc_clock_hfclk_set)
-    xc_clock_init_cfg                        0x1101c3e5   Thumb Code    22  xc_drv_clock.o(i.xc_clock_init_cfg)
-    xc_clock_lfclk_in_get                    0x1101c3fd   Thumb Code     6  xc_drv_clock.o(i.xc_clock_lfclk_in_get)
-    xc_clock_lfclk_set                       0x1101c409   Thumb Code    96  xc_drv_clock.o(i.xc_clock_lfclk_set)
-    xc_clock_lfclk_src_get                   0x1101c475   Thumb Code     6  xc_drv_clock.o(i.xc_clock_lfclk_src_get)
-    xc_gpio_direction_config                 0x1101c481   Thumb Code    24  xc_drv_gpio.o(i.xc_gpio_direction_config)
-    xc_gpio_fun_sel                          0x1101c49d   Thumb Code    36  xc_drv_gpio.o(i.xc_gpio_fun_sel)
-    xc_gpio_init                             0x1101c4c5   Thumb Code    46  xc_drv_gpio.o(i.xc_gpio_init)
-    xc_gpio_it_config                        0x1101c4f5   Thumb Code    46  xc_drv_gpio.o(i.xc_gpio_it_config)
-    xc_gpio_mux_ctl                          0x1101c529   Thumb Code    70  xc_drv_gpio.o(i.xc_gpio_mux_ctl)
-    xc_gpio_pull_config                      0x1101c575   Thumb Code   228  xc_drv_gpio.o(i.xc_gpio_pull_config)
-    xc_gpio_read_pin                         0x1101c65d   Thumb Code    30  xc_drv_gpio.o(i.xc_gpio_read_pin)
-    xc_hfclk_set                             0x1101c681   Thumb Code    58  xc_drv_clock.o(i.xc_hfclk_set)
-    xc_pwm_dutycycle_set                     0x1101c6c1   Thumb Code   104  xc_drv_pwm.o(i.xc_pwm_dutycycle_set)
-    xc_pwm_init                              0x1101c731   Thumb Code   208  xc_drv_pwm.o(i.xc_pwm_init)
-    xc_pwm_start                             0x1101c811   Thumb Code    22  xc_drv_pwm.o(i.xc_pwm_start)
-    xc_pwm_stop                              0x1101c831   Thumb Code    20  xc_drv_pwm.o(i.xc_pwm_stop)
-    xc_pwr_gpio_sleep_config                 0x1101c84d   Thumb Code   120  xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config)
-    xc_pwr_vol_set                           0x1101c8d1   Thumb Code    70  xc_drv_pwr.o(i.xc_pwr_vol_set)
-    xc_system_param_check                    0x1101c92d   Thumb Code   230  xc_drv_clock.o(i.xc_system_param_check)
-    xc_systick_unit_get                      0x1101cb49   Thumb Code     6  xc_drv_clock.o(i.xc_systick_unit_get)
-    xc_timer_init                            0x1101cb55   Thumb Code   274  xc_drv_timer.o(i.xc_timer_init)
-    xc_timer_set_value                       0x1101cc75   Thumb Code    32  xc_drv_timer.o(i.xc_timer_set_value)
-    xc_timer_start                           0x1101cc9d   Thumb Code    48  xc_drv_timer.o(i.xc_timer_start)
-    xc_uart_init                             0x1101cda5   Thumb Code   476  xc_drv_uart.o(i.xc_uart_init)
-    xc_unique_identification_read            0x1101cf95   Thumb Code   228  xc_drv_fmc_spi.o(i.xc_unique_identification_read)
-    xc_wdt_init                              0x1101d07d   Thumb Code    94  xc_drv_wdt.o(i.xc_wdt_init)
-    xc_wdt_refresh                           0x1101d0e5   Thumb Code    56  xc_drv_wdt.o(i.xc_wdt_refresh)
-    xc_wdt_reload                            0x1101d125   Thumb Code    60  xc_drv_wdt.o(i.xc_wdt_reload)
-    xc_wdt_start                             0x1101d169   Thumb Code    44  xc_drv_wdt.o(i.xc_wdt_start)
-    _get_lc_numeric                          0x1101d19d   Thumb Code    44  lc_numeric_c.o(locale$$code)
-    _get_lc_ctype                            0x1101d1c9   Thumb Code    44  lc_ctype_c.o(locale$$code)
-    __aeabi_fadd                             0x1101d1f5   Thumb Code     0  faddsub.o(x$fpl$fadd)
-    _fadd                                    0x1101d1f5   Thumb Code   134  faddsub.o(x$fpl$fadd)
-    __aeabi_fmul                             0x1101d281   Thumb Code     0  fmul.o(x$fpl$fmul)
-    _fmul                                    0x1101d281   Thumb Code   172  fmul.o(x$fpl$fmul)
-    __aeabi_frsub                            0x1101d331   Thumb Code     0  faddsub.o(x$fpl$frsb)
-    _frsb                                    0x1101d331   Thumb Code    24  faddsub.o(x$fpl$frsb)
-    __aeabi_fsub                             0x1101d349   Thumb Code     0  faddsub.o(x$fpl$fsub)
-    _fsub                                    0x1101d349   Thumb Code   204  faddsub.o(x$fpl$fsub)
-    _printf_fp_dec                           0x1101d419   Thumb Code    16  printf1.o(x$fpl$printf1)
-    _printf_fp_hex                           0x1101d429   Thumb Code    16  printf2.o(x$fpl$printf2)
-    __I$use$fp                               0x1101d438   Number         0  usenofp.o(x$fpl$usenofp)
-    TASK_DESC_APP                            0x1101d444   Data          12  app_task.o(.constdata)
-    app_msg_handler_tab                      0x1101d47c   Data           8  app_task.o(.constdata)
-    app_sec_msg_handler_list                 0x1101d51c   Data          40  app_sec.o(.constdata)
-    app_sec_handlers                         0x1101d544   Data           8  app_sec.o(.constdata)
-    nvds_magic_number                        0x1101d659   Data           4  nvds.o(.constdata)
-    Region$$Table$$Base                      0x1101dbac   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x1101dbec   Number         0  anon$$obj.o(Region$$Table)
-    __ctype                                  0x1101dc15   Data           0  lc_ctype_c.o(locale$$data)
+    scheduler_init                           0x1101b82d   Thumb Code    60  scheduler.o(i.scheduler_init)
+    scheduler_task_exec                      0x1101b86d   Thumb Code   102  scheduler.o(i.scheduler_task_exec)
+    scheduler_tick_update                    0x1101b8dd   Thumb Code    22  scheduler.o(i.scheduler_tick_update)
+    scheduler_timer_init                     0x1101b8fd   Thumb Code    62  scheduler.o(i.scheduler_timer_init)
+    set_single_addr_name                     0x1101b941   Thumb Code    92  arch_main.o(i.set_single_addr_name)
+    set_vector                               0x1101b9a9   Thumb Code    46  system_xinc.o(i.set_vector)
+    slave_send_data                          0x1101b9e5   Thumb Code    82  usr_server.o(i.slave_send_data)
+    sleep_init                               0x1101ba81   Thumb Code    38  sleep.o(i.sleep_init)
+    srv_get_hdl_from_att_idx                 0x1101bab1   Thumb Code    10  usr_server.o(i.srv_get_hdl_from_att_idx)
+    system_lightsleep_cfg                    0x1101bac1   Thumb Code    24  arch_main.o(i.system_lightsleep_cfg)
+    system_sleep_init                        0x1101bae5   Thumb Code    18  sleep.o(i.system_sleep_init)
+    systick_callback                         0x1101bb01   Thumb Code     2  xc_drv_systick.o(i.systick_callback)
+    timer2_callback                          0x1101bbbd   Thumb Code     2  xc_drv_timer.o(i.timer2_callback)
+    timer3_callback                          0x1101bbbf   Thumb Code     2  xc_drv_timer.o(i.timer3_callback)
+    uart_user_handler                        0x1101bbc1   Thumb Code   138  xc_drv_uart.o(i.uart_user_handler)
+    usr_cli_feat_enable                      0x1101bc71   Thumb Code   114  usr_client.o(i.usr_cli_feat_enable)
+    wdt_init                                 0x1101bd65   Thumb Code    26  arch_main.o(i.wdt_init)
+    xc_adc_channel_gpio_config               0x1101bd81   Thumb Code   106  xc_drv_adc.o(i.xc_adc_channel_gpio_config)
+    xc_adc_data_average                      0x1101bdf1   Thumb Code   120  xc_drv_adc.o(i.xc_adc_data_average)
+    xc_adc_init                              0x1101be85   Thumb Code   210  xc_drv_adc.o(i.xc_adc_init)
+    xc_adc_start_get_value                   0x1101bf61   Thumb Code   182  xc_drv_adc.o(i.xc_adc_start_get_value)
+    xc_ble_gatt_cli_event_register           0x1101c049   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_cli_event_register)
+    xc_ble_gatt_cli_indicate_cfm             0x1101c051   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_cli_indicate_cfm)
+    xc_ble_gatt_cli_write                    0x1101c059   Thumb Code    74  xc_gatt_client_api.o(i.xc_ble_gatt_cli_write)
+    xc_ble_gatt_service_add                  0x1101c0a3   Thumb Code    22  xc_gatt_server_api.o(i.xc_ble_gatt_service_add)
+    xc_ble_gatt_user_cli_register            0x1101c0b9   Thumb Code     8  xc_gatt_client_api.o(i.xc_ble_gatt_user_cli_register)
+    xc_ble_init_create                       0x1101c0c1   Thumb Code    36  xc_gap_api.o(i.xc_ble_init_create)
+    xc_ble_init_start                        0x1101c0e5   Thumb Code    54  xc_gap_api.o(i.xc_ble_init_start)
+    xc_ble_scan_create                       0x1101c121   Thumb Code    36  xc_gap_api.o(i.xc_ble_scan_create)
+    xc_ble_scan_start                        0x1101c145   Thumb Code    38  xc_gap_api.o(i.xc_ble_scan_start)
+    xc_ble_set_irk                           0x1101c171   Thumb Code    40  xc_gap_api.o(i.xc_ble_set_irk)
+    xc_bor_init                              0x1101c19d   Thumb Code    40  xc_drv_bor.o(i.xc_bor_init)
+    xc_clock_bbpll_common_cfg                0x1101c1cd   Thumb Code    50  xc_drv_clock.o(i.xc_clock_bbpll_common_cfg)
+    xc_clock_bbpll_freq_cfg                  0x1101c20d   Thumb Code   224  xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg)
+    xc_clock_hfclk_in_get                    0x1101c2f9   Thumb Code     6  xc_drv_clock.o(i.xc_clock_hfclk_in_get)
+    xc_clock_hfclk_set                       0x1101c305   Thumb Code   192  xc_drv_clock.o(i.xc_clock_hfclk_set)
+    xc_clock_init_cfg                        0x1101c3e1   Thumb Code    22  xc_drv_clock.o(i.xc_clock_init_cfg)
+    xc_clock_lfclk_in_get                    0x1101c3f9   Thumb Code     6  xc_drv_clock.o(i.xc_clock_lfclk_in_get)
+    xc_clock_lfclk_set                       0x1101c405   Thumb Code    96  xc_drv_clock.o(i.xc_clock_lfclk_set)
+    xc_clock_lfclk_src_get                   0x1101c471   Thumb Code     6  xc_drv_clock.o(i.xc_clock_lfclk_src_get)
+    xc_gpio_direction_config                 0x1101c47d   Thumb Code    24  xc_drv_gpio.o(i.xc_gpio_direction_config)
+    xc_gpio_fun_sel                          0x1101c499   Thumb Code    36  xc_drv_gpio.o(i.xc_gpio_fun_sel)
+    xc_gpio_init                             0x1101c4c1   Thumb Code    46  xc_drv_gpio.o(i.xc_gpio_init)
+    xc_gpio_it_config                        0x1101c4f1   Thumb Code    46  xc_drv_gpio.o(i.xc_gpio_it_config)
+    xc_gpio_mux_ctl                          0x1101c525   Thumb Code    70  xc_drv_gpio.o(i.xc_gpio_mux_ctl)
+    xc_gpio_pull_config                      0x1101c571   Thumb Code   228  xc_drv_gpio.o(i.xc_gpio_pull_config)
+    xc_gpio_read_pin                         0x1101c659   Thumb Code    30  xc_drv_gpio.o(i.xc_gpio_read_pin)
+    xc_hfclk_set                             0x1101c67d   Thumb Code    58  xc_drv_clock.o(i.xc_hfclk_set)
+    xc_pwm_dutycycle_set                     0x1101c6bd   Thumb Code   104  xc_drv_pwm.o(i.xc_pwm_dutycycle_set)
+    xc_pwm_init                              0x1101c72d   Thumb Code   208  xc_drv_pwm.o(i.xc_pwm_init)
+    xc_pwm_start                             0x1101c80d   Thumb Code    22  xc_drv_pwm.o(i.xc_pwm_start)
+    xc_pwm_stop                              0x1101c82d   Thumb Code    20  xc_drv_pwm.o(i.xc_pwm_stop)
+    xc_pwr_gpio_sleep_config                 0x1101c849   Thumb Code   120  xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config)
+    xc_pwr_vol_set                           0x1101c8cd   Thumb Code    70  xc_drv_pwr.o(i.xc_pwr_vol_set)
+    xc_system_param_check                    0x1101c929   Thumb Code   230  xc_drv_clock.o(i.xc_system_param_check)
+    xc_systick_unit_get                      0x1101cb45   Thumb Code     6  xc_drv_clock.o(i.xc_systick_unit_get)
+    xc_timer_init                            0x1101cb51   Thumb Code   274  xc_drv_timer.o(i.xc_timer_init)
+    xc_timer_set_value                       0x1101cc71   Thumb Code    32  xc_drv_timer.o(i.xc_timer_set_value)
+    xc_timer_start                           0x1101cc99   Thumb Code    48  xc_drv_timer.o(i.xc_timer_start)
+    xc_uart_init                             0x1101cda1   Thumb Code   476  xc_drv_uart.o(i.xc_uart_init)
+    xc_unique_identification_read            0x1101cf91   Thumb Code   228  xc_drv_fmc_spi.o(i.xc_unique_identification_read)
+    xc_wdt_init                              0x1101d079   Thumb Code    94  xc_drv_wdt.o(i.xc_wdt_init)
+    xc_wdt_refresh                           0x1101d0e1   Thumb Code    56  xc_drv_wdt.o(i.xc_wdt_refresh)
+    xc_wdt_reload                            0x1101d121   Thumb Code    60  xc_drv_wdt.o(i.xc_wdt_reload)
+    xc_wdt_start                             0x1101d165   Thumb Code    44  xc_drv_wdt.o(i.xc_wdt_start)
+    _get_lc_numeric                          0x1101d199   Thumb Code    44  lc_numeric_c.o(locale$$code)
+    _get_lc_ctype                            0x1101d1c5   Thumb Code    44  lc_ctype_c.o(locale$$code)
+    __aeabi_fadd                             0x1101d1f1   Thumb Code     0  faddsub.o(x$fpl$fadd)
+    _fadd                                    0x1101d1f1   Thumb Code   134  faddsub.o(x$fpl$fadd)
+    __aeabi_fmul                             0x1101d27d   Thumb Code     0  fmul.o(x$fpl$fmul)
+    _fmul                                    0x1101d27d   Thumb Code   172  fmul.o(x$fpl$fmul)
+    __aeabi_frsub                            0x1101d32d   Thumb Code     0  faddsub.o(x$fpl$frsb)
+    _frsb                                    0x1101d32d   Thumb Code    24  faddsub.o(x$fpl$frsb)
+    __aeabi_fsub                             0x1101d345   Thumb Code     0  faddsub.o(x$fpl$fsub)
+    _fsub                                    0x1101d345   Thumb Code   204  faddsub.o(x$fpl$fsub)
+    _printf_fp_dec                           0x1101d415   Thumb Code    16  printf1.o(x$fpl$printf1)
+    _printf_fp_hex                           0x1101d425   Thumb Code    16  printf2.o(x$fpl$printf2)
+    __I$use$fp                               0x1101d434   Number         0  usenofp.o(x$fpl$usenofp)
+    TASK_DESC_APP                            0x1101d440   Data          12  app_task.o(.constdata)
+    app_msg_handler_tab                      0x1101d478   Data           8  app_task.o(.constdata)
+    app_sec_msg_handler_list                 0x1101d518   Data          40  app_sec.o(.constdata)
+    app_sec_handlers                         0x1101d540   Data           8  app_sec.o(.constdata)
+    nvds_magic_number                        0x1101d655   Data           4  nvds.o(.constdata)
+    Region$$Table$$Base                      0x1101dba8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x1101dbe8   Number         0  anon$$obj.o(Region$$Table)
+    __ctype                                  0x1101dc11   Data           0  lc_ctype_c.o(locale$$data)
 
 
 
@@ -4522,249 +4520,249 @@ Memory Map of the image
 
   Image Entry point : 0x110160c1
 
-  Load Region LOAD (Base: 0x11016000, Size: 0x00008964, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00008674])
+  Load Region LOAD (Base: 0x11016000, Size: 0x00008940, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x00008654])
 
-    Execution Region RW1 (Exec base: 0x10000100, Load base: 0x1101dd18, Size: 0x000006f0, Max: 0xffffffff, ABSOLUTE)
+    Execution Region RW1 (Exec base: 0x10000100, Load base: 0x1101dd14, Size: 0x000006f0, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x10000100        -       0x000006f0   Zero   RW            1    STACK               startup_xinc.o
 
 
-    Execution Region RW (Exec base: 0x10003100, Load base: 0x1101dd18, Size: 0x00000d50, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x0000004c])
+    Execution Region RW (Exec base: 0x10003100, Load base: 0x1101dd14, Size: 0x00000d30, Max: 0xffffffff, ABSOLUTE, COMPRESSED[0x0000004c])
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x10003100   0x1101dd18   0x00000040   Code   RO         4470    .text               c_p.l(rt_memclr.o)
-    0x10003140   0x1101dd58   0x0000015a   Code   RO         4472    .text               c_p.l(aeabi_sdiv.o)
+    0x10003100   0x1101dd14   0x00000040   Code   RO         4467    .text               c_p.l(rt_memclr.o)
+    0x10003140   0x1101dd54   0x0000015a   Code   RO         4469    .text               c_p.l(aeabi_sdiv.o)
     0x1000329a   COMPRESSED   0x00000002   PAD
-    0x1000329c   0x1101deb4   0x0000000c   Ven    RO         4802    Veneer$$Code        anon$$obj.o
-    0x100032a8   0x1101dec0   0x0000000c   Ven    RO         4803    Veneer$$Code        anon$$obj.o
-    0x100032b4   0x1101decc   0x0000000c   Ven    RO         4804    Veneer$$Code        anon$$obj.o
-    0x100032c0   0x1101ded8   0x0000000c   Ven    RO         4805    Veneer$$Code        anon$$obj.o
-    0x100032cc   0x1101dee4   0x0000000c   Ven    RO         4806    Veneer$$Code        anon$$obj.o
-    0x100032d8   0x1101def0   0x00000018   Code   RO           17    ram_code            system_xinc.o
-    0x100032f0   0x1101df08   0x00000002   Code   RO          938    ram_code            sleep.o
+    0x1000329c   0x1101deb0   0x0000000c   Ven    RO         4799    Veneer$$Code        anon$$obj.o
+    0x100032a8   0x1101debc   0x0000000c   Ven    RO         4800    Veneer$$Code        anon$$obj.o
+    0x100032b4   0x1101dec8   0x0000000c   Ven    RO         4801    Veneer$$Code        anon$$obj.o
+    0x100032c0   0x1101ded4   0x0000000c   Ven    RO         4802    Veneer$$Code        anon$$obj.o
+    0x100032cc   0x1101dee0   0x0000000c   Ven    RO         4803    Veneer$$Code        anon$$obj.o
+    0x100032d8   0x1101deec   0x00000018   Code   RO           17    ram_code            system_xinc.o
+    0x100032f0   0x1101df04   0x00000002   Code   RO          938    ram_code            sleep.o
     0x100032f2   COMPRESSED   0x00000002   PAD
-    0x100032f4   0x1101df0c   0x0000003c   Code   RO         1192    ram_code            arch_main.o
-    0x10003330   0x1101df48   0x00000050   Code   RO         1561    ram_code            scheduler.o
-    0x10003380   0x1101df98   0x00000030   Code   RO         1707    ram_code            key_interrupt.o
-    0x100033b0   0x1101dfc8   0x000005a8   Code   RO         3178    ram_code            xc_drv_fmc_spi.o
-    0x10003958   0x1101e570   0x000000b8   Code   RO         3300    ram_code            xc_drv_bor.o
-    0x10003a10   COMPRESSED   0x00000004   Data   RW           18    .data               system_xinc.o
-    0x10003a14   COMPRESSED   0x00000009   Data   RW          343    .data               app_task.o
-    0x10003a1d   COMPRESSED   0x00000001   Data   RW          344    .data               app_task.o
-    0x10003a1e   COMPRESSED   0x00000008   Data   RW          724    .data               usr_client.o
-    0x10003a26   COMPRESSED   0x00000002   Data   RW          846    .data               ble_central_data_handler.o
-    0x10003a28   COMPRESSED   0x00000002   Data   RW         1292    .data               app_sec.o
-    0x10003a2a   COMPRESSED   0x00000004   Data   RW         1382    .data               usr_server.o
-    0x10003a2e   COMPRESSED   0x00000002   PAD
-    0x10003a30   COMPRESSED   0x0000003c   Data   RW         1442    .data               app_business.o
-    0x10003a6c   COMPRESSED   0x00000010   Data   RW         1562    .data               scheduler.o
-    0x10003a7c   COMPRESSED   0x00000014   Data   RW         1651    .data               battery_voltage.o
-    0x10003a90   COMPRESSED   0x00000020   Data   RW         1708    .data               key_interrupt.o
-    0x10003ab0   COMPRESSED   0x00000006   Data   RW         1774    .data               motor_driver.o
-    0x10003ab6   COMPRESSED   0x00000006   Data   RW         1836    .data               rgb_led.o
-    0x10003abc   COMPRESSED   0x00000010   Data   RW         2701    .data               xc_drv_timer.o
-    0x10003acc   COMPRESSED   0x00000002   Data   RW         3369    .data               xc_drv_adc.o
-    0x10003ace   COMPRESSED   0x00000002   PAD
-    0x10003ad0   COMPRESSED   0x00000010   Data   RW         3637    .data               xc_drv_pwm.o
-    0x10003ae0   COMPRESSED   0x00000004   Data   RW         4307    .data               nvds.o
-    0x10003ae4   COMPRESSED   0x00000066   Data   RW          345    ram_em              app_task.o
-    0x10003b4a   COMPRESSED   0x00000200   Data   RW         4308    ram_em              nvds.o
-    0x10003d4a   COMPRESSED   0x00000002   PAD
-    0x10003d4c        -       0x00000013   Zero   RW          339    .bss                app_task.o
-    0x10003d5f        -       0x0000001c   Zero   RW         1193    .bss                arch_main.o
-    0x10003d7b   COMPRESSED   0x00000001   PAD
-    0x10003d7c        -       0x00000010   Zero   RW         1986    .bss                xc_drv_clock.o
-    0x10003d8c        -       0x0000000c   Zero   RW         2899    .bss                xc_drv_uart.o
-    0x10003d98        -       0x00000040   Zero   RW         3368    .bss                xc_drv_adc.o
-    0x10003dd8        -       0x00000018   Zero   RW         4305    .bss                nvds.o
-    0x10003df0        -       0x00000060   Zero   RW         4633    .bss                c_p.l(libspace.o)
-    0x10003e50        -       0x00000000   Zero   RW            2    HEAP                startup_xinc.o
+    0x100032f4   0x1101df08   0x0000003c   Code   RO         1192    ram_code            arch_main.o
+    0x10003330   0x1101df44   0x00000034   Code   RO         1561    ram_code            scheduler.o
+    0x10003364   0x1101df78   0x00000030   Code   RO         1704    ram_code            key_interrupt.o
+    0x10003394   0x1101dfa8   0x000005a8   Code   RO         3175    ram_code            xc_drv_fmc_spi.o
+    0x1000393c   0x1101e550   0x000000b8   Code   RO         3297    ram_code            xc_drv_bor.o
+    0x100039f4   COMPRESSED   0x00000004   Data   RW           18    .data               system_xinc.o
+    0x100039f8   COMPRESSED   0x00000009   Data   RW          343    .data               app_task.o
+    0x10003a01   COMPRESSED   0x00000001   Data   RW          344    .data               app_task.o
+    0x10003a02   COMPRESSED   0x00000008   Data   RW          724    .data               usr_client.o
+    0x10003a0a   COMPRESSED   0x00000002   Data   RW          846    .data               ble_central_data_handler.o
+    0x10003a0c   COMPRESSED   0x00000002   Data   RW         1292    .data               app_sec.o
+    0x10003a0e   COMPRESSED   0x00000004   Data   RW         1382    .data               usr_server.o
+    0x10003a12   COMPRESSED   0x00000002   PAD
+    0x10003a14   COMPRESSED   0x0000003c   Data   RW         1442    .data               app_business.o
+    0x10003a50   COMPRESSED   0x0000000c   Data   RW         1562    .data               scheduler.o
+    0x10003a5c   COMPRESSED   0x00000014   Data   RW         1648    .data               battery_voltage.o
+    0x10003a70   COMPRESSED   0x00000020   Data   RW         1705    .data               key_interrupt.o
+    0x10003a90   COMPRESSED   0x00000006   Data   RW         1771    .data               motor_driver.o
+    0x10003a96   COMPRESSED   0x00000006   Data   RW         1833    .data               rgb_led.o
+    0x10003a9c   COMPRESSED   0x00000010   Data   RW         2698    .data               xc_drv_timer.o
+    0x10003aac   COMPRESSED   0x00000002   Data   RW         3366    .data               xc_drv_adc.o
+    0x10003aae   COMPRESSED   0x00000002   PAD
+    0x10003ab0   COMPRESSED   0x00000010   Data   RW         3634    .data               xc_drv_pwm.o
+    0x10003ac0   COMPRESSED   0x00000004   Data   RW         4304    .data               nvds.o
+    0x10003ac4   COMPRESSED   0x00000066   Data   RW          345    ram_em              app_task.o
+    0x10003b2a   COMPRESSED   0x00000200   Data   RW         4305    ram_em              nvds.o
+    0x10003d2a   COMPRESSED   0x00000002   PAD
+    0x10003d2c        -       0x00000013   Zero   RW          339    .bss                app_task.o
+    0x10003d3f        -       0x0000001c   Zero   RW         1193    .bss                arch_main.o
+    0x10003d5b   COMPRESSED   0x00000001   PAD
+    0x10003d5c        -       0x00000010   Zero   RW         1983    .bss                xc_drv_clock.o
+    0x10003d6c        -       0x0000000c   Zero   RW         2896    .bss                xc_drv_uart.o
+    0x10003d78        -       0x00000040   Zero   RW         3365    .bss                xc_drv_adc.o
+    0x10003db8        -       0x00000018   Zero   RW         4302    .bss                nvds.o
+    0x10003dd0        -       0x00000060   Zero   RW         4630    .bss                c_p.l(libspace.o)
+    0x10003e30        -       0x00000000   Zero   RW            2    HEAP                startup_xinc.o
 
 
-    Execution Region EXE (Exec base: 0x11016000, Load base: 0x11016000, Size: 0x00007d18, Max: 0xffffffff, ABSOLUTE)
+    Execution Region EXE (Exec base: 0x11016000, Load base: 0x11016000, Size: 0x00007d14, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x11016000   0x11016000   0x000000c0   Data   RO            3    RESET               startup_xinc.o
-    0x110160c0   0x110160c0   0x00000008   Code   RO         4478  * !!!main             c_p.l(__main.o)
-    0x110160c8   0x110160c8   0x0000003c   Code   RO         4767    !!!scatter          c_p.l(__scatter.o)
-    0x11016104   0x11016104   0x0000001a   Code   RO         4769    !!handler_copy      c_p.l(__scatter_copy.o)
+    0x110160c0   0x110160c0   0x00000008   Code   RO         4475  * !!!main             c_p.l(__main.o)
+    0x110160c8   0x110160c8   0x0000003c   Code   RO         4764    !!!scatter          c_p.l(__scatter.o)
+    0x11016104   0x11016104   0x0000001a   Code   RO         4766    !!handler_copy      c_p.l(__scatter_copy.o)
     0x1101611e   0x1101611e   0x00000002   PAD
-    0x11016120   0x11016120   0x0000001c   Code   RO         4771    !!handler_zi        c_p.l(__scatter_zi.o)
-    0x1101613c   0x1101613c   0x00000002   Code   RO         4461    .ARM.Collect$$_printf_percent$$00000000  c_p.l(_printf_percent.o)
-    0x1101613e   0x1101613e   0x0000000a   Code   RO         4532    .ARM.Collect$$_printf_percent$$00000001  c_p.l(_printf_n.o)
-    0x11016148   0x11016148   0x0000000a   Code   RO         4533    .ARM.Collect$$_printf_percent$$00000002  c_p.l(_printf_p.o)
-    0x11016152   0x11016152   0x0000000a   Code   RO         4537    .ARM.Collect$$_printf_percent$$00000003  c_p.l(_printf_f.o)
-    0x1101615c   0x1101615c   0x0000000a   Code   RO         4538    .ARM.Collect$$_printf_percent$$00000004  c_p.l(_printf_e.o)
-    0x11016166   0x11016166   0x0000000a   Code   RO         4539    .ARM.Collect$$_printf_percent$$00000005  c_p.l(_printf_g.o)
-    0x11016170   0x11016170   0x0000000a   Code   RO         4540    .ARM.Collect$$_printf_percent$$00000006  c_p.l(_printf_a.o)
-    0x1101617a   0x1101617a   0x0000000a   Code   RO         4545    .ARM.Collect$$_printf_percent$$00000007  c_p.l(_printf_ll.o)
-    0x11016184   0x11016184   0x0000000a   Code   RO         4535    .ARM.Collect$$_printf_percent$$00000008  c_p.l(_printf_i.o)
-    0x1101618e   0x1101618e   0x0000000a   Code   RO         4460    .ARM.Collect$$_printf_percent$$00000009  c_p.l(_printf_d.o)
-    0x11016198   0x11016198   0x0000000a   Code   RO         4536    .ARM.Collect$$_printf_percent$$0000000A  c_p.l(_printf_u.o)
-    0x110161a2   0x110161a2   0x0000000a   Code   RO         4534    .ARM.Collect$$_printf_percent$$0000000B  c_p.l(_printf_o.o)
-    0x110161ac   0x110161ac   0x0000000a   Code   RO         4459    .ARM.Collect$$_printf_percent$$0000000C  c_p.l(_printf_x.o)
-    0x110161b6   0x110161b6   0x0000000a   Code   RO         4542    .ARM.Collect$$_printf_percent$$0000000D  c_p.l(_printf_lli.o)
-    0x110161c0   0x110161c0   0x0000000a   Code   RO         4543    .ARM.Collect$$_printf_percent$$0000000E  c_p.l(_printf_lld.o)
-    0x110161ca   0x110161ca   0x0000000a   Code   RO         4544    .ARM.Collect$$_printf_percent$$0000000F  c_p.l(_printf_llu.o)
-    0x110161d4   0x110161d4   0x0000000a   Code   RO         4549    .ARM.Collect$$_printf_percent$$00000010  c_p.l(_printf_llo.o)
-    0x110161de   0x110161de   0x0000000a   Code   RO         4550    .ARM.Collect$$_printf_percent$$00000011  c_p.l(_printf_llx.o)
-    0x110161e8   0x110161e8   0x0000000a   Code   RO         4546    .ARM.Collect$$_printf_percent$$00000012  c_p.l(_printf_l.o)
-    0x110161f2   0x110161f2   0x0000000a   Code   RO         4531    .ARM.Collect$$_printf_percent$$00000013  c_p.l(_printf_c.o)
-    0x110161fc   0x110161fc   0x0000000a   Code   RO         4458    .ARM.Collect$$_printf_percent$$00000014  c_p.l(_printf_s.o)
-    0x11016206   0x11016206   0x0000000a   Code   RO         4547    .ARM.Collect$$_printf_percent$$00000015  c_p.l(_printf_lc.o)
-    0x11016210   0x11016210   0x0000000a   Code   RO         4548    .ARM.Collect$$_printf_percent$$00000016  c_p.l(_printf_ls.o)
-    0x1101621a   0x1101621a   0x00000004   Code   RO         4541    .ARM.Collect$$_printf_percent$$00000017  c_p.l(_printf_percent_end.o)
-    0x1101621e   0x1101621e   0x00000002   Code   RO         4627    .ARM.Collect$$libinit$$00000000  c_p.l(libinit.o)
-    0x11016220   0x11016220   0x00000000   Code   RO         4650    .ARM.Collect$$libinit$$00000002  c_p.l(libinit2.o)
-    0x11016220   0x11016220   0x00000000   Code   RO         4652    .ARM.Collect$$libinit$$00000004  c_p.l(libinit2.o)
-    0x11016220   0x11016220   0x00000000   Code   RO         4655    .ARM.Collect$$libinit$$0000000A  c_p.l(libinit2.o)
-    0x11016220   0x11016220   0x00000000   Code   RO         4657    .ARM.Collect$$libinit$$0000000C  c_p.l(libinit2.o)
-    0x11016220   0x11016220   0x00000000   Code   RO         4659    .ARM.Collect$$libinit$$0000000E  c_p.l(libinit2.o)
-    0x11016220   0x11016220   0x00000006   Code   RO         4660    .ARM.Collect$$libinit$$0000000F  c_p.l(libinit2.o)
-    0x11016226   0x11016226   0x00000000   Code   RO         4662    .ARM.Collect$$libinit$$00000011  c_p.l(libinit2.o)
-    0x11016226   0x11016226   0x0000000c   Code   RO         4663    .ARM.Collect$$libinit$$00000012  c_p.l(libinit2.o)
-    0x11016232   0x11016232   0x00000000   Code   RO         4664    .ARM.Collect$$libinit$$00000013  c_p.l(libinit2.o)
-    0x11016232   0x11016232   0x00000000   Code   RO         4666    .ARM.Collect$$libinit$$00000015  c_p.l(libinit2.o)
-    0x11016232   0x11016232   0x0000000a   Code   RO         4667    .ARM.Collect$$libinit$$00000016  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4668    .ARM.Collect$$libinit$$00000017  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4670    .ARM.Collect$$libinit$$00000019  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4672    .ARM.Collect$$libinit$$0000001B  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4674    .ARM.Collect$$libinit$$0000001D  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4676    .ARM.Collect$$libinit$$0000001F  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4678    .ARM.Collect$$libinit$$00000021  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4680    .ARM.Collect$$libinit$$00000023  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4682    .ARM.Collect$$libinit$$00000025  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4686    .ARM.Collect$$libinit$$0000002C  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4688    .ARM.Collect$$libinit$$0000002E  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4690    .ARM.Collect$$libinit$$00000030  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000000   Code   RO         4692    .ARM.Collect$$libinit$$00000032  c_p.l(libinit2.o)
-    0x1101623c   0x1101623c   0x00000002   Code   RO         4693    .ARM.Collect$$libinit$$00000033  c_p.l(libinit2.o)
-    0x1101623e   0x1101623e   0x00000002   Code   RO         4717    .ARM.Collect$$libshutdown$$00000000  c_p.l(libshutdown.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4743    .ARM.Collect$$libshutdown$$00000002  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4745    .ARM.Collect$$libshutdown$$00000004  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4747    .ARM.Collect$$libshutdown$$00000006  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4750    .ARM.Collect$$libshutdown$$00000009  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4753    .ARM.Collect$$libshutdown$$0000000C  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4755    .ARM.Collect$$libshutdown$$0000000E  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000000   Code   RO         4758    .ARM.Collect$$libshutdown$$00000011  c_p.l(libshutdown2.o)
-    0x11016240   0x11016240   0x00000002   Code   RO         4759    .ARM.Collect$$libshutdown$$00000012  c_p.l(libshutdown2.o)
-    0x11016242   0x11016242   0x00000000   Code   RO         4505    .ARM.Collect$$rtentry$$00000000  c_p.l(__rtentry.o)
-    0x11016242   0x11016242   0x00000000   Code   RO         4563    .ARM.Collect$$rtentry$$00000002  c_p.l(__rtentry2.o)
-    0x11016242   0x11016242   0x00000006   Code   RO         4575    .ARM.Collect$$rtentry$$00000004  c_p.l(__rtentry4.o)
-    0x11016248   0x11016248   0x00000000   Code   RO         4565    .ARM.Collect$$rtentry$$00000009  c_p.l(__rtentry2.o)
-    0x11016248   0x11016248   0x00000004   Code   RO         4566    .ARM.Collect$$rtentry$$0000000A  c_p.l(__rtentry2.o)
-    0x1101624c   0x1101624c   0x00000000   Code   RO         4568    .ARM.Collect$$rtentry$$0000000C  c_p.l(__rtentry2.o)
-    0x1101624c   0x1101624c   0x00000008   Code   RO         4569    .ARM.Collect$$rtentry$$0000000D  c_p.l(__rtentry2.o)
-    0x11016254   0x11016254   0x00000002   Code   RO         4636    .ARM.Collect$$rtexit$$00000000  c_p.l(rtexit.o)
-    0x11016256   0x11016256   0x00000000   Code   RO         4695    .ARM.Collect$$rtexit$$00000002  c_p.l(rtexit2.o)
-    0x11016256   0x11016256   0x00000004   Code   RO         4696    .ARM.Collect$$rtexit$$00000003  c_p.l(rtexit2.o)
-    0x1101625a   0x1101625a   0x00000006   Code   RO         4697    .ARM.Collect$$rtexit$$00000004  c_p.l(rtexit2.o)
-    0x11016260   0x11016260   0x00000038   Code   RO         4464    .emb_text           c_p.l(rt_memcpy.o)
+    0x11016120   0x11016120   0x0000001c   Code   RO         4768    !!handler_zi        c_p.l(__scatter_zi.o)
+    0x1101613c   0x1101613c   0x00000002   Code   RO         4458    .ARM.Collect$$_printf_percent$$00000000  c_p.l(_printf_percent.o)
+    0x1101613e   0x1101613e   0x0000000a   Code   RO         4529    .ARM.Collect$$_printf_percent$$00000001  c_p.l(_printf_n.o)
+    0x11016148   0x11016148   0x0000000a   Code   RO         4530    .ARM.Collect$$_printf_percent$$00000002  c_p.l(_printf_p.o)
+    0x11016152   0x11016152   0x0000000a   Code   RO         4534    .ARM.Collect$$_printf_percent$$00000003  c_p.l(_printf_f.o)
+    0x1101615c   0x1101615c   0x0000000a   Code   RO         4535    .ARM.Collect$$_printf_percent$$00000004  c_p.l(_printf_e.o)
+    0x11016166   0x11016166   0x0000000a   Code   RO         4536    .ARM.Collect$$_printf_percent$$00000005  c_p.l(_printf_g.o)
+    0x11016170   0x11016170   0x0000000a   Code   RO         4537    .ARM.Collect$$_printf_percent$$00000006  c_p.l(_printf_a.o)
+    0x1101617a   0x1101617a   0x0000000a   Code   RO         4542    .ARM.Collect$$_printf_percent$$00000007  c_p.l(_printf_ll.o)
+    0x11016184   0x11016184   0x0000000a   Code   RO         4532    .ARM.Collect$$_printf_percent$$00000008  c_p.l(_printf_i.o)
+    0x1101618e   0x1101618e   0x0000000a   Code   RO         4457    .ARM.Collect$$_printf_percent$$00000009  c_p.l(_printf_d.o)
+    0x11016198   0x11016198   0x0000000a   Code   RO         4533    .ARM.Collect$$_printf_percent$$0000000A  c_p.l(_printf_u.o)
+    0x110161a2   0x110161a2   0x0000000a   Code   RO         4531    .ARM.Collect$$_printf_percent$$0000000B  c_p.l(_printf_o.o)
+    0x110161ac   0x110161ac   0x0000000a   Code   RO         4456    .ARM.Collect$$_printf_percent$$0000000C  c_p.l(_printf_x.o)
+    0x110161b6   0x110161b6   0x0000000a   Code   RO         4539    .ARM.Collect$$_printf_percent$$0000000D  c_p.l(_printf_lli.o)
+    0x110161c0   0x110161c0   0x0000000a   Code   RO         4540    .ARM.Collect$$_printf_percent$$0000000E  c_p.l(_printf_lld.o)
+    0x110161ca   0x110161ca   0x0000000a   Code   RO         4541    .ARM.Collect$$_printf_percent$$0000000F  c_p.l(_printf_llu.o)
+    0x110161d4   0x110161d4   0x0000000a   Code   RO         4546    .ARM.Collect$$_printf_percent$$00000010  c_p.l(_printf_llo.o)
+    0x110161de   0x110161de   0x0000000a   Code   RO         4547    .ARM.Collect$$_printf_percent$$00000011  c_p.l(_printf_llx.o)
+    0x110161e8   0x110161e8   0x0000000a   Code   RO         4543    .ARM.Collect$$_printf_percent$$00000012  c_p.l(_printf_l.o)
+    0x110161f2   0x110161f2   0x0000000a   Code   RO         4528    .ARM.Collect$$_printf_percent$$00000013  c_p.l(_printf_c.o)
+    0x110161fc   0x110161fc   0x0000000a   Code   RO         4455    .ARM.Collect$$_printf_percent$$00000014  c_p.l(_printf_s.o)
+    0x11016206   0x11016206   0x0000000a   Code   RO         4544    .ARM.Collect$$_printf_percent$$00000015  c_p.l(_printf_lc.o)
+    0x11016210   0x11016210   0x0000000a   Code   RO         4545    .ARM.Collect$$_printf_percent$$00000016  c_p.l(_printf_ls.o)
+    0x1101621a   0x1101621a   0x00000004   Code   RO         4538    .ARM.Collect$$_printf_percent$$00000017  c_p.l(_printf_percent_end.o)
+    0x1101621e   0x1101621e   0x00000002   Code   RO         4624    .ARM.Collect$$libinit$$00000000  c_p.l(libinit.o)
+    0x11016220   0x11016220   0x00000000   Code   RO         4647    .ARM.Collect$$libinit$$00000002  c_p.l(libinit2.o)
+    0x11016220   0x11016220   0x00000000   Code   RO         4649    .ARM.Collect$$libinit$$00000004  c_p.l(libinit2.o)
+    0x11016220   0x11016220   0x00000000   Code   RO         4652    .ARM.Collect$$libinit$$0000000A  c_p.l(libinit2.o)
+    0x11016220   0x11016220   0x00000000   Code   RO         4654    .ARM.Collect$$libinit$$0000000C  c_p.l(libinit2.o)
+    0x11016220   0x11016220   0x00000000   Code   RO         4656    .ARM.Collect$$libinit$$0000000E  c_p.l(libinit2.o)
+    0x11016220   0x11016220   0x00000006   Code   RO         4657    .ARM.Collect$$libinit$$0000000F  c_p.l(libinit2.o)
+    0x11016226   0x11016226   0x00000000   Code   RO         4659    .ARM.Collect$$libinit$$00000011  c_p.l(libinit2.o)
+    0x11016226   0x11016226   0x0000000c   Code   RO         4660    .ARM.Collect$$libinit$$00000012  c_p.l(libinit2.o)
+    0x11016232   0x11016232   0x00000000   Code   RO         4661    .ARM.Collect$$libinit$$00000013  c_p.l(libinit2.o)
+    0x11016232   0x11016232   0x00000000   Code   RO         4663    .ARM.Collect$$libinit$$00000015  c_p.l(libinit2.o)
+    0x11016232   0x11016232   0x0000000a   Code   RO         4664    .ARM.Collect$$libinit$$00000016  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4665    .ARM.Collect$$libinit$$00000017  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4667    .ARM.Collect$$libinit$$00000019  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4669    .ARM.Collect$$libinit$$0000001B  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4671    .ARM.Collect$$libinit$$0000001D  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4673    .ARM.Collect$$libinit$$0000001F  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4675    .ARM.Collect$$libinit$$00000021  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4677    .ARM.Collect$$libinit$$00000023  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4679    .ARM.Collect$$libinit$$00000025  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4683    .ARM.Collect$$libinit$$0000002C  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4685    .ARM.Collect$$libinit$$0000002E  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4687    .ARM.Collect$$libinit$$00000030  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000000   Code   RO         4689    .ARM.Collect$$libinit$$00000032  c_p.l(libinit2.o)
+    0x1101623c   0x1101623c   0x00000002   Code   RO         4690    .ARM.Collect$$libinit$$00000033  c_p.l(libinit2.o)
+    0x1101623e   0x1101623e   0x00000002   Code   RO         4714    .ARM.Collect$$libshutdown$$00000000  c_p.l(libshutdown.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4740    .ARM.Collect$$libshutdown$$00000002  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4742    .ARM.Collect$$libshutdown$$00000004  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4744    .ARM.Collect$$libshutdown$$00000006  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4747    .ARM.Collect$$libshutdown$$00000009  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4750    .ARM.Collect$$libshutdown$$0000000C  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4752    .ARM.Collect$$libshutdown$$0000000E  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000000   Code   RO         4755    .ARM.Collect$$libshutdown$$00000011  c_p.l(libshutdown2.o)
+    0x11016240   0x11016240   0x00000002   Code   RO         4756    .ARM.Collect$$libshutdown$$00000012  c_p.l(libshutdown2.o)
+    0x11016242   0x11016242   0x00000000   Code   RO         4502    .ARM.Collect$$rtentry$$00000000  c_p.l(__rtentry.o)
+    0x11016242   0x11016242   0x00000000   Code   RO         4560    .ARM.Collect$$rtentry$$00000002  c_p.l(__rtentry2.o)
+    0x11016242   0x11016242   0x00000006   Code   RO         4572    .ARM.Collect$$rtentry$$00000004  c_p.l(__rtentry4.o)
+    0x11016248   0x11016248   0x00000000   Code   RO         4562    .ARM.Collect$$rtentry$$00000009  c_p.l(__rtentry2.o)
+    0x11016248   0x11016248   0x00000004   Code   RO         4563    .ARM.Collect$$rtentry$$0000000A  c_p.l(__rtentry2.o)
+    0x1101624c   0x1101624c   0x00000000   Code   RO         4565    .ARM.Collect$$rtentry$$0000000C  c_p.l(__rtentry2.o)
+    0x1101624c   0x1101624c   0x00000008   Code   RO         4566    .ARM.Collect$$rtentry$$0000000D  c_p.l(__rtentry2.o)
+    0x11016254   0x11016254   0x00000002   Code   RO         4633    .ARM.Collect$$rtexit$$00000000  c_p.l(rtexit.o)
+    0x11016256   0x11016256   0x00000000   Code   RO         4692    .ARM.Collect$$rtexit$$00000002  c_p.l(rtexit2.o)
+    0x11016256   0x11016256   0x00000004   Code   RO         4693    .ARM.Collect$$rtexit$$00000003  c_p.l(rtexit2.o)
+    0x1101625a   0x1101625a   0x00000006   Code   RO         4694    .ARM.Collect$$rtexit$$00000004  c_p.l(rtexit2.o)
+    0x11016260   0x11016260   0x00000038   Code   RO         4461    .emb_text           c_p.l(rt_memcpy.o)
     0x11016298   0x11016298   0x00000048   Code   RO            4    .text               startup_xinc.o
-    0x110162e0   0x110162e0   0x00000020   Code   RO         4401    .text               c_p.l(llshl.o)
-    0x11016300   0x11016300   0x0000001c   Code   RO         4403    .text               c_p.l(printf.o)
-    0x1101631c   0x1101631c   0x0000001c   Code   RO         4405    .text               c_p.l(__2printf.o)
-    0x11016338   0x11016338   0x0000004e   Code   RO         4411    .text               c_p.l(_printf_pad.o)
-    0x11016386   0x11016386   0x00000052   Code   RO         4413    .text               c_p.l(_printf_str.o)
-    0x110163d8   0x110163d8   0x0000006c   Code   RO         4415    .text               c_p.l(_printf_dec.o)
-    0x11016444   0x11016444   0x00000098   Code   RO         4435    .text               c_p.l(_printf_hex_int_ll_ptr.o)
-    0x110164dc   0x110164dc   0x00000188   Code   RO         4455    .text               c_p.l(__printf_flags_ss_wp.o)
-    0x11016664   0x11016664   0x0000005a   Code   RO         4462    .text               c_p.l(memcmp.o)
-    0x110166be   0x110166be   0x00000082   Code   RO         4465    .text               c_p.l(rt_memcpy.o)
-    0x11016740   0x11016740   0x00000012   Code   RO         4468    .text               c_p.l(aeabi_memset.o)
-    0x11016752   0x11016752   0x00000006   Code   RO         4476    .text               c_p.l(heapauxi.o)
-    0x11016758   0x11016758   0x00000160   Code   RO         4494    .text               fz_ps.l(fdiv.o)
-    0x110168b8   0x110168b8   0x00000030   Code   RO         4497    .text               fz_ps.l(ffixui.o)
-    0x110168e8   0x110168e8   0x0000005e   Code   RO         4499    .text               fz_ps.l(fflti.o)
+    0x110162e0   0x110162e0   0x00000020   Code   RO         4398    .text               c_p.l(llshl.o)
+    0x11016300   0x11016300   0x0000001c   Code   RO         4400    .text               c_p.l(printf.o)
+    0x1101631c   0x1101631c   0x0000001c   Code   RO         4402    .text               c_p.l(__2printf.o)
+    0x11016338   0x11016338   0x0000004e   Code   RO         4408    .text               c_p.l(_printf_pad.o)
+    0x11016386   0x11016386   0x00000052   Code   RO         4410    .text               c_p.l(_printf_str.o)
+    0x110163d8   0x110163d8   0x0000006c   Code   RO         4412    .text               c_p.l(_printf_dec.o)
+    0x11016444   0x11016444   0x00000098   Code   RO         4432    .text               c_p.l(_printf_hex_int_ll_ptr.o)
+    0x110164dc   0x110164dc   0x00000188   Code   RO         4452    .text               c_p.l(__printf_flags_ss_wp.o)
+    0x11016664   0x11016664   0x0000005a   Code   RO         4459    .text               c_p.l(memcmp.o)
+    0x110166be   0x110166be   0x00000082   Code   RO         4462    .text               c_p.l(rt_memcpy.o)
+    0x11016740   0x11016740   0x00000012   Code   RO         4465    .text               c_p.l(aeabi_memset.o)
+    0x11016752   0x11016752   0x00000006   Code   RO         4473    .text               c_p.l(heapauxi.o)
+    0x11016758   0x11016758   0x00000160   Code   RO         4491    .text               fz_ps.l(fdiv.o)
+    0x110168b8   0x110168b8   0x00000030   Code   RO         4494    .text               fz_ps.l(ffixui.o)
+    0x110168e8   0x110168e8   0x0000005e   Code   RO         4496    .text               fz_ps.l(fflti.o)
     0x11016946   0x11016946   0x00000002   PAD
-    0x11016948   0x11016948   0x00000044   Code   RO         4503    .text               fz_ps.l(fscalbn.o)
-    0x1101698c   0x1101698c   0x00000024   Code   RO         4510    .text               c_p.l(_printf_truncate.o)
-    0x110169b0   0x110169b0   0x000000b0   Code   RO         4512    .text               c_p.l(_printf_intcommon.o)
-    0x11016a60   0x11016a60   0x00000026   Code   RO         4514    .text               c_p.l(_printf_charcount.o)
-    0x11016a86   0x11016a86   0x0000002e   Code   RO         4516    .text               c_p.l(_printf_char.o)
-    0x11016ab4   0x11016ab4   0x00000028   Code   RO         4518    .text               c_p.l(_printf_char_file.o)
-    0x11016adc   0x11016adc   0x000000bc   Code   RO         4520    .text               c_p.l(_printf_wctomb.o)
-    0x11016b98   0x11016b98   0x00000070   Code   RO         4523    .text               c_p.l(_printf_longlong_dec.o)
-    0x11016c08   0x11016c08   0x00000070   Code   RO         4529    .text               c_p.l(_printf_oct_int_ll.o)
-    0x11016c78   0x11016c78   0x00000028   Code   RO         4551    .text               c_p.l(rtudiv10.o)
-    0x11016ca0   0x11016ca0   0x0000007a   Code   RO         4579    .text               c_p.l(lludiv10.o)
+    0x11016948   0x11016948   0x00000044   Code   RO         4500    .text               fz_ps.l(fscalbn.o)
+    0x1101698c   0x1101698c   0x00000024   Code   RO         4507    .text               c_p.l(_printf_truncate.o)
+    0x110169b0   0x110169b0   0x000000b0   Code   RO         4509    .text               c_p.l(_printf_intcommon.o)
+    0x11016a60   0x11016a60   0x00000026   Code   RO         4511    .text               c_p.l(_printf_charcount.o)
+    0x11016a86   0x11016a86   0x0000002e   Code   RO         4513    .text               c_p.l(_printf_char.o)
+    0x11016ab4   0x11016ab4   0x00000028   Code   RO         4515    .text               c_p.l(_printf_char_file.o)
+    0x11016adc   0x11016adc   0x000000bc   Code   RO         4517    .text               c_p.l(_printf_wctomb.o)
+    0x11016b98   0x11016b98   0x00000070   Code   RO         4520    .text               c_p.l(_printf_longlong_dec.o)
+    0x11016c08   0x11016c08   0x00000070   Code   RO         4526    .text               c_p.l(_printf_oct_int_ll.o)
+    0x11016c78   0x11016c78   0x00000028   Code   RO         4548    .text               c_p.l(rtudiv10.o)
+    0x11016ca0   0x11016ca0   0x0000007a   Code   RO         4576    .text               c_p.l(lludiv10.o)
     0x11016d1a   0x11016d1a   0x00000002   PAD
-    0x11016d1c   0x11016d1c   0x00000418   Code   RO         4581    .text               c_p.l(_printf_fp_dec.o)
-    0x11017134   0x11017134   0x000002d8   Code   RO         4583    .text               c_p.l(_printf_fp_hex.o)
-    0x1101740c   0x1101740c   0x00000030   Code   RO         4586    .text               c_p.l(_printf_char_common.o)
-    0x1101743c   0x1101743c   0x0000002e   Code   RO         4588    .text               c_p.l(_printf_wchar.o)
-    0x1101746a   0x1101746a   0x00000040   Code   RO         4590    .text               c_p.l(_wcrtomb.o)
-    0x110174aa   0x110174aa   0x0000003e   Code   RO         4592    .text               c_p.l(sys_stackheap_outer.o)
-    0x110174e8   0x110174e8   0x00000010   Code   RO         4595    .text               c_p.l(rt_ctype_table.o)
-    0x110174f8   0x110174f8   0x00000008   Code   RO         4600    .text               c_p.l(rt_locale_intlibspace.o)
-    0x11017500   0x11017500   0x00000088   Code   RO         4602    .text               c_p.l(_printf_fp_infnan.o)
-    0x11017588   0x11017588   0x000000d8   Code   RO         4606    .text               c_p.l(bigflt0.o)
-    0x11017660   0x11017660   0x00000580   Code   RO         4609    .text               c_p.l(btod.o)
-    0x11017be0   0x11017be0   0x00000010   Code   RO         4616    .text               c_p.l(exit.o)
-    0x11017bf0   0x11017bf0   0x00000008   Code   RO         4632    .text               c_p.l(libspace.o)
-    0x11017bf8   0x11017bf8   0x00000088   Code   RO         4647    .text               c_p.l(strcmp.o)
-    0x11017c80   0x11017c80   0x00000056   Code   RO         4765    .text               c_p.l(__dczerorl2.o)
+    0x11016d1c   0x11016d1c   0x00000418   Code   RO         4578    .text               c_p.l(_printf_fp_dec.o)
+    0x11017134   0x11017134   0x000002d8   Code   RO         4580    .text               c_p.l(_printf_fp_hex.o)
+    0x1101740c   0x1101740c   0x00000030   Code   RO         4583    .text               c_p.l(_printf_char_common.o)
+    0x1101743c   0x1101743c   0x0000002e   Code   RO         4585    .text               c_p.l(_printf_wchar.o)
+    0x1101746a   0x1101746a   0x00000040   Code   RO         4587    .text               c_p.l(_wcrtomb.o)
+    0x110174aa   0x110174aa   0x0000003e   Code   RO         4589    .text               c_p.l(sys_stackheap_outer.o)
+    0x110174e8   0x110174e8   0x00000010   Code   RO         4592    .text               c_p.l(rt_ctype_table.o)
+    0x110174f8   0x110174f8   0x00000008   Code   RO         4597    .text               c_p.l(rt_locale_intlibspace.o)
+    0x11017500   0x11017500   0x00000088   Code   RO         4599    .text               c_p.l(_printf_fp_infnan.o)
+    0x11017588   0x11017588   0x000000d8   Code   RO         4603    .text               c_p.l(bigflt0.o)
+    0x11017660   0x11017660   0x00000580   Code   RO         4606    .text               c_p.l(btod.o)
+    0x11017be0   0x11017be0   0x00000010   Code   RO         4613    .text               c_p.l(exit.o)
+    0x11017bf0   0x11017bf0   0x00000008   Code   RO         4629    .text               c_p.l(libspace.o)
+    0x11017bf8   0x11017bf8   0x00000088   Code   RO         4644    .text               c_p.l(strcmp.o)
+    0x11017c80   0x11017c80   0x00000056   Code   RO         4762    .text               c_p.l(__dczerorl2.o)
     0x11017cd6   0x11017cd6   0x00000002   PAD
-    0x11017cd8   0x11017cd8   0x0000000c   Ven    RO         4773    Veneer$$Code        anon$$obj.o
-    0x11017ce4   0x11017ce4   0x0000000c   Ven    RO         4774    Veneer$$Code        anon$$obj.o
-    0x11017cf0   0x11017cf0   0x0000000c   Ven    RO         4775    Veneer$$Code        anon$$obj.o
-    0x11017cfc   0x11017cfc   0x0000000c   Ven    RO         4776    Veneer$$Code        anon$$obj.o
-    0x11017d08   0x11017d08   0x0000000c   Ven    RO         4777    Veneer$$Code        anon$$obj.o
-    0x11017d14   0x11017d14   0x0000000c   Ven    RO         4778    Veneer$$Code        anon$$obj.o
-    0x11017d20   0x11017d20   0x0000000c   Ven    RO         4779    Veneer$$Code        anon$$obj.o
-    0x11017d2c   0x11017d2c   0x0000000c   Ven    RO         4780    Veneer$$Code        anon$$obj.o
-    0x11017d38   0x11017d38   0x0000000c   Ven    RO         4781    Veneer$$Code        anon$$obj.o
-    0x11017d44   0x11017d44   0x0000000c   Ven    RO         4782    Veneer$$Code        anon$$obj.o
-    0x11017d50   0x11017d50   0x0000000c   Ven    RO         4783    Veneer$$Code        anon$$obj.o
-    0x11017d5c   0x11017d5c   0x0000000c   Ven    RO         4784    Veneer$$Code        anon$$obj.o
-    0x11017d68   0x11017d68   0x0000000c   Ven    RO         4785    Veneer$$Code        anon$$obj.o
-    0x11017d74   0x11017d74   0x0000000c   Ven    RO         4786    Veneer$$Code        anon$$obj.o
-    0x11017d80   0x11017d80   0x0000000c   Ven    RO         4787    Veneer$$Code        anon$$obj.o
-    0x11017d8c   0x11017d8c   0x0000000c   Ven    RO         4788    Veneer$$Code        anon$$obj.o
-    0x11017d98   0x11017d98   0x0000000c   Ven    RO         4789    Veneer$$Code        anon$$obj.o
-    0x11017da4   0x11017da4   0x0000000c   Ven    RO         4790    Veneer$$Code        anon$$obj.o
-    0x11017db0   0x11017db0   0x0000000c   Ven    RO         4791    Veneer$$Code        anon$$obj.o
-    0x11017dbc   0x11017dbc   0x0000000c   Ven    RO         4792    Veneer$$Code        anon$$obj.o
-    0x11017dc8   0x11017dc8   0x0000000c   Ven    RO         4793    Veneer$$Code        anon$$obj.o
-    0x11017dd4   0x11017dd4   0x0000000c   Ven    RO         4794    Veneer$$Code        anon$$obj.o
-    0x11017de0   0x11017de0   0x0000000c   Ven    RO         4795    Veneer$$Code        anon$$obj.o
-    0x11017dec   0x11017dec   0x0000000c   Ven    RO         4796    Veneer$$Code        anon$$obj.o
-    0x11017df8   0x11017df8   0x0000000c   Ven    RO         4797    Veneer$$Code        anon$$obj.o
-    0x11017e04   0x11017e04   0x0000000c   Ven    RO         4798    Veneer$$Code        anon$$obj.o
-    0x11017e10   0x11017e10   0x0000000c   Ven    RO         4799    Veneer$$Code        anon$$obj.o
-    0x11017e1c   0x11017e1c   0x0000000c   Ven    RO         4800    Veneer$$Code        anon$$obj.o
-    0x11017e28   0x11017e28   0x0000000c   Ven    RO         4801    Veneer$$Code        anon$$obj.o
-    0x11017e34   0x11017e34   0x00000014   Code   RO         3346    i.GADC_Handler      xc_drv_adc.o
-    0x11017e48   0x11017e48   0x00000024   Code   RO         2226    i.GPIO_Handler      xc_drv_gpio.o
-    0x11017e6c   0x11017e6c   0x00000030   Code   RO         1700    i.Key_Int_Check_Memory  key_interrupt.o
-    0x11017e9c   0x11017e9c   0x0000004c   Code   RO         1701    i.Key_Int_IRQHandler  key_interrupt.o
-    0x11017ee8   0x11017ee8   0x0000005c   Code   RO         1702    i.Key_Int_Init      key_interrupt.o
-    0x11017f44   0x11017f44   0x0000009c   Code   RO         1703    i.Key_Int_Process   key_interrupt.o
-    0x11017fe0   0x11017fe0   0x0000000c   Code   RO         1705    i.Key_Int_SetCallback  key_interrupt.o
-    0x11017fec   0x11017fec   0x0000002c   Code   RO         3589    i.PWM_Handler       xc_drv_pwm.o
-    0x11018018   0x11018018   0x00000008   Code   RO         2649    i.SysTick_Handler   xc_drv_systick.o
+    0x11017cd8   0x11017cd8   0x0000000c   Ven    RO         4770    Veneer$$Code        anon$$obj.o
+    0x11017ce4   0x11017ce4   0x0000000c   Ven    RO         4771    Veneer$$Code        anon$$obj.o
+    0x11017cf0   0x11017cf0   0x0000000c   Ven    RO         4772    Veneer$$Code        anon$$obj.o
+    0x11017cfc   0x11017cfc   0x0000000c   Ven    RO         4773    Veneer$$Code        anon$$obj.o
+    0x11017d08   0x11017d08   0x0000000c   Ven    RO         4774    Veneer$$Code        anon$$obj.o
+    0x11017d14   0x11017d14   0x0000000c   Ven    RO         4775    Veneer$$Code        anon$$obj.o
+    0x11017d20   0x11017d20   0x0000000c   Ven    RO         4776    Veneer$$Code        anon$$obj.o
+    0x11017d2c   0x11017d2c   0x0000000c   Ven    RO         4777    Veneer$$Code        anon$$obj.o
+    0x11017d38   0x11017d38   0x0000000c   Ven    RO         4778    Veneer$$Code        anon$$obj.o
+    0x11017d44   0x11017d44   0x0000000c   Ven    RO         4779    Veneer$$Code        anon$$obj.o
+    0x11017d50   0x11017d50   0x0000000c   Ven    RO         4780    Veneer$$Code        anon$$obj.o
+    0x11017d5c   0x11017d5c   0x0000000c   Ven    RO         4781    Veneer$$Code        anon$$obj.o
+    0x11017d68   0x11017d68   0x0000000c   Ven    RO         4782    Veneer$$Code        anon$$obj.o
+    0x11017d74   0x11017d74   0x0000000c   Ven    RO         4783    Veneer$$Code        anon$$obj.o
+    0x11017d80   0x11017d80   0x0000000c   Ven    RO         4784    Veneer$$Code        anon$$obj.o
+    0x11017d8c   0x11017d8c   0x0000000c   Ven    RO         4785    Veneer$$Code        anon$$obj.o
+    0x11017d98   0x11017d98   0x0000000c   Ven    RO         4786    Veneer$$Code        anon$$obj.o
+    0x11017da4   0x11017da4   0x0000000c   Ven    RO         4787    Veneer$$Code        anon$$obj.o
+    0x11017db0   0x11017db0   0x0000000c   Ven    RO         4788    Veneer$$Code        anon$$obj.o
+    0x11017dbc   0x11017dbc   0x0000000c   Ven    RO         4789    Veneer$$Code        anon$$obj.o
+    0x11017dc8   0x11017dc8   0x0000000c   Ven    RO         4790    Veneer$$Code        anon$$obj.o
+    0x11017dd4   0x11017dd4   0x0000000c   Ven    RO         4791    Veneer$$Code        anon$$obj.o
+    0x11017de0   0x11017de0   0x0000000c   Ven    RO         4792    Veneer$$Code        anon$$obj.o
+    0x11017dec   0x11017dec   0x0000000c   Ven    RO         4793    Veneer$$Code        anon$$obj.o
+    0x11017df8   0x11017df8   0x0000000c   Ven    RO         4794    Veneer$$Code        anon$$obj.o
+    0x11017e04   0x11017e04   0x0000000c   Ven    RO         4795    Veneer$$Code        anon$$obj.o
+    0x11017e10   0x11017e10   0x0000000c   Ven    RO         4796    Veneer$$Code        anon$$obj.o
+    0x11017e1c   0x11017e1c   0x0000000c   Ven    RO         4797    Veneer$$Code        anon$$obj.o
+    0x11017e28   0x11017e28   0x0000000c   Ven    RO         4798    Veneer$$Code        anon$$obj.o
+    0x11017e34   0x11017e34   0x00000014   Code   RO         3343    i.GADC_Handler      xc_drv_adc.o
+    0x11017e48   0x11017e48   0x00000024   Code   RO         2223    i.GPIO_Handler      xc_drv_gpio.o
+    0x11017e6c   0x11017e6c   0x00000030   Code   RO         1697    i.Key_Int_Check_Memory  key_interrupt.o
+    0x11017e9c   0x11017e9c   0x0000004c   Code   RO         1698    i.Key_Int_IRQHandler  key_interrupt.o
+    0x11017ee8   0x11017ee8   0x0000005c   Code   RO         1699    i.Key_Int_Init      key_interrupt.o
+    0x11017f44   0x11017f44   0x0000009c   Code   RO         1700    i.Key_Int_Process   key_interrupt.o
+    0x11017fe0   0x11017fe0   0x0000000c   Code   RO         1702    i.Key_Int_SetCallback  key_interrupt.o
+    0x11017fec   0x11017fec   0x0000002c   Code   RO         3586    i.PWM_Handler       xc_drv_pwm.o
+    0x11018018   0x11018018   0x00000008   Code   RO         2646    i.SysTick_Handler   xc_drv_systick.o
     0x11018020   0x11018020   0x00000020   Code   RO           11    i.SystemInit        system_xinc.o
-    0x11018040   0x11018040   0x00000024   Code   RO         2687    i.TIMER0_Handler    xc_drv_timer.o
-    0x11018064   0x11018064   0x00000024   Code   RO         2688    i.TIMER1_Handler    xc_drv_timer.o
-    0x11018088   0x11018088   0x00000024   Code   RO         2689    i.TIMER2_Handler    xc_drv_timer.o
-    0x110180ac   0x110180ac   0x00000024   Code   RO         2690    i.TIMER3_Handler    xc_drv_timer.o
-    0x110180d0   0x110180d0   0x0000000a   Code   RO         2886    i.UART0_Handler     xc_drv_uart.o
-    0x110180da   0x110180da   0x0000000a   Code   RO         2887    i.UART1_Handler     xc_drv_uart.o
-    0x110180e4   0x110180e4   0x0000000a   Code   RO         2888    i.UART2_Handler     xc_drv_uart.o
+    0x11018040   0x11018040   0x00000024   Code   RO         2684    i.TIMER0_Handler    xc_drv_timer.o
+    0x11018064   0x11018064   0x00000024   Code   RO         2685    i.TIMER1_Handler    xc_drv_timer.o
+    0x11018088   0x11018088   0x00000024   Code   RO         2686    i.TIMER2_Handler    xc_drv_timer.o
+    0x110180ac   0x110180ac   0x00000024   Code   RO         2687    i.TIMER3_Handler    xc_drv_timer.o
+    0x110180d0   0x110180d0   0x0000000a   Code   RO         2883    i.UART0_Handler     xc_drv_uart.o
+    0x110180da   0x110180da   0x0000000a   Code   RO         2884    i.UART1_Handler     xc_drv_uart.o
+    0x110180e4   0x110180e4   0x0000000a   Code   RO         2885    i.UART2_Handler     xc_drv_uart.o
     0x110180ee   0x110180ee   0x00000002   PAD
-    0x110180f0   0x110180f0   0x00000020   Code   RO         3082    i.WDT_Handler       xc_drv_wdt.o
+    0x110180f0   0x110180f0   0x00000020   Code   RO         3079    i.WDT_Handler       xc_drv_wdt.o
     0x11018110   0x11018110   0x0000004c   Code   RO           12    i.WDT_ResetInit     system_xinc.o
-    0x1101815c   0x1101815c   0x00000030   Code   RO         4611    i.__ARM_common_ll_muluu  c_p.l(btod.o)
+    0x1101815c   0x1101815c   0x00000030   Code   RO         4608    i.__ARM_common_ll_muluu  c_p.l(btod.o)
     0x1101818c   0x1101818c   0x0000001a   Code   RO         1336    i.__ARM_common_switch8  app_sec.o
     0x110181a6   0x110181a6   0x00000002   PAD
-    0x110181a8   0x110181a8   0x0000002c   Code   RO         4630    i.__ARM_fpclassify  m_ps.l(fpclassify.o)
-    0x110181d4   0x110181d4   0x0000000e   Code   RO         4448    i._is_digit         c_p.l(__printf_wp.o)
+    0x110181a8   0x110181a8   0x0000002c   Code   RO         4627    i.__ARM_fpclassify  m_ps.l(fpclassify.o)
+    0x110181d4   0x110181d4   0x0000000e   Code   RO         4445    i._is_digit         c_p.l(__printf_wp.o)
     0x110181e2   0x110181e2   0x00000002   Code   RO           13    i._sys_exit         system_xinc.o
-    0x110181e4   0x110181e4   0x0000008c   Code   RO         3347    i.adc_intr_callback  xc_drv_adc.o
+    0x110181e4   0x110181e4   0x0000008c   Code   RO         3344    i.adc_intr_callback  xc_drv_adc.o
     0x11018270   0x11018270   0x00000048   Code   RO          306    i.add_conn_dev      app_task.o
     0x110182b8   0x110182b8   0x000000d4   Code   RO         1429    i.app_apply_vibe_profile  app_business.o
     0x1101838c   0x1101838c   0x00000002   Code   RO         1430    i.app_ble_connection_update  app_business.o
@@ -4792,11 +4790,11 @@ Memory Map of the image
     0x11018b48   0x11018b48   0x000000ac   Code   RO          328    i.app_try_connect_to_addr  app_task.o
     0x11018bf4   0x11018bf4   0x00000058   Code   RO         1183    i.app_uart_init     arch_main.o
     0x11018c4c   0x11018c4c   0x0000006c   Code   RO         1433    i.app_vibe_sync_from_ble_mode  app_business.o
-    0x11018cb8   0x11018cb8   0x00000028   Code   RO         1645    i.battery_adc_init  battery_voltage.o
+    0x11018cb8   0x11018cb8   0x00000028   Code   RO         1642    i.battery_adc_init  battery_voltage.o
     0x11018ce0   0x11018ce0   0x00000010   Code   RO         1434    i.battery_check_task  app_business.o
-    0x11018cf0   0x11018cf0   0x000000e0   Code   RO         1646    i.battery_level_calculate  battery_voltage.o
-    0x11018dd0   0x11018dd0   0x00000100   Code   RO         1647    i.battery_level_smooth  battery_voltage.o
-    0x11018ed0   0x11018ed0   0x000000a4   Code   RO         1648    i.battery_voltage_treatment  battery_voltage.o
+    0x11018cf0   0x11018cf0   0x000000e0   Code   RO         1643    i.battery_level_calculate  battery_voltage.o
+    0x11018dd0   0x11018dd0   0x00000100   Code   RO         1644    i.battery_level_smooth  battery_voltage.o
+    0x11018ed0   0x11018ed0   0x000000a4   Code   RO         1645    i.battery_voltage_treatment  battery_voltage.o
     0x11018f74   0x11018f74   0x00000064   Code   RO          833    i.ble_central_apply_peer_mode  ble_central_data_handler.o
     0x11018fd8   0x11018fd8   0x000001b4   Code   RO          834    i.ble_central_data_handler_on_att_val_evt  ble_central_data_handler.o
     0x1101918c   0x1101918c   0x00000044   Code   RO          835    i.ble_central_data_handler_send_cmd2_mac_ack  ble_central_data_handler.o
@@ -4822,15 +4820,15 @@ Memory Map of the image
     0x11019960   0x11019960   0x000000ac   Code   RO         1375    i.custom_svc_cb_att_read_get  usr_server.o
     0x11019a0c   0x11019a0c   0x00000188   Code   RO         1376    i.custom_svc_cb_att_val_set  usr_server.o
     0x11019b94   0x11019b94   0x0000004c   Code   RO         1377    i.custom_svc_cb_event_sent  usr_server.o
-    0x11019be0   0x11019be0   0x00000016   Code   RO         2650    i.delay_ms          xc_drv_systick.o
+    0x11019be0   0x11019be0   0x00000016   Code   RO         2647    i.delay_ms          xc_drv_systick.o
     0x11019bf6   0x11019bf6   0x00000002   PAD
-    0x11019bf8   0x11019bf8   0x00000030   Code   RO         2651    i.delay_us          xc_drv_systick.o
-    0x11019c28   0x11019c28   0x0000000e   Code   RO         3173    i.extract32_16      xc_drv_fmc_spi.o
+    0x11019bf8   0x11019bf8   0x00000030   Code   RO         2648    i.delay_us          xc_drv_systick.o
+    0x11019c28   0x11019c28   0x0000000e   Code   RO         3170    i.extract32_16      xc_drv_fmc_spi.o
     0x11019c36   0x11019c36   0x00000006   Code   RO           15    i.ferror            system_xinc.o
     0x11019c3c   0x11019c3c   0x00000034   Code   RO          330    i.find_conn_dev     app_task.o
     0x11019c70   0x11019c70   0x00000028   Code   RO          331    i.find_conn_dev_idx  app_task.o
     0x11019c98   0x11019c98   0x00000120   Code   RO         1186    i.flash_init        arch_main.o
-    0x11019db8   0x11019db8   0x00000056   Code   RO         3174    i.flash_size_and_type_get  xc_drv_fmc_spi.o
+    0x11019db8   0x11019db8   0x00000056   Code   RO         3171    i.flash_size_and_type_get  xc_drv_fmc_spi.o
     0x11019e0e   0x11019e0e   0x00000002   PAD
     0x11019e10   0x11019e10   0x00000200   Code   RO         1285    i.gapc_bond_ind_handler  app_sec.o
     0x1101a010   0x1101a010   0x0000021c   Code   RO         1286    i.gapc_bond_req_ind_handler  app_sec.o
@@ -4843,165 +4841,165 @@ Memory Map of the image
     0x1101ac7c   0x1101ac7c   0x00000098   Code   RO          336    i.gapm_cmp_evt      app_task.o
     0x1101ad14   0x1101ad14   0x00000008   Code   RO          337    i.get_app_env       app_task.o
     0x1101ad1c   0x1101ad1c   0x0000000c   Code   RO          719    i.get_cli_user_ild  usr_client.o
-    0x1101ad28   0x1101ad28   0x00000014   Code   RO         4290    i.get_fota_env_addr  nvds.o
+    0x1101ad28   0x1101ad28   0x00000014   Code   RO         4287    i.get_fota_env_addr  nvds.o
     0x1101ad3c   0x1101ad3c   0x0000000c   Code   RO         1437    i.key_int_process   app_business.o
-    0x1101ad48   0x1101ad48   0x00000014   Code   RO         1706    i.key_int_trigger_event  key_interrupt.o
+    0x1101ad48   0x1101ad48   0x00000014   Code   RO         1703    i.key_int_trigger_event  key_interrupt.o
     0x1101ad5c   0x1101ad5c   0x0000005c   Code   RO         1187    i.main              arch_main.o
-    0x1101adb8   0x1101adb8   0x0000001a   Code   RO         1766    i.motor_apply_mode  motor_driver.o
+    0x1101adb8   0x1101adb8   0x0000001a   Code   RO         1763    i.motor_apply_mode  motor_driver.o
     0x1101add2   0x1101add2   0x00000002   PAD
-    0x1101add4   0x1101add4   0x00000034   Code   RO         1767    i.motor_enter_phase  motor_driver.o
-    0x1101ae08   0x1101ae08   0x00000088   Code   RO         1769    i.motor_init        motor_driver.o
-    0x1101ae90   0x1101ae90   0x00000024   Code   RO         1770    i.motor_is_active   motor_driver.o
+    0x1101add4   0x1101add4   0x00000034   Code   RO         1764    i.motor_enter_phase  motor_driver.o
+    0x1101ae08   0x1101ae08   0x00000088   Code   RO         1766    i.motor_init        motor_driver.o
+    0x1101ae90   0x1101ae90   0x00000024   Code   RO         1767    i.motor_is_active   motor_driver.o
     0x1101aeb4   0x1101aeb4   0x0000000c   Code   RO         1438    i.motor_rgb_task_process  app_business.o
-    0x1101aec0   0x1101aec0   0x0000001c   Code   RO         1771    i.motor_set_mode    motor_driver.o
-    0x1101aedc   0x1101aedc   0x0000003c   Code   RO         1772    i.motor_set_mode_force  motor_driver.o
-    0x1101af18   0x1101af18   0x00000054   Code   RO         1773    i.motor_update      motor_driver.o
-    0x1101af6c   0x1101af6c   0x00000034   Code   RO         4291    i.nvds_browse_tag   nvds.o
-    0x1101afa0   0x1101afa0   0x00000038   Code   RO         4292    i.nvds_del          nvds.o
-    0x1101afd8   0x1101afd8   0x00000080   Code   RO         4293    i.nvds_erase        nvds.o
-    0x1101b058   0x1101b058   0x00000044   Code   RO         4294    i.nvds_get          nvds.o
-    0x1101b09c   0x1101b09c   0x00000044   Code   RO         4295    i.nvds_init         nvds.o
-    0x1101b0e0   0x1101b0e0   0x00000020   Code   RO         4296    i.nvds_init_memory  nvds.o
-    0x1101b100   0x1101b100   0x0000002c   Code   RO         4297    i.nvds_is_magic_number_ok  nvds.o
-    0x1101b12c   0x1101b12c   0x00000068   Code   RO         4299    i.nvds_purge        nvds.o
-    0x1101b194   0x1101b194   0x000000d4   Code   RO         4300    i.nvds_put          nvds.o
-    0x1101b268   0x1101b268   0x00000028   Code   RO         4301    i.nvds_read         nvds.o
-    0x1101b290   0x1101b290   0x00000048   Code   RO         4302    i.nvds_space_init   nvds.o
-    0x1101b2d8   0x1101b2d8   0x00000038   Code   RO         4303    i.nvds_walk_tag     nvds.o
-    0x1101b310   0x1101b310   0x00000028   Code   RO         4304    i.nvds_write        nvds.o
+    0x1101aec0   0x1101aec0   0x0000001c   Code   RO         1768    i.motor_set_mode    motor_driver.o
+    0x1101aedc   0x1101aedc   0x0000003c   Code   RO         1769    i.motor_set_mode_force  motor_driver.o
+    0x1101af18   0x1101af18   0x00000054   Code   RO         1770    i.motor_update      motor_driver.o
+    0x1101af6c   0x1101af6c   0x00000034   Code   RO         4288    i.nvds_browse_tag   nvds.o
+    0x1101afa0   0x1101afa0   0x00000038   Code   RO         4289    i.nvds_del          nvds.o
+    0x1101afd8   0x1101afd8   0x00000080   Code   RO         4290    i.nvds_erase        nvds.o
+    0x1101b058   0x1101b058   0x00000044   Code   RO         4291    i.nvds_get          nvds.o
+    0x1101b09c   0x1101b09c   0x00000044   Code   RO         4292    i.nvds_init         nvds.o
+    0x1101b0e0   0x1101b0e0   0x00000020   Code   RO         4293    i.nvds_init_memory  nvds.o
+    0x1101b100   0x1101b100   0x0000002c   Code   RO         4294    i.nvds_is_magic_number_ok  nvds.o
+    0x1101b12c   0x1101b12c   0x00000068   Code   RO         4296    i.nvds_purge        nvds.o
+    0x1101b194   0x1101b194   0x000000d4   Code   RO         4297    i.nvds_put          nvds.o
+    0x1101b268   0x1101b268   0x00000028   Code   RO         4298    i.nvds_read         nvds.o
+    0x1101b290   0x1101b290   0x00000048   Code   RO         4299    i.nvds_space_init   nvds.o
+    0x1101b2d8   0x1101b2d8   0x00000038   Code   RO         4300    i.nvds_walk_tag     nvds.o
+    0x1101b310   0x1101b310   0x00000028   Code   RO         4301    i.nvds_write        nvds.o
     0x1101b338   0x1101b338   0x00000080   Code   RO          338    i.printf_conn_dev   app_task.o
-    0x1101b3b8   0x1101b3b8   0x00000004   Code   RO         3590    i.pwm_capture_ch0_callback  xc_drv_pwm.o
-    0x1101b3bc   0x1101b3bc   0x00000004   Code   RO         3591    i.pwm_capture_ch1_callback  xc_drv_pwm.o
-    0x1101b3c0   0x1101b3c0   0x00000004   Code   RO         3592    i.pwm_capture_ch2_callback  xc_drv_pwm.o
-    0x1101b3c4   0x1101b3c4   0x000000dc   Code   RO         3593    i.pwm_freq_to_period  xc_drv_pwm.o
-    0x1101b4a0   0x1101b4a0   0x000000c0   Code   RO         3594    i.pwm_pin_set       xc_drv_pwm.o
-    0x1101b560   0x1101b560   0x0000003c   Code   RO         1649    i.read_battery_level  battery_voltage.o
-    0x1101b59c   0x1101b59c   0x0000006c   Code   RO         1650    i.read_battery_voltage  battery_voltage.o
-    0x1101b608   0x1101b608   0x0000000e   Code   RO         3175    i.reverse_verif_is_true  xc_drv_fmc_spi.o
+    0x1101b3b8   0x1101b3b8   0x00000004   Code   RO         3587    i.pwm_capture_ch0_callback  xc_drv_pwm.o
+    0x1101b3bc   0x1101b3bc   0x00000004   Code   RO         3588    i.pwm_capture_ch1_callback  xc_drv_pwm.o
+    0x1101b3c0   0x1101b3c0   0x00000004   Code   RO         3589    i.pwm_capture_ch2_callback  xc_drv_pwm.o
+    0x1101b3c4   0x1101b3c4   0x000000dc   Code   RO         3590    i.pwm_freq_to_period  xc_drv_pwm.o
+    0x1101b4a0   0x1101b4a0   0x000000c0   Code   RO         3591    i.pwm_pin_set       xc_drv_pwm.o
+    0x1101b560   0x1101b560   0x0000003c   Code   RO         1646    i.read_battery_level  battery_voltage.o
+    0x1101b59c   0x1101b59c   0x0000006c   Code   RO         1647    i.read_battery_voltage  battery_voltage.o
+    0x1101b608   0x1101b608   0x0000000e   Code   RO         3172    i.reverse_verif_is_true  xc_drv_fmc_spi.o
     0x1101b616   0x1101b616   0x00000002   PAD
-    0x1101b618   0x1101b618   0x00000078   Code   RO         1829    i.rgb_led_init      rgb_led.o
-    0x1101b690   0x1101b690   0x00000038   Code   RO         1830    i.rgb_led_set_effect  rgb_led.o
-    0x1101b6c8   0x1101b6c8   0x00000064   Code   RO         1832    i.rgb_led_update    rgb_led.o
-    0x1101b72c   0x1101b72c   0x00000042   Code   RO         1833    i.rgb_pwm_init_channel  rgb_led.o
-    0x1101b76e   0x1101b76e   0x0000002a   Code   RO         1834    i.rgb_pwm_set_duty  rgb_led.o
-    0x1101b798   0x1101b798   0x0000006c   Code   RO         1835    i.rgb_show_color    rgb_led.o
+    0x1101b618   0x1101b618   0x00000078   Code   RO         1826    i.rgb_led_init      rgb_led.o
+    0x1101b690   0x1101b690   0x00000038   Code   RO         1827    i.rgb_led_set_effect  rgb_led.o
+    0x1101b6c8   0x1101b6c8   0x00000064   Code   RO         1829    i.rgb_led_update    rgb_led.o
+    0x1101b72c   0x1101b72c   0x00000042   Code   RO         1830    i.rgb_pwm_init_channel  rgb_led.o
+    0x1101b76e   0x1101b76e   0x0000002a   Code   RO         1831    i.rgb_pwm_set_duty  rgb_led.o
+    0x1101b798   0x1101b798   0x0000006c   Code   RO         1832    i.rgb_show_color    rgb_led.o
     0x1101b804   0x1101b804   0x00000028   Code   RO         1188    i.rom_env_host_init  arch_main.o
-    0x1101b82c   0x1101b82c   0x0000003c   Code   RO         1552    i.scheduler_init    scheduler.o
-    0x1101b868   0x1101b868   0x00000070   Code   RO         1554    i.scheduler_task_exec  scheduler.o
-    0x1101b8d8   0x1101b8d8   0x00000020   Code   RO         1558    i.scheduler_tick_update  scheduler.o
-    0x1101b8f8   0x1101b8f8   0x0000004c   Code   RO         1559    i.scheduler_timer_init  scheduler.o
-    0x1101b944   0x1101b944   0x00000068   Code   RO         1189    i.set_single_addr_name  arch_main.o
-    0x1101b9ac   0x1101b9ac   0x0000003c   Code   RO           16    i.set_vector        system_xinc.o
-    0x1101b9e8   0x1101b9e8   0x0000009c   Code   RO         1378    i.slave_send_data   usr_server.o
-    0x1101ba84   0x1101ba84   0x00000030   Code   RO          933    i.sleep_init        sleep.o
-    0x1101bab4   0x1101bab4   0x00000010   Code   RO         1379    i.srv_get_hdl_from_att_idx  usr_server.o
-    0x1101bac4   0x1101bac4   0x00000024   Code   RO         1190    i.system_lightsleep_cfg  arch_main.o
-    0x1101bae8   0x1101bae8   0x0000001c   Code   RO          936    i.system_sleep_init  sleep.o
-    0x1101bb04   0x1101bb04   0x00000002   Code   RO         2652    i.systick_callback  xc_drv_systick.o
-    0x1101bb06   0x1101bb06   0x0000001a   Code   RO          842    i.therm_checksum    ble_central_data_handler.o
-    0x1101bb20   0x1101bb20   0x0000003e   Code   RO          843    i.therm_pack_cmd2   ble_central_data_handler.o
-    0x1101bb5e   0x1101bb5e   0x00000028   Code   RO          844    i.therm_pack_mode   ble_central_data_handler.o
-    0x1101bb86   0x1101bb86   0x00000002   PAD
-    0x1101bb88   0x1101bb88   0x00000038   Code   RO          845    i.therm_write_packet  ble_central_data_handler.o
-    0x1101bbc0   0x1101bbc0   0x00000002   Code   RO         2693    i.timer2_callback   xc_drv_timer.o
-    0x1101bbc2   0x1101bbc2   0x00000002   Code   RO         2694    i.timer3_callback   xc_drv_timer.o
-    0x1101bbc4   0x1101bbc4   0x000000b0   Code   RO         2889    i.uart_user_handler  xc_drv_uart.o
-    0x1101bc74   0x1101bc74   0x000000f4   Code   RO          721    i.usr_cli_feat_enable  usr_client.o
-    0x1101bd68   0x1101bd68   0x0000001a   Code   RO         1191    i.wdt_init          arch_main.o
-    0x1101bd82   0x1101bd82   0x00000002   PAD
-    0x1101bd84   0x1101bd84   0x00000070   Code   RO         3352    i.xc_adc_channel_gpio_config  xc_drv_adc.o
-    0x1101bdf4   0x1101bdf4   0x0000007c   Code   RO         3353    i.xc_adc_data_average  xc_drv_adc.o
-    0x1101be70   0x1101be70   0x00000018   Code   RO         3359    i.xc_adc_fifo_flush  xc_drv_adc.o
-    0x1101be88   0x1101be88   0x000000dc   Code   RO         3361    i.xc_adc_init       xc_drv_adc.o
-    0x1101bf64   0x1101bf64   0x000000e8   Code   RO         3366    i.xc_adc_start_get_value  xc_drv_adc.o
-    0x1101c04c   0x1101c04c   0x00000008   Code   RO         4194    i.xc_ble_gatt_cli_event_register  xc_gatt_client_api.o
-    0x1101c054   0x1101c054   0x00000008   Code   RO         4195    i.xc_ble_gatt_cli_indicate_cfm  xc_gatt_client_api.o
-    0x1101c05c   0x1101c05c   0x0000004a   Code   RO         4198    i.xc_ble_gatt_cli_write  xc_gatt_client_api.o
-    0x1101c0a6   0x1101c0a6   0x00000016   Code   RO         4264    i.xc_ble_gatt_service_add  xc_gatt_server_api.o
-    0x1101c0bc   0x1101c0bc   0x00000008   Code   RO         4199    i.xc_ble_gatt_user_cli_register  xc_gatt_client_api.o
-    0x1101c0c4   0x1101c0c4   0x00000024   Code   RO         4043    i.xc_ble_init_create  xc_gap_api.o
-    0x1101c0e8   0x1101c0e8   0x0000003c   Code   RO         4044    i.xc_ble_init_start  xc_gap_api.o
-    0x1101c124   0x1101c124   0x00000024   Code   RO         4047    i.xc_ble_scan_create  xc_gap_api.o
-    0x1101c148   0x1101c148   0x0000002c   Code   RO         4048    i.xc_ble_scan_start  xc_gap_api.o
-    0x1101c174   0x1101c174   0x0000002c   Code   RO         4050    i.xc_ble_set_irk    xc_gap_api.o
-    0x1101c1a0   0x1101c1a0   0x00000030   Code   RO         3299    i.xc_bor_init       xc_drv_bor.o
-    0x1101c1d0   0x1101c1d0   0x00000040   Code   RO         1960    i.xc_clock_bbpll_common_cfg  xc_drv_clock.o
-    0x1101c210   0x1101c210   0x000000ec   Code   RO         1961    i.xc_clock_bbpll_freq_cfg  xc_drv_clock.o
-    0x1101c2fc   0x1101c2fc   0x0000000c   Code   RO         1962    i.xc_clock_hfclk_in_get  xc_drv_clock.o
-    0x1101c308   0x1101c308   0x000000dc   Code   RO         1963    i.xc_clock_hfclk_set  xc_drv_clock.o
-    0x1101c3e4   0x1101c3e4   0x00000016   Code   RO         1965    i.xc_clock_init_cfg  xc_drv_clock.o
-    0x1101c3fa   0x1101c3fa   0x00000002   PAD
-    0x1101c3fc   0x1101c3fc   0x0000000c   Code   RO         1966    i.xc_clock_lfclk_in_get  xc_drv_clock.o
-    0x1101c408   0x1101c408   0x0000006c   Code   RO         1967    i.xc_clock_lfclk_set  xc_drv_clock.o
-    0x1101c474   0x1101c474   0x0000000c   Code   RO         1968    i.xc_clock_lfclk_src_get  xc_drv_clock.o
-    0x1101c480   0x1101c480   0x0000001c   Code   RO         2228    i.xc_gpio_direction_config  xc_drv_gpio.o
-    0x1101c49c   0x1101c49c   0x00000028   Code   RO         2229    i.xc_gpio_fun_sel   xc_drv_gpio.o
-    0x1101c4c4   0x1101c4c4   0x0000002e   Code   RO         2230    i.xc_gpio_init      xc_drv_gpio.o
-    0x1101c4f2   0x1101c4f2   0x00000002   PAD
-    0x1101c4f4   0x1101c4f4   0x00000034   Code   RO         2231    i.xc_gpio_it_config  xc_drv_gpio.o
-    0x1101c528   0x1101c528   0x0000004c   Code   RO         2232    i.xc_gpio_mux_ctl   xc_drv_gpio.o
-    0x1101c574   0x1101c574   0x000000e8   Code   RO         2233    i.xc_gpio_pull_config  xc_drv_gpio.o
-    0x1101c65c   0x1101c65c   0x00000024   Code   RO         2234    i.xc_gpio_read_pin  xc_drv_gpio.o
-    0x1101c680   0x1101c680   0x00000040   Code   RO         1982    i.xc_hfclk_set      xc_drv_clock.o
-    0x1101c6c0   0x1101c6c0   0x00000070   Code   RO         3617    i.xc_pwm_dutycycle_set  xc_drv_pwm.o
-    0x1101c730   0x1101c730   0x000000e0   Code   RO         3618    i.xc_pwm_init       xc_drv_pwm.o
-    0x1101c810   0x1101c810   0x00000020   Code   RO         3622    i.xc_pwm_start      xc_drv_pwm.o
-    0x1101c830   0x1101c830   0x0000001c   Code   RO         3624    i.xc_pwm_stop       xc_drv_pwm.o
-    0x1101c84c   0x1101c84c   0x00000084   Code   RO         2389    i.xc_pwr_gpio_sleep_config  xc_drv_pwr.o
-    0x1101c8d0   0x1101c8d0   0x0000005c   Code   RO         2395    i.xc_pwr_vol_set    xc_drv_pwr.o
-    0x1101c92c   0x1101c92c   0x0000021c   Code   RO         1983    i.xc_system_param_check  xc_drv_clock.o
-    0x1101cb48   0x1101cb48   0x0000000c   Code   RO         1985    i.xc_systick_unit_get  xc_drv_clock.o
-    0x1101cb54   0x1101cb54   0x00000120   Code   RO         2695    i.xc_timer_init     xc_drv_timer.o
-    0x1101cc74   0x1101cc74   0x00000028   Code   RO         2696    i.xc_timer_set_value  xc_drv_timer.o
-    0x1101cc9c   0x1101cc9c   0x0000003c   Code   RO         2697    i.xc_timer_start    xc_drv_timer.o
-    0x1101ccd8   0x1101ccd8   0x000000cc   Code   RO         2699    i.xc_timer_us_to_ticks  xc_drv_timer.o
-    0x1101cda4   0x1101cda4   0x000001f0   Code   RO         2893    i.xc_uart_init      xc_drv_uart.o
-    0x1101cf94   0x1101cf94   0x000000e8   Code   RO         3177    i.xc_unique_identification_read  xc_drv_fmc_spi.o
-    0x1101d07c   0x1101d07c   0x00000068   Code   RO         3085    i.xc_wdt_init       xc_drv_wdt.o
-    0x1101d0e4   0x1101d0e4   0x00000040   Code   RO         3086    i.xc_wdt_refresh    xc_drv_wdt.o
-    0x1101d124   0x1101d124   0x00000044   Code   RO         3087    i.xc_wdt_reload     xc_drv_wdt.o
-    0x1101d168   0x1101d168   0x00000034   Code   RO         3088    i.xc_wdt_start      xc_drv_wdt.o
-    0x1101d19c   0x1101d19c   0x0000002c   Code   RO         4614    locale$$code        c_p.l(lc_numeric_c.o)
-    0x1101d1c8   0x1101d1c8   0x0000002c   Code   RO         4641    locale$$code        c_p.l(lc_ctype_c.o)
-    0x1101d1f4   0x1101d1f4   0x0000008c   Code   RO         4488    x$fpl$fadd          fz_ps.l(faddsub.o)
-    0x1101d280   0x1101d280   0x000000b0   Code   RO         4501    x$fpl$fmul          fz_ps.l(fmul.o)
-    0x1101d330   0x1101d330   0x00000018   Code   RO         4489    x$fpl$frsb          fz_ps.l(faddsub.o)
-    0x1101d348   0x1101d348   0x000000d0   Code   RO         4490    x$fpl$fsub          fz_ps.l(faddsub.o)
-    0x1101d418   0x1101d418   0x00000010   Code   RO         4553    x$fpl$printf1       fz_ps.l(printf1.o)
-    0x1101d428   0x1101d428   0x00000010   Code   RO         4555    x$fpl$printf2       fz_ps.l(printf2.o)
-    0x1101d438   0x1101d438   0x00000000   Code   RO         4561    x$fpl$usenofp       fz_ps.l(usenofp.o)
-    0x1101d438   0x1101d438   0x00000044   Data   RO          340    .constdata          app_task.o
-    0x1101d47c   0x1101d47c   0x00000008   Data   RO          341    .constdata          app_task.o
-    0x1101d484   0x1101d484   0x00000092   Data   RO          722    .constdata          usr_client.o
+    0x1101b82c   0x1101b82c   0x00000040   Code   RO         1552    i.scheduler_init    scheduler.o
+    0x1101b86c   0x1101b86c   0x00000070   Code   RO         1554    i.scheduler_task_exec  scheduler.o
+    0x1101b8dc   0x1101b8dc   0x00000020   Code   RO         1558    i.scheduler_tick_update  scheduler.o
+    0x1101b8fc   0x1101b8fc   0x00000044   Code   RO         1559    i.scheduler_timer_init  scheduler.o
+    0x1101b940   0x1101b940   0x00000068   Code   RO         1189    i.set_single_addr_name  arch_main.o
+    0x1101b9a8   0x1101b9a8   0x0000003c   Code   RO           16    i.set_vector        system_xinc.o
+    0x1101b9e4   0x1101b9e4   0x0000009c   Code   RO         1378    i.slave_send_data   usr_server.o
+    0x1101ba80   0x1101ba80   0x00000030   Code   RO          933    i.sleep_init        sleep.o
+    0x1101bab0   0x1101bab0   0x00000010   Code   RO         1379    i.srv_get_hdl_from_att_idx  usr_server.o
+    0x1101bac0   0x1101bac0   0x00000024   Code   RO         1190    i.system_lightsleep_cfg  arch_main.o
+    0x1101bae4   0x1101bae4   0x0000001c   Code   RO          936    i.system_sleep_init  sleep.o
+    0x1101bb00   0x1101bb00   0x00000002   Code   RO         2649    i.systick_callback  xc_drv_systick.o
+    0x1101bb02   0x1101bb02   0x0000001a   Code   RO          842    i.therm_checksum    ble_central_data_handler.o
+    0x1101bb1c   0x1101bb1c   0x0000003e   Code   RO          843    i.therm_pack_cmd2   ble_central_data_handler.o
+    0x1101bb5a   0x1101bb5a   0x00000028   Code   RO          844    i.therm_pack_mode   ble_central_data_handler.o
+    0x1101bb82   0x1101bb82   0x00000002   PAD
+    0x1101bb84   0x1101bb84   0x00000038   Code   RO          845    i.therm_write_packet  ble_central_data_handler.o
+    0x1101bbbc   0x1101bbbc   0x00000002   Code   RO         2690    i.timer2_callback   xc_drv_timer.o
+    0x1101bbbe   0x1101bbbe   0x00000002   Code   RO         2691    i.timer3_callback   xc_drv_timer.o
+    0x1101bbc0   0x1101bbc0   0x000000b0   Code   RO         2886    i.uart_user_handler  xc_drv_uart.o
+    0x1101bc70   0x1101bc70   0x000000f4   Code   RO          721    i.usr_cli_feat_enable  usr_client.o
+    0x1101bd64   0x1101bd64   0x0000001a   Code   RO         1191    i.wdt_init          arch_main.o
+    0x1101bd7e   0x1101bd7e   0x00000002   PAD
+    0x1101bd80   0x1101bd80   0x00000070   Code   RO         3349    i.xc_adc_channel_gpio_config  xc_drv_adc.o
+    0x1101bdf0   0x1101bdf0   0x0000007c   Code   RO         3350    i.xc_adc_data_average  xc_drv_adc.o
+    0x1101be6c   0x1101be6c   0x00000018   Code   RO         3356    i.xc_adc_fifo_flush  xc_drv_adc.o
+    0x1101be84   0x1101be84   0x000000dc   Code   RO         3358    i.xc_adc_init       xc_drv_adc.o
+    0x1101bf60   0x1101bf60   0x000000e8   Code   RO         3363    i.xc_adc_start_get_value  xc_drv_adc.o
+    0x1101c048   0x1101c048   0x00000008   Code   RO         4191    i.xc_ble_gatt_cli_event_register  xc_gatt_client_api.o
+    0x1101c050   0x1101c050   0x00000008   Code   RO         4192    i.xc_ble_gatt_cli_indicate_cfm  xc_gatt_client_api.o
+    0x1101c058   0x1101c058   0x0000004a   Code   RO         4195    i.xc_ble_gatt_cli_write  xc_gatt_client_api.o
+    0x1101c0a2   0x1101c0a2   0x00000016   Code   RO         4261    i.xc_ble_gatt_service_add  xc_gatt_server_api.o
+    0x1101c0b8   0x1101c0b8   0x00000008   Code   RO         4196    i.xc_ble_gatt_user_cli_register  xc_gatt_client_api.o
+    0x1101c0c0   0x1101c0c0   0x00000024   Code   RO         4040    i.xc_ble_init_create  xc_gap_api.o
+    0x1101c0e4   0x1101c0e4   0x0000003c   Code   RO         4041    i.xc_ble_init_start  xc_gap_api.o
+    0x1101c120   0x1101c120   0x00000024   Code   RO         4044    i.xc_ble_scan_create  xc_gap_api.o
+    0x1101c144   0x1101c144   0x0000002c   Code   RO         4045    i.xc_ble_scan_start  xc_gap_api.o
+    0x1101c170   0x1101c170   0x0000002c   Code   RO         4047    i.xc_ble_set_irk    xc_gap_api.o
+    0x1101c19c   0x1101c19c   0x00000030   Code   RO         3296    i.xc_bor_init       xc_drv_bor.o
+    0x1101c1cc   0x1101c1cc   0x00000040   Code   RO         1957    i.xc_clock_bbpll_common_cfg  xc_drv_clock.o
+    0x1101c20c   0x1101c20c   0x000000ec   Code   RO         1958    i.xc_clock_bbpll_freq_cfg  xc_drv_clock.o
+    0x1101c2f8   0x1101c2f8   0x0000000c   Code   RO         1959    i.xc_clock_hfclk_in_get  xc_drv_clock.o
+    0x1101c304   0x1101c304   0x000000dc   Code   RO         1960    i.xc_clock_hfclk_set  xc_drv_clock.o
+    0x1101c3e0   0x1101c3e0   0x00000016   Code   RO         1962    i.xc_clock_init_cfg  xc_drv_clock.o
+    0x1101c3f6   0x1101c3f6   0x00000002   PAD
+    0x1101c3f8   0x1101c3f8   0x0000000c   Code   RO         1963    i.xc_clock_lfclk_in_get  xc_drv_clock.o
+    0x1101c404   0x1101c404   0x0000006c   Code   RO         1964    i.xc_clock_lfclk_set  xc_drv_clock.o
+    0x1101c470   0x1101c470   0x0000000c   Code   RO         1965    i.xc_clock_lfclk_src_get  xc_drv_clock.o
+    0x1101c47c   0x1101c47c   0x0000001c   Code   RO         2225    i.xc_gpio_direction_config  xc_drv_gpio.o
+    0x1101c498   0x1101c498   0x00000028   Code   RO         2226    i.xc_gpio_fun_sel   xc_drv_gpio.o
+    0x1101c4c0   0x1101c4c0   0x0000002e   Code   RO         2227    i.xc_gpio_init      xc_drv_gpio.o
+    0x1101c4ee   0x1101c4ee   0x00000002   PAD
+    0x1101c4f0   0x1101c4f0   0x00000034   Code   RO         2228    i.xc_gpio_it_config  xc_drv_gpio.o
+    0x1101c524   0x1101c524   0x0000004c   Code   RO         2229    i.xc_gpio_mux_ctl   xc_drv_gpio.o
+    0x1101c570   0x1101c570   0x000000e8   Code   RO         2230    i.xc_gpio_pull_config  xc_drv_gpio.o
+    0x1101c658   0x1101c658   0x00000024   Code   RO         2231    i.xc_gpio_read_pin  xc_drv_gpio.o
+    0x1101c67c   0x1101c67c   0x00000040   Code   RO         1979    i.xc_hfclk_set      xc_drv_clock.o
+    0x1101c6bc   0x1101c6bc   0x00000070   Code   RO         3614    i.xc_pwm_dutycycle_set  xc_drv_pwm.o
+    0x1101c72c   0x1101c72c   0x000000e0   Code   RO         3615    i.xc_pwm_init       xc_drv_pwm.o
+    0x1101c80c   0x1101c80c   0x00000020   Code   RO         3619    i.xc_pwm_start      xc_drv_pwm.o
+    0x1101c82c   0x1101c82c   0x0000001c   Code   RO         3621    i.xc_pwm_stop       xc_drv_pwm.o
+    0x1101c848   0x1101c848   0x00000084   Code   RO         2386    i.xc_pwr_gpio_sleep_config  xc_drv_pwr.o
+    0x1101c8cc   0x1101c8cc   0x0000005c   Code   RO         2392    i.xc_pwr_vol_set    xc_drv_pwr.o
+    0x1101c928   0x1101c928   0x0000021c   Code   RO         1980    i.xc_system_param_check  xc_drv_clock.o
+    0x1101cb44   0x1101cb44   0x0000000c   Code   RO         1982    i.xc_systick_unit_get  xc_drv_clock.o
+    0x1101cb50   0x1101cb50   0x00000120   Code   RO         2692    i.xc_timer_init     xc_drv_timer.o
+    0x1101cc70   0x1101cc70   0x00000028   Code   RO         2693    i.xc_timer_set_value  xc_drv_timer.o
+    0x1101cc98   0x1101cc98   0x0000003c   Code   RO         2694    i.xc_timer_start    xc_drv_timer.o
+    0x1101ccd4   0x1101ccd4   0x000000cc   Code   RO         2696    i.xc_timer_us_to_ticks  xc_drv_timer.o
+    0x1101cda0   0x1101cda0   0x000001f0   Code   RO         2890    i.xc_uart_init      xc_drv_uart.o
+    0x1101cf90   0x1101cf90   0x000000e8   Code   RO         3174    i.xc_unique_identification_read  xc_drv_fmc_spi.o
+    0x1101d078   0x1101d078   0x00000068   Code   RO         3082    i.xc_wdt_init       xc_drv_wdt.o
+    0x1101d0e0   0x1101d0e0   0x00000040   Code   RO         3083    i.xc_wdt_refresh    xc_drv_wdt.o
+    0x1101d120   0x1101d120   0x00000044   Code   RO         3084    i.xc_wdt_reload     xc_drv_wdt.o
+    0x1101d164   0x1101d164   0x00000034   Code   RO         3085    i.xc_wdt_start      xc_drv_wdt.o
+    0x1101d198   0x1101d198   0x0000002c   Code   RO         4611    locale$$code        c_p.l(lc_numeric_c.o)
+    0x1101d1c4   0x1101d1c4   0x0000002c   Code   RO         4638    locale$$code        c_p.l(lc_ctype_c.o)
+    0x1101d1f0   0x1101d1f0   0x0000008c   Code   RO         4485    x$fpl$fadd          fz_ps.l(faddsub.o)
+    0x1101d27c   0x1101d27c   0x000000b0   Code   RO         4498    x$fpl$fmul          fz_ps.l(fmul.o)
+    0x1101d32c   0x1101d32c   0x00000018   Code   RO         4486    x$fpl$frsb          fz_ps.l(faddsub.o)
+    0x1101d344   0x1101d344   0x000000d0   Code   RO         4487    x$fpl$fsub          fz_ps.l(faddsub.o)
+    0x1101d414   0x1101d414   0x00000010   Code   RO         4550    x$fpl$printf1       fz_ps.l(printf1.o)
+    0x1101d424   0x1101d424   0x00000010   Code   RO         4552    x$fpl$printf2       fz_ps.l(printf2.o)
+    0x1101d434   0x1101d434   0x00000000   Code   RO         4558    x$fpl$usenofp       fz_ps.l(usenofp.o)
+    0x1101d434   0x1101d434   0x00000044   Data   RO          340    .constdata          app_task.o
+    0x1101d478   0x1101d478   0x00000008   Data   RO          341    .constdata          app_task.o
+    0x1101d480   0x1101d480   0x00000092   Data   RO          722    .constdata          usr_client.o
+    0x1101d512   0x1101d512   0x00000002   PAD
+    0x1101d514   0x1101d514   0x00000002   Data   RO         1194    .constdata          arch_main.o
     0x1101d516   0x1101d516   0x00000002   PAD
-    0x1101d518   0x1101d518   0x00000002   Data   RO         1194    .constdata          arch_main.o
-    0x1101d51a   0x1101d51a   0x00000002   PAD
-    0x1101d51c   0x1101d51c   0x00000028   Data   RO         1290    .constdata          app_sec.o
-    0x1101d544   0x1101d544   0x00000008   Data   RO         1291    .constdata          app_sec.o
-    0x1101d54c   0x1101d54c   0x000000de   Data   RO         1380    .constdata          usr_server.o
-    0x1101d62a   0x1101d62a   0x00000006   Data   RO         1439    .constdata          app_business.o
-    0x1101d630   0x1101d630   0x00000004   Data   RO         2700    .constdata          xc_drv_timer.o
-    0x1101d634   0x1101d634   0x00000006   Data   RO         2900    .constdata          xc_drv_uart.o
-    0x1101d63a   0x1101d63a   0x0000001f   Data   RO         3634    .constdata          xc_drv_pwm.o
-    0x1101d659   0x1101d659   0x00000004   Data   RO         4306    .constdata          nvds.o
-    0x1101d65d   0x1101d65d   0x00000028   Data   RO         4436    .constdata          c_p.l(_printf_hex_int_ll_ptr.o)
-    0x1101d685   0x1101d685   0x00000011   Data   RO         4456    .constdata          c_p.l(__printf_flags_ss_wp.o)
-    0x1101d696   0x1101d696   0x00000040   Data   RO         4495    .constdata          fz_ps.l(fdiv.o)
-    0x1101d6d6   0x1101d6d6   0x00000002   PAD
-    0x1101d6d8   0x1101d6d8   0x00000008   Data   RO         4521    .constdata          c_p.l(_printf_wctomb.o)
-    0x1101d6e0   0x1101d6e0   0x00000026   Data   RO         4584    .constdata          c_p.l(_printf_fp_hex.o)
-    0x1101d706   0x1101d706   0x00000002   PAD
-    0x1101d708   0x1101d708   0x00000094   Data   RO         4607    .constdata          c_p.l(bigflt0.o)
-    0x1101d79c   0x1101d79c   0x000001bb   Data   RO          342    .conststring        app_task.o
-    0x1101d957   0x1101d957   0x00000001   PAD
-    0x1101d958   0x1101d958   0x000001a4   Data   RO          723    .conststring        usr_client.o
-    0x1101dafc   0x1101dafc   0x0000004a   Data   RO         1381    .conststring        usr_server.o
-    0x1101db46   0x1101db46   0x00000002   PAD
-    0x1101db48   0x1101db48   0x00000062   Data   RO         3635    .conststring        xc_drv_pwm.o
-    0x1101dbaa   0x1101dbaa   0x00000002   PAD
-    0x1101dbac   0x1101dbac   0x00000040   Data   RO         4763    Region$$Table       anon$$obj.o
-    0x1101dbec   0x1101dbec   0x0000001c   Data   RO         4613    locale$$data        c_p.l(lc_numeric_c.o)
-    0x1101dc08   0x1101dc08   0x00000110   Data   RO         4640    locale$$data        c_p.l(lc_ctype_c.o)
+    0x1101d518   0x1101d518   0x00000028   Data   RO         1290    .constdata          app_sec.o
+    0x1101d540   0x1101d540   0x00000008   Data   RO         1291    .constdata          app_sec.o
+    0x1101d548   0x1101d548   0x000000de   Data   RO         1380    .constdata          usr_server.o
+    0x1101d626   0x1101d626   0x00000006   Data   RO         1439    .constdata          app_business.o
+    0x1101d62c   0x1101d62c   0x00000004   Data   RO         2697    .constdata          xc_drv_timer.o
+    0x1101d630   0x1101d630   0x00000006   Data   RO         2897    .constdata          xc_drv_uart.o
+    0x1101d636   0x1101d636   0x0000001f   Data   RO         3631    .constdata          xc_drv_pwm.o
+    0x1101d655   0x1101d655   0x00000004   Data   RO         4303    .constdata          nvds.o
+    0x1101d659   0x1101d659   0x00000028   Data   RO         4433    .constdata          c_p.l(_printf_hex_int_ll_ptr.o)
+    0x1101d681   0x1101d681   0x00000011   Data   RO         4453    .constdata          c_p.l(__printf_flags_ss_wp.o)
+    0x1101d692   0x1101d692   0x00000040   Data   RO         4492    .constdata          fz_ps.l(fdiv.o)
+    0x1101d6d2   0x1101d6d2   0x00000002   PAD
+    0x1101d6d4   0x1101d6d4   0x00000008   Data   RO         4518    .constdata          c_p.l(_printf_wctomb.o)
+    0x1101d6dc   0x1101d6dc   0x00000026   Data   RO         4581    .constdata          c_p.l(_printf_fp_hex.o)
+    0x1101d702   0x1101d702   0x00000002   PAD
+    0x1101d704   0x1101d704   0x00000094   Data   RO         4604    .constdata          c_p.l(bigflt0.o)
+    0x1101d798   0x1101d798   0x000001bb   Data   RO          342    .conststring        app_task.o
+    0x1101d953   0x1101d953   0x00000001   PAD
+    0x1101d954   0x1101d954   0x000001a4   Data   RO          723    .conststring        usr_client.o
+    0x1101daf8   0x1101daf8   0x0000004a   Data   RO         1381    .conststring        usr_server.o
+    0x1101db42   0x1101db42   0x00000002   PAD
+    0x1101db44   0x1101db44   0x00000062   Data   RO         3632    .conststring        xc_drv_pwm.o
+    0x1101dba6   0x1101dba6   0x00000002   PAD
+    0x1101dba8   0x1101dba8   0x00000040   Data   RO         4760    Region$$Table       anon$$obj.o
+    0x1101dbe8   0x1101dbe8   0x0000001c   Data   RO         4610    locale$$data        c_p.l(lc_numeric_c.o)
+    0x1101dc04   0x1101dc04   0x00000110   Data   RO         4637    locale$$data        c_p.l(lc_ctype_c.o)
 
 
 ==============================================================================
@@ -5021,7 +5019,7 @@ Image component sizes
        422        114          0          6          0       5086   motor_driver.o
        992        150          4        516         24      13519   nvds.o
        492        104          0          6          0       4537   rgb_led.o
-       360         42          0         16          0      12851   scheduler.o
+       328         40          0         12          0       4519   scheduler.o
        190         38          0          0          0      20568   sleep.o
         72         32        192          0       1776        772   startup_xinc.o
        200         38          0          4          0      97913   system_xinc.o
@@ -5043,7 +5041,7 @@ Image component sizes
         22          0          0          0          0       1378   xc_gatt_server_api.o
 
     ----------------------------------------------------------------------
-     23574       6632       1845        828       1940     565218   Object Totals
+     23542       6630       1845        824       1940     556886   Object Totals
        408        136         64          0          0          0   (incl. Generated)
         26          0          9          6          1          0   (incl. Padding)
 
@@ -5163,15 +5161,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     31880       6876       2464        828       2036     558310   Grand Totals
-     31880       6876       2464         76       2036     558310   ELF Image Totals (compressed)
-     31880       6876       2464         76          0          0   ROM Totals
+     31848       6874       2464        824       2036     549978   Grand Totals
+     31848       6874       2464         76       2036     549978   ELF Image Totals (compressed)
+     31848       6874       2464         76          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                34344 (  33.54kB)
-    Total RW  Size (RW Data + ZI Data)              2864 (   2.80kB)
-    Total ROM Size (Code + RO Data + RW Data)      34420 (  33.61kB)
+    Total RO  Size (Code + RO Data)                34312 (  33.51kB)
+    Total RW  Size (RW Data + ZI Data)              2860 (   2.79kB)
+    Total ROM Size (Code + RO Data + RW Data)      34388 (  33.58kB)
 
 ==============================================================================
 

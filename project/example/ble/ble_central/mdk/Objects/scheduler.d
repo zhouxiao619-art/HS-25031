@@ -59,4 +59,3 @@
 .\objects\scheduler.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_adc.h
 .\objects\scheduler.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_pwm.h
 .\objects\scheduler.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_bor.h
-.\objects\scheduler.o: ..\app\src\seg_display.h

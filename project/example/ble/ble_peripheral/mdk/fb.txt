@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 16:44:52 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 18:01:58 2026
 ;VERSION 0.2
 ;FILE aes.o
 __asm___5_aes_c____REV16 <= USED 0
@@ -72,8 +72,8 @@ ring_buffer_peek <= USED 0
 ring_buffer_queue <= USED 0
 ring_buffer_queue_arr <= USED 0
 ;FILE scheduler.o
-__asm___11_scheduler_c_g_tick____REV16 <= USED 0
-__asm___11_scheduler_c_g_tick____REVSH <= USED 0
+__asm___11_scheduler_c_tick____REV16 <= USED 0
+__asm___11_scheduler_c_tick____REVSH <= USED 0
 scheduler_all_tasks_suspended <= USED 0
 scheduler_reset_tick <= USED 0
 scheduler_task_is_suspended <= USED 0

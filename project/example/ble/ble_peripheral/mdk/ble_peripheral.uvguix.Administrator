@@ -1892,9 +1892,9 @@
       </Doc>
       <Doc>
         <Name>..\app\src\scheduler.c</Name>
-        <ColumnNumber>43</ColumnNumber>
-        <TopLine>195</TopLine>
-        <CurrentLine>225</CurrentLine>
+        <ColumnNumber>38</ColumnNumber>
+        <TopLine>1</TopLine>
+        <CurrentLine>2</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>
@@ -2092,7 +2092,7 @@
         <Name>..\app\src\motor_driver.c</Name>
         <ColumnNumber>0</ColumnNumber>
         <TopLine>7</TopLine>
-        <CurrentLine>16</CurrentLine>
+        <CurrentLine>26</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>

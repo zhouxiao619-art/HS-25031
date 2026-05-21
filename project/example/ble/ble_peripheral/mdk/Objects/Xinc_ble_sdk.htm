@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 16:44:52 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 18:01:58 2026
 <BR><P>
 <H3>Maximum Stack Usage =        680 bytes + Unknown(Functions without stacksize, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -227,7 +227,9 @@ Global Symbols
 <P><STRONG><a name="[21f]"></a>__aeabi_uidiv</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, aeabi_sdiv.o(.text), UNUSED)
 
 <P><STRONG><a name="[f4]"></a>__aeabi_uidivmod</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, aeabi_sdiv.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler (via Veneer)
+<BR><BR>[Called By]<UL><LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_us_to_ticks (via Veneer)
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set (via Veneer)
+<LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler (via Veneer)
 <LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_uart_init (via Veneer)
 <LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;clock_init (via Veneer)
 <LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage (via Veneer)
@@ -235,8 +237,6 @@ Global Symbols
 <LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;charging_Status_detection (via Veneer)
 <LI><a href="#[42]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;callback (via Veneer)
 <LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode (via Veneer)
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_us_to_ticks (via Veneer)
-<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set (via Veneer)
 <LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period (via Veneer)
 <LI><a href="#[ce]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average (via Veneer)
 </UL>
@@ -297,12 +297,12 @@ Global Symbols
 <P><STRONG><a name="[122]"></a>xc_deep_sleep</STRONG> (Thumb, 292 bytes, Stack size 16 bytes, xc_drv_pwr.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = xc_deep_sleep
 </UL>
-<BR>[Calls]<UL><LI><a href="#[190]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_dcdc_close
+<BR>[Calls]<UL><LI><a href="#[18f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_ao_timer_pclk32k_set
+<LI><a href="#[190]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_dcdc_close
 <LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_ao_timer_pclk32m_Set (via Veneer)
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_wakeup (via Veneer)
 <LI><a href="#[191]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_Flash_PowerDown (via Veneer)
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_Flash_WakeUp (via Veneer)
-<LI><a href="#[18f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_ao_timer_pclk32k_set
 </UL>
 <BR>[Called By]<UL><LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep (via Veneer)
 </UL>
@@ -1606,12 +1606,12 @@ Global Symbols
 <P><STRONG><a name="[131]"></a>__ARM_common_switch8</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, app_sec.o(i.__ARM_common_switch8))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __ARM_common_switch8
 </UL>
-<BR>[Called By]<UL><LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_ind_handler
+<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
+<LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_ind_handler
 <LI><a href="#[12e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
 <LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
 <LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
 </UL>
 
 <P><STRONG><a name="[ad]"></a>__ARM_fpclassify</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, fpclassify.o(i.__ARM_fpclassify))
@@ -1905,7 +1905,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> app_business.o(.data)
 </UL>
 <P><STRONG><a name="[113]"></a>clock_init</STRONG> (Thumb, 94 bytes, Stack size 32 bytes, sleep.o(i.clock_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = clock_init &rArr; xc_clock_init_cfg &rArr; xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 128<LI>Call Chain = clock_init &rArr; xc_clock_init_cfg &rArr; xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; delay_us
 </UL>
 <BR>[Calls]<UL><LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_init_cfg
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_in_get
@@ -1981,9 +1981,9 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_systick_unit_get
 </UL>
-<BR>[Called By]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
-<LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<BR>[Called By]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 <LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
+<LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 </UL>
 
 <P><STRONG><a name="[183]"></a>extract32_16</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(i.extract32_16))
@@ -2508,26 +2508,26 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[171]"></a>xc_clock_bbpll_freq_cfg</STRONG> (Thumb, 224 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = xc_clock_bbpll_freq_cfg &rArr; delay_us
 </UL>
-<BR>[Calls]<UL><LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
-<LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<BR>[Calls]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
 </UL>
 <BR>[Called By]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 </UL>
 
 <P><STRONG><a name="[11b]"></a>xc_clock_hfclk_in_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_hfclk_in_get))
-<BR><BR>[Called By]<UL><LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_uart_init
+<BR><BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_vol_set
+<LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_uart_init
 <LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_rc32k_calib_by_soft
 <LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;clock_init
-<LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_vol_set
 <LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_rc32k_soft_calib_set
 <LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_rc32k_calib_init
 <LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
 </UL>
 
 <P><STRONG><a name="[172]"></a>xc_clock_hfclk_set</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_hfclk_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; delay_us
 </UL>
 <BR>[Calls]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
@@ -2536,7 +2536,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[11a]"></a>xc_clock_init_cfg</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, xc_drv_clock.o(i.xc_clock_init_cfg))
-<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = xc_clock_init_cfg &rArr; xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = xc_clock_init_cfg &rArr; xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; delay_us
 </UL>
 <BR>[Calls]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
 <LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set
@@ -2574,13 +2574,14 @@ Global Symbols
 <P><STRONG><a name="[c2]"></a>xc_gpio_init</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_direction_config
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_pull_config
+<BR>[Calls]<UL><LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_pull_config
 <LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_mux_ctl
 <LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_it_config
 <LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_fun_sel
+<LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_direction_config
 </UL>
 <BR>[Called By]<UL><LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
+<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
 <LI><a href="#[11e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
 <LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
 <LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
@@ -2589,7 +2590,6 @@ Global Symbols
 <LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_uart_init
 <LI><a href="#[f6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Int_Init
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
 <LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_pin_set
 </UL>
 
@@ -2624,7 +2624,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[173]"></a>xc_hfclk_set</STRONG> (Thumb, 58 bytes, Stack size 16 bytes, xc_drv_clock.o(i.xc_hfclk_set))
-<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
+<BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; delay_us
 </UL>
 <BR>[Calls]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_vol_set
 <LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
@@ -2672,8 +2672,8 @@ Global Symbols
 <P><STRONG><a name="[16c]"></a>xc_pwr_gpio_sleep_config</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = xc_pwr_gpio_sleep_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
-<LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_src_get
+<BR>[Calls]<UL><LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_src_get
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_init
@@ -3251,8 +3251,8 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_in_get
-<LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_in_get
+<BR>[Calls]<UL><LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_in_get
+<LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_in_get
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 <LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
