@@ -207,8 +207,7 @@ void callback(KeyIntEventType_t event)
          if (tick >= bat_true_start_tick) {
              elapsed_ticks = tick - bat_true_start_tick;
          } else {
-             // 处理 tick 在其他位置复位到0 的情况（文件中>600后置0）
-             elapsed_ticks = 600 - bat_true_start_tick + tick + 1;
+             elapsed_ticks = (uint16_t)(SCHEDULER_TICK_WRAP_10MS - bat_true_start_tick + tick);
          }
  
          if ((uint32_t)elapsed_ticks * 10 >= 300) {

@@ -19,6 +19,20 @@
 /** 业务统一时基，单位 10ms（motor/rgb/key，与 ble_central 的 tick 一致） */
 extern volatile uint16_t tick;
 
+#define SCHEDULER_TICK_WRAP_10MS        6000u
+
+static inline uint16_t scheduler_tick_elapsed(uint16_t now, uint16_t *p_start)
+{
+    if (p_start == NULL) {
+        return 0;
+    }
+    if (now < *p_start) {
+        *p_start = now;
+        return 0;
+    }
+    return (uint16_t)(now - *p_start);
+}
+
 /*------------------------------------------------------------------------------------
  * 配置参数
  *------------------------------------------------------------------------------------*/

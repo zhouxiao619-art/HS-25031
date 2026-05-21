@@ -21,6 +21,24 @@
 // 由 scheduler.c 内 TIMER1 中断按固定节拍更新
 extern volatile uint16_t tick;
 
+/** tick 计数上限：6000×10ms = 60s 后回绕为 0 */
+#define SCHEDULER_TICK_WRAP_10MS        6000u
+
+/**
+ * @brief 计算 now 相对 *p_start 的 tick 数（10ms/格）；回绕时对齐 *p_start 并返回 0
+ */
+static inline uint16_t scheduler_tick_elapsed(uint16_t now, uint16_t *p_start)
+{
+    if (p_start == NULL) {
+        return 0;
+    }
+    if (now < *p_start) {
+        *p_start = now;
+        return 0;
+    }
+    return (uint16_t)(now - *p_start);
+}
+
 /*------------------------------------------------------------------------------------
  * 配置参数
  *------------------------------------------------------------------------------------*/

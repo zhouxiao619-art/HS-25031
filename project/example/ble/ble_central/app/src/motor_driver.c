@@ -39,16 +39,6 @@ static void motor_pwm_off(void)
     }
 }
 
-static uint16_t motor_elapsed_ticks(uint16_t now)
-{
-    /* tick 每 60s 回绕；若 now < start，差值会虚高并误触发 ON 相 */
-    if (now < s_phase_start_tick) {
-        s_phase_start_tick = now;
-        return 0;
-    }
-    return (uint16_t)(now - s_phase_start_tick);
-}
-
 static uint16_t motor_alt_half_period_ticks(motor_mode_t mode)
 {
     if (mode == MOTOR_MODE_ALT_1S) {
@@ -182,7 +172,7 @@ void motor_update(void)
         if (half == 0) {
             return;
         }
-        if (motor_elapsed_ticks(tick) < half) {
+        if (scheduler_tick_elapsed(tick, &s_phase_start_tick) < half) {
             return;
         }
         if (s_phase == MOTOR_PHASE_ON) {

@@ -29,16 +29,16 @@ Project File Date:  05/21/2026
 Rebuild target 'ble-sdk-xip'
 assembling startup_xinc.s...
 compiling scheduler.c...
+..\app\src\scheduler.h(32): error:  #20: identifier "NULL" is undefined
+      if (p_start == NULL) {
+..\app\src\scheduler.c: 0 warnings, 1 error
 compiling battery_voltage.c...
 ..\app\src\battery_voltage.c(29): warning:  #550-D: variable "g_battery_trend"  was set but never used
   static int8_t g_battery_trend = 0;     // 鐢甸噺鍙樺寲瓒嬪娍锛?>0琛ㄧず涓婂崌锛?<0琛ㄧず涓嬮檷锛?=0琛ㄧず绋冲畾
 ..\app\src\battery_voltage.c: 1 warning, 0 errors
 compiling system_xinc.c...
-compiling motor_driver.c...
-..\app\src\motor_driver.c(94): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\motor_driver.c: 1 warning, 0 errors
 compiling key_interrupt.c...
+compiling ringbuffer.c...
 compiling sleep.c...
 ..\app\src\sleep.c(164): warning:  #223-D: function "system_lightsleep_cfg" declared implicitly
       system_lightsleep_cfg();
@@ -49,25 +49,13 @@ compiling sleep.c...
 ..\app\src\sleep.c(426): warning:  #111-D: statement is unreachable
   														printf("................................\n");
 ..\app\src\sleep.c: 4 warnings, 0 errors
-compiling ringbuffer.c...
-compiling usr_server.c...
-compiling arch_main.c...
-..\app\src\arch_main.c(263): warning:  #223-D: function "rf_tx_power_set" declared implicitly
-      rf_tx_power_set(TRANS_POWER_13_35DBM);
-..\app\src\arch_main.c(440): warning:  #223-D: function "sleep_init" declared implicitly
-  	  sleep_init();
-..\app\src\arch_main.c: 2 warnings, 0 errors
-compiling ble_central_data_handler.c...
-compiling rgb_led.c...
-..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
+compiling motor_driver.c...
+..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
       PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\rgb_led.c: 1 warning, 0 errors
-compiling usr_client.c...
-..\app\src\usr_client.c(122): warning:  #550-D: variable "status"  was set but never used
-      uint16_t status;
-..\app\src\usr_client.c: 1 warning, 0 errors
-compiling app_sec.c...
+..\app\src\motor_driver.c: 1 warning, 0 errors
 compiling app_business.c...
+..\app\src\scheduler.h(32): error:  #20: identifier "NULL" is undefined
+      if (p_start == NULL) {
 ..\app\src\4g_manager.h(202): warning:  #1-D: last line of file ends without a newline
    
 ..\app\src\app_business.c(311): warning:  #177-D: variable "is_critical_low"  was declared but never referenced
@@ -92,7 +80,24 @@ compiling app_business.c...
   static uint16_t che_low_start_tick = 0;  // CHE_PIN浣庣數骞冲紑濮嬫椂闂?
 ..\app\src\app_business.c(68): warning:  #177-D: variable "g_sn_loaded_from_nvds"  was declared but never referenced
   static bool g_sn_loaded_from_nvds = false;
-..\app\src\app_business.c: 12 warnings, 0 errors
+..\app\src\app_business.c: 12 warnings, 1 error
+compiling arch_main.c...
+..\app\src\arch_main.c(263): warning:  #223-D: function "rf_tx_power_set" declared implicitly
+      rf_tx_power_set(TRANS_POWER_13_35DBM);
+..\app\src\arch_main.c(440): warning:  #223-D: function "sleep_init" declared implicitly
+  	  sleep_init();
+..\app\src\arch_main.c: 2 warnings, 0 errors
+compiling usr_server.c...
+compiling ble_central_data_handler.c...
+compiling usr_client.c...
+..\app\src\usr_client.c(122): warning:  #550-D: variable "status"  was set but never used
+      uint16_t status;
+..\app\src\usr_client.c: 1 warning, 0 errors
+compiling app_sec.c...
+compiling rgb_led.c...
+..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\rgb_led.c: 1 warning, 0 errors
 compiling app_task.c...
 ..\app\src\app_task.c(176): warning:  #223-D: function "app_start_init" declared implicitly
       app_start_init(addr_type, (uint8_t *)addr);
@@ -106,87 +111,19 @@ compiling app_task.c...
 compiling xc_drv_clock.c...
 compiling xc_drv_pwr.c...
 compiling xc_drv_gpio.c...
-compiling xc_drv_systick.c...
 compiling xc_drv_bor.c...
-compiling xc_drv_wdt.c...
+compiling xc_drv_systick.c...
 compiling xc_drv_timer.c...
-compiling xc_drv_uart.c...
-compiling xc_drv_fmc_spi.c...
-compiling xc_drv_pwm.c...
+compiling xc_drv_wdt.c...
 compiling xc_drv_adc.c...
+compiling xc_drv_uart.c...
+compiling xc_drv_pwm.c...
+compiling xc_drv_fmc_spi.c...
+compiling xc_gap_api.c...
 compiling xc_gatt_client_api.c...
 compiling xc_gatt_server_api.c...
 compiling nvds.c...
-compiling xc_gap_api.c...
-linking...
-.\Linker\cpu_xip.scat(21): warning: L6314W: No section matches pattern uread4.o(.text).
-Program Size: Code=32008 RO-data=2464 RW-data=832 ZI-data=2036  
-Finished: 0 information, 1 warning and 0 error messages.
-After Build - User command #1: fromelf --bin --output=app.bin .\Objects\Xinc_ble_sdk.axf
-After Build - User command #2: .\output_tool\BAT\ge_ota.bat
-子目录或文件 output_bin 已经存在。
-Size of file: 34548 bytes.
-all_size=34548
-size:34548 PageCNT135
-dual_xip
-length:34824
-size:34824
-Addr:16000
-            Size:0x8700
-            BAddr:0x12000
-            Acheck:0xd7ed1ba0
-            SoftVer:0x10
-            RomVer:0x20
-            LoadAddr:0x11016000
-            Is xip ota?:1
-ota_data.bin success已复制         1 个文件。
-Size of file: 34548 bytes.
-all_size=34548
-size:34548 PageCNT135
-dual_xip
-length:34824
-size:34824
-Addr:16000
-            Size:0x8700
-            BAddr:0x1e000
-            Acheck:0xd7ed1ba0
-            SoftVer:0x10
-            RomVer:0x20
-            LoadAddr:0x11016000
-            Is xip ota?:1
-ota_data.bin success总有14个命令行参数
-可 执 行文 件 名:.\output_tool\BAT\xinchip_bootloader2_tool.exe
-第一个命令行参数[bootloader program ]:.\output_tool\boot2
-第二个命令行参数[APP1 program]:.\output_tool\stack.bin
-第三个命令行参数[load_addr: sector align]:0x11002000
-第四个命令行参数[1:active,0:invalid]:0
-第五个命令行参数[APP2 program]:app.bin
-第六个命令行参数[load_addr: sector align]:0x11016000
-第七个命令行参数[1:active,0:invalid]:1
-第五个命令行参数[APP2 program]:app.bin
-第六个命令行参数[load_addr: sector align]:0x11016000
-第七个命令行参数[1:active,0:invalid]:0
-第八个命令行参数[生成的最终bin]:.\output_bin\ble_Central.bin
-第九个命令行参数[是否跑两个程序]:1
-第十个命令行参数[是否跑三个程序]:0
-src1=.\output_tool\boot2
-src2=.\output_tool\stack.bin
-src3=app.bin
-des=.\output_bin\ble_Central.bin
-laod_addr1=0x11002000
-laod_addr2=0x11016000
-laod_addr3=0x11016000
-status1=0
-status2=1
-status3=0
-is_db=1
-is_th=0
-需要填充0个sector
-all_size:1f000
-size: 34548
-updata file success !
-已复制         1 个文件。
-".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 27 Warning(s).
+".\Objects\Xinc_ble_sdk.axf" - 2 Error(s), 26 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -199,7 +136,8 @@ Package Vendor: ARM
   C:\Users\Administrator\AppData\Local\Arm\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM0\Include
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:14
+Target not created.
+Build Time Elapsed:  00:00:11
 </pre>
 </body>
 </html>

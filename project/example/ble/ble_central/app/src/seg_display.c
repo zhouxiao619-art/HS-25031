@@ -311,11 +311,10 @@ static void seg_display_update_active_timeout(void)
     if (current_tick >= display_ctrl.start_time) {
         time_since_start = current_tick - display_ctrl.start_time;
     } else {
-        // tick溢出：60000 - start_time + current_tick + 1
-        time_since_start = 60000 - display_ctrl.start_time + current_tick + 1;
+        time_since_start = (uint16_t)(SCHEDULER_TICK_WRAP_10MS - display_ctrl.start_time + current_tick);
     }
 
-    if (time_since_start >= (60000 / 10)) { // 60秒 / 10ms per tick
+    if (time_since_start >= SCHEDULER_TICK_WRAP_10MS) {
         display_ctrl.active = false;
         display_ctrl.touch_triggered = false;
     }
@@ -623,15 +622,11 @@ static void orange_led_control(void)
     if (current_tick >= orange_led.start_time) {
         time_since_start = current_tick - orange_led.start_time;
     } else {
-        // tick溢出：60000 - start_time + current_tick + 1
-        time_since_start = 60000 - orange_led.start_time + current_tick + 1;
+        time_since_start = (uint16_t)(SCHEDULER_TICK_WRAP_10MS - orange_led.start_time + current_tick);
     }
-    
-    // 检查是否超过自动关闭时间
-    // 轻触触发：1分钟(60000ms)后自动熄灭
-    // 高低温触发：60秒(60000ms)后自动熄灭
-    if ((orange_led.touch_triggered || orange_led.temp_triggered) && 
-        time_since_start >= (60000 / 10)) { // 60秒 / 10ms per tick
+
+    if ((orange_led.touch_triggered || orange_led.temp_triggered) &&
+        time_since_start >= SCHEDULER_TICK_WRAP_10MS) {
         orange_led.state = LED_OFF;
         orange_led.touch_triggered = false;
         orange_led.temp_triggered = false;
@@ -731,12 +726,10 @@ static void orange_led_control(void)
         if (current_tick >= white_led.start_time) {
             time_since_start = current_tick - white_led.start_time;
         } else {
-            // tick溢出：60000 - start_time + current_tick + 1
-            time_since_start = 60000 - white_led.start_time + current_tick + 1;
+            time_since_start = (uint16_t)(SCHEDULER_TICK_WRAP_10MS - white_led.start_time + current_tick);
         }
-        
-        // 检查是否超过60秒自动关闭时间
-        if (time_since_start >= (60000 / 10)) { // 60秒 / 10ms per tick
+
+        if (time_since_start >= SCHEDULER_TICK_WRAP_10MS) {
             white_led.state = LED_OFF;
             white_led.touch_triggered = false;
         }

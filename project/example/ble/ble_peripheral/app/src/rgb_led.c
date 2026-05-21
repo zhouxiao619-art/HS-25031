@@ -182,7 +182,7 @@ void rgb_led_update(void)
         return;
 
     case RGB_EFFECT_WHITE_BLINK:
-        if ((uint16_t)(tick - s_blink_phase_start) >= RGB_WHITE_BLINK_HALF_TICKS) {
+        if (scheduler_tick_elapsed(tick, &s_blink_phase_start) >= RGB_WHITE_BLINK_HALF_TICKS) {
             s_blink_phase_start = tick;
             s_blink_on = !s_blink_on;
         }

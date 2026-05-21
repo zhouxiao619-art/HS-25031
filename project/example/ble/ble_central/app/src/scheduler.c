@@ -102,6 +102,8 @@ uint16_t scheduler_get_tick(void)
 void scheduler_reset_tick(void)
 {
     g_tick = 0;
+    tick   = 0;
+    s_tick_div_10ms = 0;
 }
 
 int scheduler_task_suspend(uint8_t task_index)
