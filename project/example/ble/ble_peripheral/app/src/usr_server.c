@@ -153,6 +153,12 @@ uint8_t custom_svc_add(void)
     return status;
 }
 
+bool usr_server_link_ready(void)
+{
+    struct app_env_tag *app_env = get_app_env();
+    return (app_env->slave_connected && custom_svc_tx_char_notify);
+}
+
 uint8_t slave_send_data(uint8_t *data, uint8_t len, uint8_t att_idx)
 {
     uint16_t status             = INVALID_DATA;

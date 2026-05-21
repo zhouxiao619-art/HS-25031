@@ -94,13 +94,34 @@ static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
     }
 }
 
-static void app_apply_vibe_profile(const vibe_profile_t *profile)
+static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
+{
+    switch (mode) {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    case 0:
+    default:
+        return 2;
+    }
+}
+
+static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
     if (profile == NULL) {
         return;
     }
     motor_set_mode(profile->motor);
     rgb_led_set_effect(profile->rgb);
+}
+
+static void app_apply_vibe_profile(const vibe_profile_t *profile)
+{
+    if (profile == NULL) {
+        return;
+    }
+    app_apply_vibe_profile_local(profile);
 
     if (app_env.master_conidx == INVALID_DATA) {
         printf("[VIBE] motor=%d rgb=%d, BLE not connected\r\n",
@@ -115,6 +136,17 @@ static void app_apply_vibe_profile(const vibe_profile_t *profile)
         printf("[VIBE] motor=%d rgb=%d, CMD1 failed\r\n", (int)profile->motor,
                (int)profile->rgb);
     }
+}
+
+void app_vibe_sync_from_ble_mode(uint8_t mode)
+{
+    int8_t idx = ble_cmd1_to_cycle_idx(mode);
+    if (idx < 0) {
+        return;
+    }
+    s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
+    printf("[VIBE] click_idx sync from peer CMD1=%d -> next=%d\r\n", mode,
+           (int)s_vibe_click_idx);
 }
 
 void callback(KeyIntEventType_t event) {

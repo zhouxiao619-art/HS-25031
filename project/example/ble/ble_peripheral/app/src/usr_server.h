@@ -13,6 +13,7 @@
 #ifndef _USR_SERVER_H_
 #define _USR_SERVER_H_
 
+#include <stdbool.h>
 #include "app_task.h"
 #include "dbg.h"
 #include "gatt.h"
@@ -37,4 +38,5 @@ enum cust_svc
 };
 uint8_t custom_svc_add(void);
 uint8_t slave_send_data(uint8_t *data, uint8_t len, uint8_t att_idx);
+bool usr_server_link_ready(void);
 #endif // _USR_SERVER_H_

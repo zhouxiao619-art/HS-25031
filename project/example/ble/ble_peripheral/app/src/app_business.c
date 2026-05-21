@@ -24,6 +24,7 @@
 #include "motor_driver.h"
 #include "rgb_led.h"
 #include "key_interrupt.h"
+#include "usr_server.h"
 
 
 
@@ -73,14 +74,62 @@ static const vibe_profile_t s_vibe_click_cycle[] = {
 #define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
 static uint8_t s_vibe_click_idx;
 
-static void app_apply_vibe_profile(const vibe_profile_t *profile)
+static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
+{
+    switch (mode) {
+    case MOTOR_MODE_ALT_1S:
+        return 1;
+    case MOTOR_MODE_ALT_500MS:
+        return 2;
+    case MOTOR_MODE_STANDBY:
+    default:
+        return 0;
+    }
+}
+
+static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
+{
+    switch (mode) {
+    case 1:
+        return 0;
+    case 2:
+        return 1;
+    case 0:
+    default:
+        return 2;
+    }
+}
+
+static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
     if (profile == NULL) {
         return;
     }
     motor_set_mode(profile->motor);
     rgb_led_set_effect(profile->rgb);
-    printf("[VIBE] motor=%d rgb=%d\r\n", (int)profile->motor, (int)profile->rgb);
+}
+
+static void app_report_mode_to_host(motor_mode_t motor)
+{
+    uint8_t ble_mode = motor_mode_to_ble_cmd1(motor);
+    if (ble_mode_report_uplink(ble_mode) == 0) {
+        printf("[VIBE] CMD1 uplink ok mode=%d\r\n", ble_mode);
+    } else {
+        printf("[VIBE] CMD1 uplink fail mode=%d conn_notify=%d\r\n", ble_mode,
+               usr_server_link_ready() ? 1 : 0);
+    }
+}
+
+void app_vibe_sync_from_ble_mode(uint8_t mode)
+{
+    int8_t idx = ble_cmd1_to_cycle_idx(mode);
+    if (idx < 0) {
+        return;
+    }
+    s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
+    app_apply_vibe_profile_local(&s_vibe_click_cycle[idx]);
+    printf("[VIBE] sync from host CMD1=%d -> motor=%d rgb=%d\r\n", mode,
+           (int)s_vibe_click_cycle[idx].motor, (int)s_vibe_click_cycle[idx].rgb);
 }
 
 static void key_int_process(void)
@@ -94,7 +143,9 @@ void callback(KeyIntEventType_t event)
     if (event == KEY_INT_EVENT_FIRST_CLICK) {
         const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
         s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
-        app_apply_vibe_profile(profile);
+        app_apply_vibe_profile_local(profile);
+        printf("[VIBE] motor=%d rgb=%d\r\n", (int)profile->motor, (int)profile->rgb);
+        app_report_mode_to_host(profile->motor);
     } else if (event == KEY_INT_EVENT_LONG_PRESS) {
         printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC uplink direct\r\n");
         (void)ble_mac_pair_uplink_direct();
@@ -310,7 +361,7 @@ int app_business_init(void)
     motor_init();
     rgb_led_init();
     s_vibe_click_idx = 0;
-    app_apply_vibe_profile(&s_vibe_click_cycle[2]);
+    app_apply_vibe_profile_local(&s_vibe_click_cycle[2]);
 
  // 初始化任务调度器
  ret = scheduler_init(g_business_tasks, task_size);

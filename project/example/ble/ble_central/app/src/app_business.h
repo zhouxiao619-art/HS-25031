@@ -59,7 +59,7 @@ void app_business_task_exec(void);
  */
 void app_ble_connection_update(bool connected);
 
-
-
+/** 根据 CMD1 模式值(0/1/2)同步本地马达/RGB 及单击档位索引 */
+void app_vibe_sync_from_ble_mode(uint8_t mode);
 
 #endif /* _APP_BUSINESS_H_ */

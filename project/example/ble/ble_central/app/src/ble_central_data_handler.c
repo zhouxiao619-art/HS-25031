@@ -5,7 +5,10 @@
  */
 
 #include "ble_central_data_handler.h"
+#include "app_business.h"
 #include "app_task.h"
+#include "motor_driver.h"
+#include "rgb_led.h"
 #include "dbg.h"
 #include "gatt.h"
 #include "gatt_msg.h"
@@ -108,6 +111,27 @@ static int therm_write_packet(uint8_t conidx, const uint8_t *pkt)
     return (status == GATT_NO_ERROR) ? 0 : -1;
 }
 
+void ble_central_apply_peer_mode(uint8_t mode)
+{
+    switch (mode) {
+    case 0:
+        motor_set_mode_force(MOTOR_MODE_STANDBY);
+        rgb_led_set_effect(RGB_EFFECT_WHITE_SOLID);
+        break;
+    case 1:
+        motor_set_mode_force(MOTOR_MODE_ALT_1S);
+        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_BLUE);
+        break;
+    case 2:
+        motor_set_mode_force(MOTOR_MODE_ALT_500MS);
+        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_PINK);
+        break;
+    default:
+        return;
+    }
+    LOGI("[CENTRAL_DH] apply peer mode=%d motor+rgb\r\n", mode);
+}
+
 int ble_central_send_mode_set(uint8_t conidx, uint8_t mode)
 {
     uint8_t pkt[BLE_CENTRAL_PKT_SIZE];
@@ -176,9 +200,13 @@ void ble_central_data_handler_on_att_val_evt(uint8_t conidx, uint8_t user_lid,
     if (data[1] == THERM_DIR_UPLINK && data[2] == THERM_CMD_MODE) {
         uint8_t pkt[BLE_CENTRAL_PKT_SIZE];
         uint8_t mode = data[4];
-        LOGI("[CENTRAL_DH] CMD1 mode report from peer: %d\r\n", mode);
-        therm_pack_mode(pkt, THERM_DIR_DOWNLINK, mode);
-        (void)therm_write_packet(conidx, pkt);
+        if (mode <= 2) {
+            LOGI("[CENTRAL_DH] CMD1 mode report from peer: %d\r\n", mode);
+            ble_central_apply_peer_mode(mode);
+            app_vibe_sync_from_ble_mode(mode);
+            therm_pack_mode(pkt, THERM_DIR_DOWNLINK, mode);
+            (void)therm_write_packet(conidx, pkt);
+        }
         return;
     }
 

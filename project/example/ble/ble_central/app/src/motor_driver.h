@@ -32,6 +32,8 @@ typedef enum {
 
 void motor_init(void);
 void motor_set_mode(motor_mode_t mode);
+/** 与 motor_set_mode 相同，但模式未变时仍重新应用（用于 BLE 同步） */
+void motor_set_mode_force(motor_mode_t mode);
 motor_mode_t motor_get_mode(void);
 void motor_update(void);
 

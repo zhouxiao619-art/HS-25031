@@ -32,4 +32,7 @@ int ble_central_data_handler_send_cmd2_mac_req(uint8_t conidx);
 
 int ble_central_data_handler_send_cmd2_mac_ack(uint8_t conidx);
 
+/** 根据从机 CMD1 模式值同步主机马达与 RGB */
+void ble_central_apply_peer_mode(uint8_t mode);
+
 #endif /* BLE_CENTRAL_DATA_HANDLER_H */

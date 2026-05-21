@@ -19,8 +19,7 @@
 #include "gatt.h"
 #include "xc_drv_systick.h"
 #include "scheduler.h"  // 任务调度系统，用于获取系统时钟
-#include "motor_driver.h"
-#include "rgb_led.h"
+#include "app_business.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
@@ -55,6 +54,7 @@ static void ble_apply_mode(uint8_t mode);
 static int ble_pack_mac_pair_frame(uint8_t *packet, uint8_t dir,
                                    uint8_t mac_flag, const uint8_t *mac);
 static bool ble_mac_is_valid(const uint8_t *mac);
+int ble_send_data_to_app(const uint8_t *data, uint8_t len);
 
 /*------------------------------------------------------------------------------------
  * 协议解析和打包实现
@@ -248,22 +248,7 @@ static void ble_apply_mode(uint8_t mode)
         return;
     }
     g_current_mode = mode;
-    switch (mode) {
-    case BLE_MODE_OFF:
-        motor_set_mode(MOTOR_MODE_STANDBY);
-        rgb_led_set_effect(RGB_EFFECT_WHITE_SOLID);
-        break;
-    case BLE_MODE_BREATH:
-        motor_set_mode(MOTOR_MODE_ALT_1S);
-        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_BLUE);
-        break;
-    case BLE_MODE_ON:
-        motor_set_mode(MOTOR_MODE_ALT_500MS);
-        rgb_led_set_effect(RGB_EFFECT_MOTOR_SYNC_PINK);
-        break;
-    default:
-        break;
-    }
+    app_vibe_sync_from_ble_mode(mode);
 }
 
 uint8_t ble_get_current_mode(void)
@@ -274,12 +259,16 @@ uint8_t ble_get_current_mode(void)
 int ble_mode_report_uplink(uint8_t mode)
 {
     uint8_t packet[BLE_CMD_PACKET_SIZE];
+
+    if (mode > BLE_MODE_ON) {
+        printf("[BLE_PROTOCOL] CMD1 uplink invalid mode=%d\r\n", mode);
+        return -1;
+    }
     if (ble_pack_mode_frame(packet, BLE_CMD_UPLINK, mode) != 0) {
         return -1;
     }
-    uint8_t status =
-        slave_send_data(packet, BLE_CMD_PACKET_SIZE, CUSTOM_SVC_TX_CHAR_VAL);
-    return (status == GATT_NO_ERROR) ? 0 : -1;
+    printf("[BLE_PROTOCOL] CMD1 uplink mode=%d -> host\r\n", mode);
+    return ble_send_data_to_app(packet, BLE_CMD_PACKET_SIZE);
 }
 
 static int ble_mac_pair_send_ex(bool force_on_host_req)

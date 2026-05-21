@@ -131,5 +131,3 @@
 .\objects\ble_data_handler.o: ..\..\..\..\..\component\ble\ip\ble\hl\src\gatt\gatt_db.h
 .\objects\ble_data_handler.o: ..\app\src\app_business.h
 .\objects\ble_data_handler.o: ..\app\src\scheduler.h
-.\objects\ble_data_handler.o: ..\app\src\motor_driver.h
-.\objects\ble_data_handler.o: ..\app\src\rgb_led.h

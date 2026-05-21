@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 16:07:43 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 16:44:52 2026
 ;VERSION 0.2
 ;FILE aes.o
 __asm___5_aes_c____REV16 <= USED 0
@@ -42,10 +42,8 @@ ble_get_current_mode <= USED 0
 ble_is_mac_paired <= USED 0
 ble_mac_pair_reply_to_host_req <= USED 0
 ble_mac_pair_send <= USED 0
-ble_mode_report_uplink <= USED 0
 ble_pack_battery <= USED 0
 ble_report_all_device_status <= USED 0
-ble_send_data_to_app <= USED 0
 ;FILE key_interrupt.o
 Key_Int_Reset <= USED 0
 __asm___15_key_interrupt_c_3cb9a2fb____REV16 <= USED 0

@@ -1,6 +1,8 @@
 .\objects\ble_central_data_handler.o: ..\app\src\ble_central_data_handler.c
 .\objects\ble_central_data_handler.o: ..\app\src\ble_central_data_handler.h
 .\objects\ble_central_data_handler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\ble_central_data_handler.o: ..\app\src\app_business.h
+.\objects\ble_central_data_handler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\ble_central_data_handler.o: ..\app\api\app_task.h
 .\objects\ble_central_data_handler.o: ..\app\src\app_sec.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\modules\rwip\api\rwip_config.h
@@ -11,7 +13,6 @@
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\ip\ble\hl\api\rwble_hl_error.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\ip\ble\hl\inc\rwprf_config.h
 .\objects\ble_central_data_handler.o: ..\app\api\rwapp_config.h
-.\objects\ble_central_data_handler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\modules\common\api\co_bt_defines.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\modules\dbg\api\dbg.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\modules\dbg\api\dbg_swdiag.h
@@ -133,3 +134,5 @@
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\ip\ble\api\xc_gap_api.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\ip\ble\hl\api\gapc_msg.h
 .\objects\ble_central_data_handler.o: ..\..\..\..\..\component\ble\modules\nvds\api\nvds.h
+.\objects\ble_central_data_handler.o: ..\app\src\motor_driver.h
+.\objects\ble_central_data_handler.o: ..\app\src\rgb_led.h

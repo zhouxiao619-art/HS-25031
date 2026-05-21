@@ -107,6 +107,16 @@ void motor_init(void)
     printf("[MOTOR] init PWM3 GPIO13, mode=STANDBY\r\n");
 }
 
+void motor_set_mode_force(motor_mode_t mode)
+{
+    if (mode > MOTOR_MODE_ALT_500MS) {
+        mode = MOTOR_MODE_STANDBY;
+    }
+    s_mode = mode;
+    motor_apply_mode(s_mode);
+    printf("[MOTOR] mode=%d (force)\r\n", (int)s_mode);
+}
+
 void motor_set_mode(motor_mode_t mode)
 {
     if (mode > MOTOR_MODE_ALT_500MS) {
@@ -115,9 +125,7 @@ void motor_set_mode(motor_mode_t mode)
     if (s_mode == mode) {
         return;
     }
-    s_mode = mode;
-    motor_apply_mode(s_mode);
-    printf("[MOTOR] mode=%d\r\n", (int)s_mode);
+    motor_set_mode_force(mode);
 }
 
 motor_mode_t motor_get_mode(void)

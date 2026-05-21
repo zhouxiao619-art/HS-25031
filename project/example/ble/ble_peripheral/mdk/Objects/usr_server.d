@@ -1,8 +1,8 @@
 .\objects\usr_server.o: ..\app\src\usr_server.c
 .\objects\usr_server.o: ..\app\src\usr_server.h
+.\objects\usr_server.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\usr_server.o: ..\app\api\app_task.h
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\modules\common\api\co_bt_defines.h
-.\objects\usr_server.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 .\objects\usr_server.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\modules\dbg\api\dbg.h
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\modules\rwip\api\rwip_config.h
