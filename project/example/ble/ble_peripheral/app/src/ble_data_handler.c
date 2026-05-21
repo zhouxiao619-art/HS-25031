@@ -252,10 +252,14 @@ static void ble_apply_mode(uint8_t mode)
         breathing_light_set_mode(BREATHING_MODE_OFF);
         break;
     case BLE_MODE_BREATH:
-        breathing_light_set_mode(BREATHING_MODE_BREATH);
+        /* CMD1=1：1s 亮/1s 灭 闪烁（update 周期 50ms，半周期 20 tick） */
+        breathing_light_set_blink_half_period_ticks(20);
+        breathing_light_set_mode(BREATHING_MODE_BLINK);
         break;
     case BLE_MODE_ON:
-        breathing_light_set_mode(BREATHING_MODE_ON);
+        /* CMD1=2：0.5s 亮/0.5s 灭 闪烁（半周期 10 tick） */
+        breathing_light_set_blink_half_period_ticks(10);
+        breathing_light_set_mode(BREATHING_MODE_BLINK);
         break;
     default:
         break;

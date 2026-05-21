@@ -22,7 +22,9 @@
 #include "seg_display.h"
 #include "sleep.h"
 #include "key_interrupt.h"
-#include "buzz.h" 
+#include "buzz.h"
+#include "motor_driver.h"
+#include "rgb_led.h"
 #include "check_port_voltage.h"
 #include "uart_driver.h"
 #include "mqtt_config.h"
@@ -65,10 +67,61 @@ extern bool     s_deep_timer_active;
 // 启动时是否已从 NVS 读取到设备 SN
 static bool g_sn_loaded_from_nvds = false;
 #endif
- //中断按键
+typedef struct {
+    motor_mode_t motor;
+    rgb_effect_t rgb;
+} vibe_profile_t;
+
+/* 单击轮询 3 档：1s震+蓝 -> 0.5s震+粉 -> 待机白常亮 */
+static const vibe_profile_t s_vibe_click_cycle[] = {
+    { MOTOR_MODE_ALT_1S,      RGB_EFFECT_MOTOR_SYNC_BLUE },
+    { MOTOR_MODE_ALT_500MS,   RGB_EFFECT_MOTOR_SYNC_PINK },
+    { MOTOR_MODE_STANDBY,     RGB_EFFECT_WHITE_SOLID },
+};
+#define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
+static uint8_t s_vibe_click_idx;
+
+static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
+{
+    switch (mode) {
+    case MOTOR_MODE_ALT_1S:
+        return 1;
+    case MOTOR_MODE_ALT_500MS:
+        return 2;
+    case MOTOR_MODE_STANDBY:
+    default:
+        return 0;
+    }
+}
+
+static void app_apply_vibe_profile(const vibe_profile_t *profile)
+{
+    if (profile == NULL) {
+        return;
+    }
+    motor_set_mode(profile->motor);
+    rgb_led_set_effect(profile->rgb);
+
+    if (app_env.master_conidx == INVALID_DATA) {
+        printf("[VIBE] motor=%d rgb=%d, BLE not connected\r\n",
+               (int)profile->motor, (int)profile->rgb);
+        return;
+    }
+    uint8_t ble_mode = motor_mode_to_ble_cmd1(profile->motor);
+    if (ble_central_send_mode_set(app_env.master_conidx, ble_mode) == 0) {
+        printf("[VIBE] motor=%d rgb=%d -> CMD1 %d\r\n", (int)profile->motor,
+               (int)profile->rgb, ble_mode);
+    } else {
+        printf("[VIBE] motor=%d rgb=%d, CMD1 failed\r\n", (int)profile->motor,
+               (int)profile->rgb);
+    }
+}
+
 void callback(KeyIntEventType_t event) {
     if (event == KEY_INT_EVENT_FIRST_CLICK) {
-        printf("KEY_INT_EVENT_FIRST_CLICK\r\n");
+        const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
+        s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
+        app_apply_vibe_profile(profile);
     } else if (event == KEY_INT_EVENT_LONG_PRESS) {
         printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC pair req\r\n");
         (void)ble_central_request_mac_pair(app_env.master_conidx);
@@ -88,10 +141,15 @@ void app_ble_connection_update(bool connected)
 }
  void key_int_process()
  {
-    //中断按键			
     Key_Int_Check_Memory();
-    Key_Int_Process();  // 处理按键
+    Key_Int_Process();
  }
+
+static void motor_rgb_task_process(void)
+{
+    motor_update();
+    rgb_led_update();
+}
  static uint8_t current_bat_state=0;
  //充电状态检查
  void charging_Status_detection()
@@ -255,6 +313,7 @@ static scheduler_task_t g_business_tasks[] = {
   //  {0,        10,       task},    // 每5秒执行一次
     {0,       5000,       battery_check_task},
     {0,       10,       key_int_process},
+    {0,       10,       motor_rgb_task_process},
     {0,        100,       charging_Status_detection},
 };
 
@@ -271,22 +330,6 @@ static const uint16_t task_size = sizeof(g_business_tasks) / sizeof(scheduler_ta
 int app_business_init(void)
 {
     int ret = 0;
-#if (NVDS_SUPPORT)
-    // 启动时先从 NVS 读取设备 SN，读取到则后续不再重复写入
-    {
-        char g_mqtt_client_id[32];
-        uint8_t sn_len = (uint8_t)(sizeof(g_mqtt_client_id) - 1);
-        if (nvds_get(THERM_NVDS_TAG_DEVICE_NAME, &sn_len, (uint8_t *)g_mqtt_client_id) == NVDS_OK &&
-            sn_len > 0) {
-            g_mqtt_client_id[sn_len] = '\0';
-            g_sn_loaded_from_nvds = true;
-        } else {
-            g_sn_loaded_from_nvds = false;
-        }
-    }
-
-#endif
-	
    //ADC初始化----电池电量读取
    battery_adc_init();
     // 上电后立即读取一次正确电量，避免从100缓慢下降
@@ -309,18 +352,15 @@ int app_business_init(void)
      gpio_cfg.Pin = BAT_PIN;
      xc_gpio_init(&gpio_cfg);
 
-     // 配置 GPIO4 为输入模式，用于检测体温计放回充电仓状态
-     gpio_cfg.Pin = GPIO_4;
-     gpio_cfg.Mux = GPIO_Mux0;
-     gpio_cfg.FunSel = GPIO_Dx;
-     gpio_cfg.Pull = GPIO_NOPULL;   // 下拉，未接入时保持低电平
-     gpio_cfg.Dir = GPIO_DIR_INPUT;
-     gpio_cfg.Int = NOT_INT;
-     xc_gpio_init(&gpio_cfg);
+    
  }                 
  //中断按键
 	 Key_Int_Init(27);
-	 Key_Int_SetCallback(callback);  // 注册回调
+	 Key_Int_SetCallback(callback);
+     motor_init();
+     rgb_led_init();
+     s_vibe_click_idx = 0;
+     app_apply_vibe_profile(&s_vibe_click_cycle[2]);
       // 初始化任务调度器
  ret = scheduler_init(g_business_tasks, task_size);
 	if (ret != 0) {

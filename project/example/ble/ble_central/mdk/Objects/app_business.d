@@ -140,6 +140,8 @@
 .\objects\app_business.o: ..\app\src\sleep.h
 .\objects\app_business.o: ..\app\src\key_interrupt.h
 .\objects\app_business.o: ..\app\src\buzz.h
+.\objects\app_business.o: ..\app\src\motor_driver.h
+.\objects\app_business.o: ..\app\src\rgb_led.h
 .\objects\app_business.o: ..\app\src\check_port_voltage.h
 .\objects\app_business.o: ..\app\src\uart_driver.h
 .\objects\app_business.o: ..\app\src\mqtt_config.h

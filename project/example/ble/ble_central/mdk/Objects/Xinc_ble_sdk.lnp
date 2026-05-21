@@ -13,6 +13,8 @@
 ".\objects\scheduler.o"
 ".\objects\battery_voltage.o"
 ".\objects\key_interrupt.o"
+".\objects\motor_driver.o"
+".\objects\rgb_led.o"
 ".\objects\ringbuffer.o"
 ".\objects\xc_drv_clock.o"
 ".\objects\xc_drv_gpio.o"

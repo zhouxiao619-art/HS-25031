@@ -39,6 +39,7 @@ typedef struct {
 
 static breathing_light_cfg_t breathing_cfg;
 static uint8_t s_blink3_count = 0;  // 仅用于 BLINK_3 的已闪次数
+static uint8_t s_blink_half_ticks = 10;  // BLINK 半周期（×50ms），默认 0.5s
 static bool s_low_battery_lock = false;
 static bool s_conn_state_pending_valid = false;
 static bool s_conn_state_pending_connected = false;
@@ -164,6 +165,14 @@ void breathing_light_set_period(uint16_t breath_time_ms)
     breathing_cfg.breath_time_ms = breath_time_ms;
 }
 
+void breathing_light_set_blink_half_period_ticks(uint8_t half_period_ticks)
+{
+    if (half_period_ticks == 0) {
+        half_period_ticks = 1;
+    }
+    s_blink_half_ticks = half_period_ticks;
+}
+
 breathing_light_mode_t breathing_light_get_mode(void)
 {
     return breathing_cfg.mode;
@@ -240,7 +249,7 @@ void breathing_light_update(void)
 
         case BREATHING_MODE_BLINK://闪烁（持续）
             count++;
-            if (count > 10) {
+            if (count > s_blink_half_ticks) {
                 breathing_cfg.blink_state = !breathing_cfg.blink_state;
                 xc_pwm_dutycycle_set(PWM_CHANNEL, PWM_EN_MODE_EDGE_ALIGNED,
                                      PWM_DUTYCYCLE_ACC,

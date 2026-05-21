@@ -44,6 +44,12 @@ void breathing_light_resume(void);
 void breathing_light_set_mode(breathing_light_mode_t mode);
 
 /**
+ * @brief 设置 BLINK 模式半周期（breathing_light_update 每 50ms 调用一次）
+ * @param half_period_ticks 半周期 tick 数，如 20=1s，10=0.5s
+ */
+void breathing_light_set_blink_half_period_ticks(uint8_t half_period_ticks);
+
+/**
  * @brief 低电持续闪烁锁
  * @details 开启后，将忽略除 BREATHING_MODE_BLINK 以外的模式切换请求，
  *          防止被 RF 消息/连接状态等逻辑覆盖低电持续闪烁。

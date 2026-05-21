@@ -28,6 +28,7 @@
 #define BLE_CMD2_MAC_RSP_FLAG  0x00
 
 /** 协议模式值 0/1/2 */
+/** CMD1 [4]：0=待机灭灯，1=1s 间隔闪，2=0.5s 间隔闪（与主机马达模式同步） */
 #define BLE_MODE_OFF           0
 #define BLE_MODE_BREATH        1
 #define BLE_MODE_ON            2

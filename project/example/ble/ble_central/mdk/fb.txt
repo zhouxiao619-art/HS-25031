@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 11:56:58 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 15:21:04 2026
 ;VERSION 0.2
 ;FILE app_business.o
 __asm___14_app_business_c_e7d2c479____REV16 <= USED 0
@@ -29,15 +29,23 @@ __asm___26_ble_central_data_handler_c_ca32eca7____REV16 <= USED 0
 __asm___26_ble_central_data_handler_c_ca32eca7____REVSH <= USED 0
 ble_central_data_handler_write <= USED 0
 ble_central_on_gatt_ready <= USED 0
-ble_central_send_mode_set <= USED 0
 ;FILE key_interrupt.o
 Key_Int_Reset <= USED 0
 __asm___15_key_interrupt_c_3cb9a2fb____REV16 <= USED 0
 __asm___15_key_interrupt_c_3cb9a2fb____REVSH <= USED 0
+;FILE motor_driver.o
+__asm___14_motor_driver_c_0a34c51d____REV16 <= USED 0
+__asm___14_motor_driver_c_0a34c51d____REVSH <= USED 0
+motor_get_mode <= USED 0
 ;FILE nvds.o
 __asm___6_nvds_c_4f985c9b____REV16 <= USED 0
 __asm___6_nvds_c_4f985c9b____REVSH <= USED 0
 nvds_lock <= USED 0
+;FILE rgb_led.o
+__asm___9_rgb_led_c_226ef8dd____REV16 <= USED 0
+__asm___9_rgb_led_c_226ef8dd____REVSH <= USED 0
+rgb_led_get_effect <= USED 0
+rgb_led_set_solid_color <= USED 0
 ;FILE ringbuffer.o
 ring_buffer_create <= USED 0
 ring_buffer_dequeue <= USED 0
@@ -104,7 +112,6 @@ __asm___12_xc_drv_bor_c_4cf467fc____REVSH <= USED 0
 __asm___14_xc_drv_clock_c_54f5dcab____REV16 <= USED 0
 __asm___14_xc_drv_clock_c_54f5dcab____REVSH <= USED 0
 xc_clock_hfclk_src_get <= USED 0
-xc_clock_lfclk_in_get <= USED 0
 xc_clock_set_osc32m <= USED 0
 xc_clock_set_osc32m_bbpll_16m <= USED 0
 xc_clock_set_osc32m_bbpll_24m <= USED 0
@@ -135,7 +142,6 @@ xc_gpio_write_pin <= USED 0
 ;FILE xc_drv_pwm.o
 __asm___12_xc_drv_pwm_c_dff6e571____REV16 <= USED 0
 __asm___12_xc_drv_pwm_c_dff6e571____REVSH <= USED 0
-pwm_pin_set <= USED 0
 pwm_src_enable_set <= USED 0
 xc_pwm_brake_clear <= USED 0
 xc_pwm_brake_debounce_set <= USED 0
@@ -158,14 +164,10 @@ xc_pwm_capture_enable_it <= USED 0
 xc_pwm_capture_psc_set <= USED 0
 xc_pwm_capture_signal_set <= USED 0
 xc_pwm_capture_val_get <= USED 0
-xc_pwm_dutycycle_set <= USED 0
-xc_pwm_init <= USED 0
 xc_pwm_lowpower_countdirection_set <= USED 0
 xc_pwm_lowpower_disable <= USED 0
 xc_pwm_lowpower_enable <= USED 0
-xc_pwm_start <= USED 0
 xc_pwm_start_all <= USED 0
-xc_pwm_stop <= USED 0
 xc_pwm_stop_all <= USED 0
 xc_pwm_timer_deinit <= USED 0
 xc_pwm_timer_init <= USED 0
