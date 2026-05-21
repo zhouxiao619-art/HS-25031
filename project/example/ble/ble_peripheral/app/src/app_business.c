@@ -127,7 +127,8 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
         return;
     }
     s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
-    app_apply_vibe_profile_local(&s_vibe_click_cycle[idx]);
+    motor_set_mode_force(s_vibe_click_cycle[idx].motor);
+    rgb_led_set_effect(s_vibe_click_cycle[idx].rgb);
     printf("[VIBE] sync from host CMD1=%d -> motor=%d rgb=%d\r\n", mode,
            (int)s_vibe_click_cycle[idx].motor, (int)s_vibe_click_cycle[idx].rgb);
 }

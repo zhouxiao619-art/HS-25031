@@ -23,6 +23,7 @@ static motor_mode_t s_mode = MOTOR_MODE_STANDBY;
 static motor_phase_t s_phase = MOTOR_PHASE_OFF;
 static uint16_t s_phase_start_tick = 0;
 static bool s_pwm_inited = false;
+static motor_vibe_on_cb_t s_vibe_on_cb = NULL;
 
 static void motor_pwm_on(void)
 {
@@ -40,6 +41,11 @@ static void motor_pwm_off(void)
 
 static uint16_t motor_elapsed_ticks(uint16_t now)
 {
+    /* tick 每 60s 回绕；若 now < start，差值会虚高并误触发 ON 相 */
+    if (now < s_phase_start_tick) {
+        s_phase_start_tick = now;
+        return 0;
+    }
     return (uint16_t)(now - s_phase_start_tick);
 }
 
@@ -65,7 +71,8 @@ static void motor_enter_phase(motor_phase_t phase)
     }
 }
 
-static void motor_apply_mode(motor_mode_t mode)
+/** @param alt_start_phase 交替模式切入时的首相位（按键 ON、指令 OFF） */
+static void motor_apply_mode(motor_mode_t mode, motor_phase_t alt_start_phase)
 {
     switch (mode) {
     case MOTOR_MODE_CONTINUOUS:
@@ -73,7 +80,7 @@ static void motor_apply_mode(motor_mode_t mode)
         break;
     case MOTOR_MODE_ALT_1S:
     case MOTOR_MODE_ALT_500MS:
-        motor_enter_phase(MOTOR_PHASE_ON);
+        motor_enter_phase(alt_start_phase);
         break;
     case MOTOR_MODE_STANDBY:
     default:
@@ -102,9 +109,14 @@ void motor_init(void)
 
     s_pwm_inited = true;
     s_mode       = MOTOR_MODE_STANDBY;
-    motor_apply_mode(s_mode);
+    motor_apply_mode(s_mode, MOTOR_PHASE_OFF);
 
     printf("[MOTOR] init PWM3 GPIO13, mode=STANDBY\r\n");
+}
+
+void motor_set_vibe_on_cb(motor_vibe_on_cb_t cb)
+{
+    s_vibe_on_cb = cb;
 }
 
 void motor_set_mode_force(motor_mode_t mode)
@@ -112,9 +124,13 @@ void motor_set_mode_force(motor_mode_t mode)
     if (mode > MOTOR_MODE_ALT_500MS) {
         mode = MOTOR_MODE_STANDBY;
     }
+    if (s_mode == mode) {
+        return;
+    }
     s_mode = mode;
-    motor_apply_mode(s_mode);
-    printf("[MOTOR] mode=%d (force)\r\n", (int)s_mode);
+    /* 指令/BLE 同步：交替模式先停后震 */
+    motor_apply_mode(s_mode, MOTOR_PHASE_OFF);
+    printf("[MOTOR] mode=%d (force, alt start OFF)\r\n", (int)s_mode);
 }
 
 void motor_set_mode(motor_mode_t mode)
@@ -125,7 +141,10 @@ void motor_set_mode(motor_mode_t mode)
     if (s_mode == mode) {
         return;
     }
-    motor_set_mode_force(mode);
+    s_mode = mode;
+    /* 按键切换：交替模式先震后停 */
+    motor_apply_mode(s_mode, MOTOR_PHASE_ON);
+    printf("[MOTOR] mode=%d (key, alt start ON)\r\n", (int)s_mode);
 }
 
 motor_mode_t motor_get_mode(void)
@@ -170,6 +189,9 @@ void motor_update(void)
             motor_enter_phase(MOTOR_PHASE_OFF);
         } else {
             motor_enter_phase(MOTOR_PHASE_ON);
+            if (s_vibe_on_cb != NULL) {
+                s_vibe_on_cb();
+            }
         }
     } break;
 

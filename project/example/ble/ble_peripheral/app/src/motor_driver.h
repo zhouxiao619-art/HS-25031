@@ -31,7 +31,10 @@ typedef enum {
 } motor_mode_t;
 
 void motor_init(void);
+/** 本地按键；交替模式先震后停，同模式不重复应用 */
 void motor_set_mode(motor_mode_t mode);
+/** 主机 CMD1；每次均重新应用模式，交替模式先停后震（含同模式反相同步） */
+void motor_set_mode_force(motor_mode_t mode);
 motor_mode_t motor_get_mode(void);
 void motor_update(void);
 

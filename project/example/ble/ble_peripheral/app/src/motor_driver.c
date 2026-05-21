@@ -40,6 +40,10 @@ static void motor_pwm_off(void)
 
 static uint16_t motor_elapsed_ticks(uint16_t now)
 {
+    if (now < s_phase_start_tick) {
+        s_phase_start_tick = now;
+        return 0;
+    }
     return (uint16_t)(now - s_phase_start_tick);
 }
 
@@ -65,7 +69,8 @@ static void motor_enter_phase(motor_phase_t phase)
     }
 }
 
-static void motor_apply_mode(motor_mode_t mode)
+/** @param alt_start_phase 交替模式切入时的首相位（按键 ON、指令 OFF） */
+static void motor_apply_mode(motor_mode_t mode, motor_phase_t alt_start_phase)
 {
     switch (mode) {
     case MOTOR_MODE_CONTINUOUS:
@@ -73,7 +78,7 @@ static void motor_apply_mode(motor_mode_t mode)
         break;
     case MOTOR_MODE_ALT_1S:
     case MOTOR_MODE_ALT_500MS:
-        motor_enter_phase(MOTOR_PHASE_ON);
+        motor_enter_phase(alt_start_phase);
         break;
     case MOTOR_MODE_STANDBY:
     default:
@@ -102,9 +107,19 @@ void motor_init(void)
 
     s_pwm_inited = true;
     s_mode       = MOTOR_MODE_STANDBY;
-    motor_apply_mode(s_mode);
+    motor_apply_mode(s_mode, MOTOR_PHASE_OFF);
 
     printf("[MOTOR] init PWM3 GPIO13, mode=STANDBY\r\n");
+}
+
+void motor_set_mode_force(motor_mode_t mode)
+{
+    if (mode > MOTOR_MODE_ALT_500MS) {
+        mode = MOTOR_MODE_STANDBY;
+    }
+    s_mode = mode;
+    motor_apply_mode(s_mode, MOTOR_PHASE_OFF);
+    printf("[MOTOR] mode=%d (force, alt start OFF)\r\n", (int)s_mode);
 }
 
 void motor_set_mode(motor_mode_t mode)
@@ -116,8 +131,8 @@ void motor_set_mode(motor_mode_t mode)
         return;
     }
     s_mode = mode;
-    motor_apply_mode(s_mode);
-    printf("[MOTOR] mode=%d\r\n", (int)s_mode);
+    motor_apply_mode(s_mode, MOTOR_PHASE_ON);
+    printf("[MOTOR] mode=%d (key, alt start ON)\r\n", (int)s_mode);
 }
 
 motor_mode_t motor_get_mode(void)

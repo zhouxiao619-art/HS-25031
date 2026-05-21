@@ -94,6 +94,22 @@ static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
     }
 }
 
+/** 主机交替模式进入震相：下发 CMD1 让从机复位到停相（反相） */
+static void motor_on_vibe_start_sync_peer(void)
+{
+    motor_mode_t motor = motor_get_mode();
+    uint8_t ble_mode;
+
+    if (motor != MOTOR_MODE_ALT_1S && motor != MOTOR_MODE_ALT_500MS) {
+        return;
+    }
+    if (app_env.master_conidx == INVALID_DATA) {
+        return;
+    }
+    ble_mode = motor_mode_to_ble_cmd1(motor);
+    (void)ble_central_send_mode_set(app_env.master_conidx, ble_mode);
+}
+
 static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
 {
     switch (mode) {
@@ -390,6 +406,7 @@ int app_business_init(void)
 	 Key_Int_Init(27);
 	 Key_Int_SetCallback(callback);
      motor_init();
+     motor_set_vibe_on_cb(motor_on_vibe_start_sync_peer);
      rgb_led_init();
      s_vibe_click_idx = 0;
      app_apply_vibe_profile(&s_vibe_click_cycle[2]);

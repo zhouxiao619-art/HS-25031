@@ -198,14 +198,12 @@ void ble_central_data_handler_on_att_val_evt(uint8_t conidx, uint8_t user_lid,
     }
 
     if (data[1] == THERM_DIR_UPLINK && data[2] == THERM_CMD_MODE) {
-        uint8_t pkt[BLE_CENTRAL_PKT_SIZE];
         uint8_t mode = data[4];
         if (mode <= 2) {
             LOGI("[CENTRAL_DH] CMD1 mode report from peer: %d\r\n", mode);
             ble_central_apply_peer_mode(mode);
             app_vibe_sync_from_ble_mode(mode);
-            therm_pack_mode(pkt, THERM_DIR_DOWNLINK, mode);
-            (void)therm_write_packet(conidx, pkt);
+            /* 从机按键已本地 motor_set_mode，勿再下发 CMD1，否则会 force 成先停后震 */
         }
         return;
     }

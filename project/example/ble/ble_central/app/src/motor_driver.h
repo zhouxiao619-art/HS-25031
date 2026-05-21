@@ -30,9 +30,14 @@ typedef enum {
     MOTOR_MODE_ALT_500MS,
 } motor_mode_t;
 
+/** 交替模式由停转震时回调（用于通知从机反相同步） */
+typedef void (*motor_vibe_on_cb_t)(void);
+
 void motor_init(void);
+void motor_set_vibe_on_cb(motor_vibe_on_cb_t cb);
+/** 本地按键切换；交替模式首相位为 ON（先震后停），同模式不重复应用 */
 void motor_set_mode(motor_mode_t mode);
-/** 与 motor_set_mode 相同，但模式未变时仍重新应用（用于 BLE 同步） */
+/** BLE/远端指令；交替模式首相位为 OFF（先停后震），仅模式变化时应用 */
 void motor_set_mode_force(motor_mode_t mode);
 motor_mode_t motor_get_mode(void);
 void motor_update(void);
