@@ -1,0 +1,21 @@
+
+
+LOAD	0x11001000	
+{
+	EXE	0x11001000 
+	{
+        startup_xinc.o (RESET, +FIRST)
+		* (+RO)
+	
+	}
+	
+	RW  0x100000C8 0x1F38
+	{       
+		* (+RW,+ZI)
+		*(ram_code)
+        aeabi_sdiv.o(.text)
+	}
+	
+	ScatterAssert( ImageLength(RW) < 1024 * 8)
+	
+}

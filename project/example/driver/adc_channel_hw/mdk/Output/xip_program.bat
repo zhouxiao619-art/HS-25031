@@ -1,0 +1,1 @@
+.\Tools\xinchip_xip_tool.exe .\Output\0_ram.bin .\Output\xip_dual .\Output\adc_channel_hw_xip_download.bin

@@ -1,0 +1,1 @@
+.\Tools\xinchip_xip_tool.exe .\Output\0_ram.bin .\Output\xip_dual .\Output\uart_dam_tx_xip_download.bin

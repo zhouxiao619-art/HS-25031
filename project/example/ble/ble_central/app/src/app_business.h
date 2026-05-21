@@ -1,0 +1,65 @@
+/**
+ ****************************************************************************************
+ *
+ * @file app_business.h
+ *
+ * @brief 业务任务管理头文件
+ *
+ * 该文件定义了业务任务的周期、函数声明和初始化接口
+ *
+ ****************************************************************************************
+ */
+
+#ifndef _APP_BUSINESS_H_
+#define _APP_BUSINESS_H_
+
+#include <stdint.h>
+#include <stdbool.h>
+
+// // 静音期时长：30钟 = 1800秒 = 1800个tick（每个tick为1000s）
+#define ALARM_MUTE_DURATION 1800  
+
+// 保存“最后一次有效温度（32~50C）”到 NVS 的 tag
+// 用于深睡/关机唤醒后显示
+#define THERM_NVDS_TAG_LAST_VALID_TEMPERATURE 0xA4
+#define THERM_NVDS_LEN_LAST_VALID_TEMPERATURE ((uint8_t)sizeof(float))
+
+/* 温度报警上下限（两个 float：high, low），与 ble_central_data_handler 中变量一致 */
+#define THERM_NVDS_TAG_ALARM_RANGE 0xA5
+#define THERM_NVDS_LEN_ALARM_RANGE ((uint8_t)(sizeof(float) * 2u))
+
+
+/*------------------------------------------------------------------------------------
+ * 函数声明
+ *------------------------------------------------------------------------------------*/
+
+/**
+ * @brief 初始化业务任务系统
+ * @return 0 成功，-1 失败
+ */
+int app_business_init(void);
+
+/**
+ * @brief 启动业务任务调度
+ */
+void app_business_start(void);
+
+/**
+ * @brief 执行业务任务调
+ * @note 在主循环中调用
+ */
+void app_business_task_exec(void);
+
+/**
+ * @brief BLE 连接状态更新回调
+ * @param connected true：已连接；false：已断开
+ *
+ * 用于在 BLE 连接时挂起周期设备信息上报任务，
+ * 并在断开时恢复周期上报。
+ */
+void app_ble_connection_update(bool connected);
+
+
+
+
+#endif /* _APP_BUSINESS_H_ */

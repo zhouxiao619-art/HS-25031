@@ -1,0 +1,347 @@
+/**
+ ****************************************************************************************
+ *
+ * @file app_business.c
+ *
+ * @brief 业务任务管理实现
+ *
+ * 该文件实现了基于scheduler.c的业务任务管理，包括任务定义、初始化和执行
+ *
+ ****************************************************************************************
+ */
+
+/*------------------------------------------------------------------------------------
+ * 头文件包含
+ *------------------------------------------------------------------------------------*/
+#include "app_business.h"
+#include "scheduler.h"         // 任务调度系统
+#include "usr_server.h"        // 蓝牙服务接口
+#include "battery_voltage.h"
+#include "xc_drv_wdt.h"        // 看门狗驱动
+#include <stdio.h>             // 标准输入输出函数
+#include "seg_display.h"
+#include "sleep.h"
+#include "key_interrupt.h"
+#include "buzz.h" 
+#include "check_port_voltage.h"
+#include "uart_driver.h"
+#include "mqtt_config.h"
+#include "4g_manager.h"
+#include "mqtt_manager.h"
+#include "mqtt_cmd_handler.h"
+#include "ble_central_data_handler.h"
+#include "app_task.h"
+#if (NVDS_SUPPORT)
+#include "nvds.h"
+#endif
+#define CHECK_PIN 4
+#define CHE_PIN  17     // 充电状态检测（上拉输入）：低=充电中/闪烁，低→高=充满/关灯 
+#define BAT_PIN  16    //检测充电线是否连接
+
+// 设备名称（用于 NVDS_TAG_DEVICE_NAME=0x02，和 app_task.c/app_load_target_name() 对齐）
+#if (NVDS_SUPPORT)
+#define THERM_NVDS_TAG_DEVICE_NAME 0x02
+#endif
+
+ float g_temperature = 0.0f;    // 全局温度值
+ float g_last_valid_temperature=0.0f; // 有效温度记录值（32~50°C 时更新），睡眠时写入 Flash
+ volatile bool last_che_state = 1; // 初始状态设为高电平
+volatile bool last_bat_state = 0; // 初始状态设为低电平
+
+volatile uint32_t che_high_time = 0; // CHE_PIN保持高电平的时间计数
+volatile bool charging_stable = false; // 充电状态是否稳定
+volatile bool charging_full = false; // 充满标志（BAT=1 且 CHE=1）
+// 非阻塞延时：在 BAT=1 && gpio0_voltage<0.01 的场景下，延后 500ms 再采样 GPIO_4
+static bool gpio4_sample_pending = false;
+static uint16_t gpio4_sample_start_tick = 0;
+// 4G禁用标志：当checkd>=1.0触发时，关闭4G并禁用重启（只触发一次）
+static bool g4_disabled = false;
+// checkd>=1.0触发后，持续检测CHE_PIN低电平：用于检测持续1秒后进入睡眠
+static bool che_low_detecting = false;  // 是否正在检测CHE_PIN低电平
+static uint16_t che_low_start_tick = 0;  // CHE_PIN低电平开始时间
+
+extern bool     s_deep_timer_active;
+#if (NVDS_SUPPORT)
+// 启动时是否已从 NVS 读取到设备 SN
+static bool g_sn_loaded_from_nvds = false;
+#endif
+ //中断按键
+void callback(KeyIntEventType_t event) {
+    if (event == KEY_INT_EVENT_FIRST_CLICK) {
+        printf("KEY_INT_EVENT_FIRST_CLICK\r\n");
+    } else if (event == KEY_INT_EVENT_LONG_PRESS) {
+        printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC pair req\r\n");
+        (void)ble_central_request_mac_pair(app_env.master_conidx);
+    }
+}
+/**
+ * @brief BLE 连接/断开状态变更
+ * @note BLE 连接后暂停周期上报；断开后恢复周期上报
+ */
+void app_ble_connection_update(bool connected)
+{
+    if (connected) {
+   //     (void)scheduler_task_suspend(STATUS_UPLOAD_TASK_INDEX);
+    } else {
+    //    (void)scheduler_task_resume(STATUS_UPLOAD_TASK_INDEX);
+    }
+}
+ void key_int_process()
+ {
+    //中断按键			
+    Key_Int_Check_Memory();
+    Key_Int_Process();  // 处理按键
+ }
+ static uint8_t current_bat_state=0;
+ //充电状态检查
+ void charging_Status_detection()
+ {
+    uint8_t current_che_state = xc_gpio_read_pin(CHE_PIN);   //tp445
+     current_bat_state = xc_gpio_read_pin(BAT_PIN);   //电源接入检查
+
+//    uint8_t current_check_state = xc_gpio_read_pin(CHECK_PIN);  //错放检测引脚
+//	  printf("current_check_state=%d\n",current_check_state);
+	   //检查体温计、充电仓接触点状态
+//	   check_input_stable(current_check_state);
+ //   LOGI("current_che_state=%d,current_bat_state=%d\n", current_che_state,current_bat_state);
+    
+    // 1. 电源接入检测
+    if (current_bat_state == 1 && last_bat_state == 0) {
+        // 电源刚接入，开始检测充电状态
+       LOGI("bat_in\n");
+        che_high_time = 0; // 清除高电平计时器
+        charging_stable = false;
+
+    }
+    
+    // 2. 只有在电源接入状态下才检测充电状态（CHE_PIN 上拉：低=充电中，低→高=充满）
+    if (current_bat_state == 1) {
+			/*
+        // 充电仓有电时，强制关闭蓝灯（无论之前是否在低电闪烁）
+        if (blue_led.state != LED_OFF) {
+            blue_led.state = LED_OFF;
+            blue_led.continuous_blink = false;
+            blue_led.cycle_count = 0;
+            blue_led.blink_count = 0;
+        }
+        // 由低变为高：充满，关闭充电灯
+        if (current_che_state == 1 && last_che_state == 0) {
+            white_led.state = LED_OFF;
+            white_led.touch_triggered = false;
+            white_led.charging_triggered = true;
+            charging_stable = true;
+            charging_full = true;
+        }
+        // 持续低：充电中，充电灯闪烁
+        else if (current_che_state == 0) {
+            white_led.state = LED_BLINK;
+            white_led.touch_triggered = false;
+            white_led.charging_triggered = true;
+            charging_stable = false;
+            charging_full = false;
+        }
+        // 持续高：已充满，保持关灯
+        else {
+            white_led.state = LED_ON;
+            charging_stable = true;
+            charging_full = true;
+        }
+        */
+   }
+    
+    // 3. 电源断开检测
+    if (current_bat_state == 0 && last_bat_state == 1) {
+        LOGI("bat out\n");
+        // 白灯熄灭
+     /*   white_led.state = LED_OFF;
+        white_led.charging_triggered = false;
+        charging_stable = false;
+        charging_full = false;
+        che_high_time = 0;
+        // BAT由1变为0后，开始通过GPIO0电压判断何时关闭GPIO1
+        monitor_gpio0_after_bat_out = true;
+			*/
+     //   gpio0_check_started=true;       
+    }
+    
+    // 更新上一次状态
+    last_che_state = current_che_state;
+    last_bat_state = current_bat_state;
+ }
+
+
+/**
+ * @brief 执行业务任务调度
+ */
+void app_business_task_exec(void)
+{
+    // 调用调度器执行任务
+    scheduler_task_exec();
+}
+
+void battery_check_task()
+{
+  //  printf("test_task++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n");
+    read_battery_level();
+          
+    // 状态机：根据电量等级触发不同的闪烁模式
+    // 电量<=5%：持续闪烁
+    // 电量>5%且<=30%：只触发一次3个循环闪烁后停止
+    static uint8_t last_battery_level = 100;  // 记录上次电量，初始化为100（正常）
+    static bool low_battery_blink_triggered = false;  // 30%低电闪烁已触发标志
+    
+    // 检测充电状态：如果正在充电，关闭蓝灯
+    if (last_bat_state == 1) {  // BAT_PIN=1表示电源接入（充电状态）
+    /*    if (blue_led.state == LED_BLINK) {
+            blue_led.state = LED_OFF;
+            blue_led.continuous_blink = false;
+            blue_led.cycle_count = 0;
+            blue_led.blink_count = 0;
+            low_battery_blink_triggered = false;  // 重置触发标志，允许充电后重新触发
+        }*/
+    } else {
+        // 未充电状态下的电量检测
+        // 检测电量状态变化
+        bool is_critical_low = (g_battery_level <= 5);      // 严重低电（<=5%）
+        bool is_low_battery = (g_battery_level <= 30);      // 低电（<=30%）
+        bool was_critical_low = (last_battery_level <= 5);  // 上次是否严重低电
+        bool was_low_battery = (last_battery_level <= 30);  // 上次是否低电
+        /*
+        if (is_critical_low) {
+            // 严重低电（<=5%）：持续闪烁
+            if (!was_critical_low) {
+                // 从正常或低电变为严重低电：触发持续闪烁
+                blue_led.state = LED_BLINK;
+                blue_led.continuous_blink = true;  // 设置持续闪烁标志
+                // 重置闪烁相关状态变量，确保从新开始闪烁
+                blue_led.cycle_count = 0;
+                blue_led.blink_count = 0;
+                blue_led.last_blink_time = 0;
+                blue_led.cycle_start_time = 0;
+                low_battery_blink_triggered = false;  // 重置30%触发标志
+            }
+        } else if (is_low_battery) {
+           if (was_critical_low && !is_critical_low) {
+                // 从严重低电恢复到低电：不触发闪烁，保持熄灭状态
+                blue_led.state = LED_OFF;
+                blue_led.continuous_blink = false;
+                blue_led.cycle_count = 0;
+                blue_led.blink_count = 0;
+                low_battery_blink_triggered = false;  // 重置触发标志
+            }
+        } else {
+            // 正常电量（>30%）：停止闪烁，重置触发标志
+            if (was_low_battery) {
+                blue_led.state = LED_OFF;
+                blue_led.continuous_blink = false;
+                blue_led.cycle_count = 0;
+                blue_led.blink_count = 0;
+                low_battery_blink_triggered = false;  // 重置触发标志，允许下次低电时重新触发
+            }
+        }*/
+    }
+}
+/*------------------------------------------------------------------------------------
+ * 业务任务定义
+ *------------------------------------------------------------------------------------*/
+
+// g_business_tasks[] 数组下标：最后一个任务是 status_upload_task
+#define STATUS_UPLOAD_TASK_INDEX   8
+
+
+// 业务任务数组
+static scheduler_task_t g_business_tasks[] = {
+// 计数器   周期        任务函数
+  //  {0,        10,       task},    // 每5秒执行一次
+    {0,       5000,       battery_check_task},
+    {0,       10,       key_int_process},
+    {0,        100,       charging_Status_detection},
+};
+
+// 业务任务数量
+static const uint16_t task_size = sizeof(g_business_tasks) / sizeof(scheduler_task_t);
+/*------------------------------------------------------------------------------------
+ * 业务任务初始化函数
+ *------------------------------------------------------------------------------------*/
+
+/**
+ * @brief 初始化业务任务系统
+ * @return 0 成功，-1 失败
+ */
+int app_business_init(void)
+{
+    int ret = 0;
+#if (NVDS_SUPPORT)
+    // 启动时先从 NVS 读取设备 SN，读取到则后续不再重复写入
+    {
+        char g_mqtt_client_id[32];
+        uint8_t sn_len = (uint8_t)(sizeof(g_mqtt_client_id) - 1);
+        if (nvds_get(THERM_NVDS_TAG_DEVICE_NAME, &sn_len, (uint8_t *)g_mqtt_client_id) == NVDS_OK &&
+            sn_len > 0) {
+            g_mqtt_client_id[sn_len] = '\0';
+            g_sn_loaded_from_nvds = true;
+        } else {
+            g_sn_loaded_from_nvds = false;
+        }
+    }
+
+#endif
+	
+   //ADC初始化----电池电量读取
+   battery_adc_init();
+    // 上电后立即读取一次正确电量，避免从100缓慢下降
+   delay_ms(50);  // 等待ADC稳定
+   read_battery_level();  // 首次读取，直接获取正确电量
+ 
+ // 初始化充电状态检测引脚（CHE_PIN和BAT_PIN）
+ {
+     GPIO_InitCfg_t gpio_cfg = {0};
+     // 配置CHE_PIN (GPIO_17) 为上拉输入：低=充电中，低→高=充满
+     gpio_cfg.Pin = CHE_PIN;
+     gpio_cfg.Mux = GPIO_Mux0;
+     gpio_cfg.FunSel = GPIO_Dx;
+     gpio_cfg.Pull = GPIO_PULLUP;
+     gpio_cfg.Dir = GPIO_DIR_INPUT;
+     gpio_cfg.Int = NOT_INT;
+     xc_gpio_init(&gpio_cfg);
+     
+     // 配置BAT_PIN (GPIO_16) 为输入模式，下拉输入以正确读取外部信号
+     gpio_cfg.Pin = BAT_PIN;
+     xc_gpio_init(&gpio_cfg);
+
+     // 配置 GPIO4 为输入模式，用于检测体温计放回充电仓状态
+     gpio_cfg.Pin = GPIO_4;
+     gpio_cfg.Mux = GPIO_Mux0;
+     gpio_cfg.FunSel = GPIO_Dx;
+     gpio_cfg.Pull = GPIO_NOPULL;   // 下拉，未接入时保持低电平
+     gpio_cfg.Dir = GPIO_DIR_INPUT;
+     gpio_cfg.Int = NOT_INT;
+     xc_gpio_init(&gpio_cfg);
+ }                 
+ //中断按键
+	 Key_Int_Init(27);
+	 Key_Int_SetCallback(callback);  // 注册回调
+      // 初始化任务调度器
+ ret = scheduler_init(g_business_tasks, task_size);
+	if (ret != 0) {
+        printf("app_business_init faild, ret=%d\r\n", ret);
+        return -1;
+    }
+    
+    // 初始化任务调度定时器（TIMER1 1ms 周期中断）
+    ret = scheduler_timer_init();
+    if (ret != 0) {
+        printf("scheduler_timer_init faild, ret=%d\r\n", ret);
+        return -1;
+    }
+   
+ if (ret != 0) {
+     printf("app_business_init faild, ret=%d\r\n", ret);
+     return -1;
+ }
+    printf("app_business_init successsed，has %d task\r\n", task_size);
+    
+    return 0;
+}
+
+

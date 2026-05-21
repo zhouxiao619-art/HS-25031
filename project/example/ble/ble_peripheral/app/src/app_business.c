@@ -1,0 +1,298 @@
+/**
+ ****************************************************************************************
+ *
+ * @file app_business.c
+ *
+ * @brief 业务任务管理实现
+ *
+ * 该文件实现了基于scheduler.c的业务任务管理，包括任务定义、初始化和执行
+ *
+ ****************************************************************************************
+ */
+
+/*------------------------------------------------------------------------------------
+ * 头文件包含
+ *------------------------------------------------------------------------------------*/
+#include "app_business.h"
+#include "scheduler.h"         // 任务调度系统
+#include "usr_server.h"        // 蓝牙服务接口
+#include "ble_data_handler.h"  // 蓝牙业务数据打包/解析
+#include "battery_voltage.h"
+#include "temperature.h"
+#include "xc_drv_wdt.h"        // 看门狗驱动
+#include <stdio.h>             // 标准输入输出函数
+#include "breathing_light.h"
+#include "sleep.h"
+
+
+
+#define CHE_PIN  6   //TP445
+ #define BAT_PIN  0    // 充电仓电源检测：高=在仓(睡眠)，低=离开(唤醒)
+
+volatile bool rf_send_timer_flag    = false;
+extern uint32_t led_set;
+extern uint8_t adc_read_stats;
+volatile bool update_breathing_flag = false;
+volatile bool read_temperature_flag = false;
+volatile bool charging_check_flag   = false;
+volatile uint8_t last_che_state = 1; // 初始状态设为高电平，改为uint8_t类型与current_che_state保持一致
+volatile uint8_t last_bat_state = 0; // 初始状态设为低电平，改为uint8_t类型与current_bat_state保持一致
+extern uint8_t tx_buff[256], rx_buff[256];
+volatile bool wdt_feed_flag=true;
+// BAT_PIN状态变化计数简化变量
+bool bat_state_window_active = false;   // 时间窗口是否激活
+uint16_t bat_state_window_start_tick = 0; // 窗口开始tick
+uint8_t bat_state_change_count = 0;     // 状态变化计数
+uint8_t bat_last_state = 0;             // 上一次BAT_PIN状态
+#define BAT_WINDOW_MS 5000                // 5秒时间窗口
+#define BAT_THRESHOLD_3TIMES 5*2            // 配对
+#define BAT_THRESHOLD_6TIMES 10*2            // 校准
+
+/** 仅灯光模式：在仓1秒稳定高电平后只保留呼吸灯，关闭RF/温度/充电检测等 */
+volatile bool s_lights_only_mode = false;
+#define TASK_IDX_BATTERY_CHECK   0
+#define TASK_IDX_BLE_UPLOAD      1
+#define TASK_IDX_TEMPERATURE     2
+#define TASK_IDX_BREATHING_LIGHT 3
+#define TASK_IDX_CHARGING_CHECK  4
+
+extern bool is_paired ;
+
+
+
+
+
+/**
+ * @brief 蓝牙发送通知接口
+ * @note 该函数用于发送定时上传的数据到手机APP
+ *       后期在此函数中填充具体的数据内容：
+ *       - 电量状态（满电提示、低电提示）
+ *       - 使用状态（富氧状态、工作时长）
+ *       - 血氧数据（血氧数值、脉搏数值、测量日期等）
+ * @return 0 成功，非0 失败
+ */
+ int ble_periodic_upload_send(void)
+ {
+    /* 指令1 为模式设置，由主机下发；周期任务仅处理 MAC 配对 */
+    return 0;
+ }
+ //充电状态检查
+ void charging_Status_detection()
+ {
+    uint16_t tick = scheduler_get_tick()/10;
+     uint8_t current_che_state = xc_gpio_read_pin(CHE_PIN);   //tp445
+   uint8_t current_bat_state = xc_gpio_read_pin(BAT_PIN);   //电源接入检查
+ 
+  //-    printf("current_che_state=%d\n",current_che_state);
+ 
+     // 1秒持续为真 → 进入深度睡眠（GPIO唤醒）
+     // 使用 tick（10ms 基准）做时间消抖与持续检测，仅在稳定为真达到1秒时触发一次
+     static uint8_t  bat_last_for_deep = 0;
+     static bool     bat_waiting_for_deep = false;
+     static bool     bat_deep_triggered_once = false;
+     static uint16_t bat_true_start_tick = 0; // 记录开始 tick
+ 
+     // 边沿检测：状态变化时更新等待/重置触发
+     if (current_bat_state != bat_last_for_deep) {
+         bat_last_for_deep = current_bat_state;
+         if (current_bat_state) {
+             // 进入高电平：开始等待持续为真
+             bat_waiting_for_deep = true;
+             bat_deep_triggered_once = false;
+             bat_true_start_tick = tick;
+         } else {
+             // 变为低电平：停止等待，退出仅灯光模式，恢复正常功能
+  //           bat_waiting_for_deep = false;
+   //          bat_deep_triggered_once = false;
+   //          s_lights_only_mode = false;
+         }
+     }
+ 
+     // 持续真并未触发过 → 计算是否达到300ms
+     if (bat_waiting_for_deep && !bat_deep_triggered_once) {
+         uint16_t elapsed_ticks;
+         if (tick >= bat_true_start_tick) {
+             elapsed_ticks = tick - bat_true_start_tick;
+         } else {
+             // 处理 tick 在其他位置复位到0 的情况（文件中>600后置0）
+             elapsed_ticks = 600 - bat_true_start_tick + tick + 1;
+         }
+ 
+         if ((uint32_t)elapsed_ticks * 10 >= 300) {
+             // 达到1秒稳定高电平：只关闭所有功能，仅保留灯光显示（不进入深度睡眠）
+                     printf("s_lights_only_mode start");
+                    breathing_light_clear_connection_state_pending();
+                     breathing_light_set_low_battery_lock(false);
+                     breathing_light_set_mode(BREATHING_MODE_BREATH_FOREVER);
+                     breathing_light_conn_led_set(false);
+             s_lights_only_mode = true;
+             // 进入仅灯光模式后立即挂起非灯光任务
+             (void)scheduler_task_suspend(TASK_IDX_BATTERY_CHECK);
+            (void)scheduler_task_suspend(TASK_IDX_BLE_UPLOAD);
+            (void)scheduler_task_suspend(TASK_IDX_TEMPERATURE);
+             bat_deep_triggered_once = true; // 防止重复触发
+                                  // 主动关闭 2.4G RF 模块电源（数字前端 + 调制解调）
+              xc_pwr_rfdigital_off();
+              xc_pwr_modem_off();
+         }
+     }
+ 
+     // 仅灯光模式下：GPIO6(CHE_PIN)持续高电平1秒则进入深度睡眠
+     if (s_lights_only_mode) {
+         static uint16_t che_high_start_tick = 0xFFFE;
+         static bool     che_sleep_triggered = false;
+         if (current_che_state) {
+             if (che_high_start_tick > 0xFFFD)
+                 che_high_start_tick = tick;
+             if (!che_sleep_triggered) {
+                 uint16_t elapsed = (tick >= che_high_start_tick)
+                     ? (tick - che_high_start_tick)
+                     : (60000 - che_high_start_tick + tick + 1);
+                 if ((uint32_t)elapsed * 10 >= 1000) {
+                                     printf("s_lights_only_mode end,sleeping");
+ //                    s_deep_timer_active = true;
+         
+                     che_sleep_triggered = true;
+                     cpu_enter_deepsleep();
+                 }
+             }
+         } else {
+             che_high_start_tick = 0xFFFE;
+             che_sleep_triggered = false;
+         }
+     }
+ 
+     // 无论是否仅灯光模式：GPIO12(swck) 由低变高时进入睡眠（BAT=0 时也会检查）
+     {
+         static uint8_t last_gpio12_state = 2; // 2=未初始化
+         uint8_t gpio12 = xc_gpio_read_pin(GPIO_12);
+ //       printf("gpio12=%d\n",gpio12);
+         if (last_gpio12_state == 2)
+             last_gpio12_state = gpio12;
+         else {
+             if (last_gpio12_state == 0 && gpio12 == 1 ) {
+                 // 使用芯片 CPR 软件复位：先解除 mask，再产生 1→0 复位脉冲
+                 cpr_rstctl_m0rst_mask__m0_sysresetn_mask__setf(0);  // 允许软件复位生效
+                 cpr_rstctl_m0rst_sw__m0_sysresetn__setf(1);          // 先释放
+                 for (volatile uint32_t d = 0; d < 1000; d++) { }
+                 cpr_rstctl_m0rst_sw__m0_sysresetn__setf(0);          // 再拉低触发复位
+             }
+             last_gpio12_state = gpio12;
+         }
+     }
+ 
+         // 更新上一次状态
+         last_che_state = current_che_state;
+         last_bat_state = current_bat_state;
+         
+         // 清除充电检查标志，避免重复检测
+         charging_check_flag = false;
+ }
+/**
+ * @brief 蓝牙定时上传数据任务
+ * @note 定时上传电量、使用状态、血氧等数据（蓝牙连接状态除外）
+ *       富氧相关内容需要双向处理，此处仅负责定时上传
+ */
+ void business_task_ble_periodic_upload(void)
+ {
+ }
+
+/**
+ * @brief 执行业务任务调度
+ */
+void app_business_task_exec(void)
+{
+    // 调用调度器执行任务
+    scheduler_task_exec();
+}
+
+void battery_check_task()
+{
+    read_battery_level();
+    // 电量低于5%时开启闪烁提示
+    if (g_battery_level <= 5) {
+        breathing_light_set_low_battery_lock(true);
+        breathing_light_set_mode(BREATHING_MODE_BLINK);
+    } else {
+        breathing_light_set_low_battery_lock(false);
+    }
+}
+/*------------------------------------------------------------------------------------
+ * 业务任务定义
+ *------------------------------------------------------------------------------------*/
+
+// 业务任务数组
+static scheduler_task_t g_business_tasks[] = {
+// 计数器   周期        任务函数
+  //  {0,        10,       task},    // 每5秒执行一次
+    {0,       5000,       battery_check_task},
+    {0,        10000,       business_task_ble_periodic_upload},    // 每5秒执行一次 - 蓝牙定时上传任务
+    {0,        5000,       read_temperature},
+    {0,        50,       breathing_light_update},
+    {0,        100,       charging_Status_detection},
+};
+
+// 业务任务数量
+static const uint16_t task_size = sizeof(g_business_tasks) / sizeof(scheduler_task_t);
+/*------------------------------------------------------------------------------------
+ * 业务任务初始化函数
+ *------------------------------------------------------------------------------------*/
+
+/**
+ * @brief 初始化业务任务系统
+ * @return 0 成功，-1 失败
+ */
+int app_business_init(void)
+{
+    int ret = 0;
+	     GPIO_InitCfg_t gpio_cfg = {0};
+    gpio_cfg.Pin = GPIO_12;
+//-    gpio_cfg.Mux = GPIO_Mux0;  
+		gpio_cfg.Mux = GPIO_Mux1;  // mux=1?GPIO12???swck
+    gpio_cfg.Dir = GPIO_DIR_INPUT;
+    gpio_cfg.FunSel = GPIO_Dx;
+//-    gpio_cfg.Pull = GPIO_PULLDOWN;  // ?????
+		gpio_cfg.Pull = GPIO_PULLUP;  // ?????
+    gpio_cfg.Int = NOT_INT;
+    
+    xc_gpio_init(&gpio_cfg);
+			 power_on_check_s1s2();
+	    //电量测试初始化
+	battery_adc_init();
+    //温度传感器初始化
+    adc_init();
+    // 启动时统一读取温度校准参数
+    temperature_init_nvds_state();
+    //呼吸灯初始化
+   breathing_light_init(1500);
+
+    // 统一在初始化阶段读取一次NVDS状态（后续仅使用全局变量）
+    ble_data_handler_init_nvds_state();
+	
+	
+ // 初始化任务调度器
+ ret = scheduler_init(g_business_tasks, task_size);
+	if (ret != 0) {
+        printf("app_business_init faild, ret=%d\r\n", ret);
+        return -1;
+    }
+    // 初始化任务调度定时器（TIMER1 1ms 周期中断）
+    ret = scheduler_timer_init();
+    if (ret != 0) {
+        printf("scheduler_timer_init faild, ret=%d\r\n", ret);
+        return -1;
+    }
+     bat_last_state = xc_gpio_read_pin(BAT_PIN);
+    last_bat_state = bat_last_state;  // 同步更新
+    printf("bat_start_state=%d",bat_last_state);
+
+ if (ret != 0) {
+     printf("app_business_init faild, ret=%d\r\n", ret);
+     return -1;
+ }
+    printf("app_business_init successsed，has %d task\r\n", task_size);
+    
+    return 0;
+}
+
+

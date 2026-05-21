@@ -1,0 +1,32 @@
+LOAD	0x11015000	
+{
+	EXE	0x11015000 
+	{
+        startup_xinc.o (RESET, +FIRST)
+		* (+RO)
+	
+	}
+	;This area is vector
+	RW1	0x10000100
+	{   
+		startup_xinc.o(STACK)
+	}
+	ScatterAssert(ImageLength(RW1) < (0x800 - 0x100))
+	RW	 0x10001F00
+	{
+;	    startup_xinc.o(STACK)
+		* (+RW,+ZI)
+		*(ram_code)
+        aeabi_sdiv.o(.text)
+        uread4.o(.text)
+		
+	}
+	ScatterAssert((0x1F00+ImageLength(RW)) < 1024 * 32 )
+	RW2  (0x53004000+10*1024)
+    {
+       *(ram_em)
+    }
+	ScatterAssert((0x53004000+10*1024)+ImageLength(RW2) < (0x53004000+16*1024))
+	
+
+}

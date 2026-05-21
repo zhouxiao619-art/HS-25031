@@ -1,0 +1,17 @@
+LOAD    0x11001000
+{
+    EXE  0x11001000 
+    {
+        startup_xinc.o (RESET, +FIRST)
+        * (+RO)
+    }
+
+    RW  0x10000200
+    {
+        * (+RW,+ZI)
+        *(ram_code)
+    }
+    
+    ScatterAssert((0x000+ImageLength(RW)) < 1024 * 32)
+
+}

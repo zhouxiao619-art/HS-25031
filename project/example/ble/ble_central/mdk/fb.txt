@@ -1,0 +1,254 @@
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Thu May 21 11:56:58 2026
+;VERSION 0.2
+;FILE app_business.o
+__asm___14_app_business_c_e7d2c479____REV16 <= USED 0
+__asm___14_app_business_c_e7d2c479____REVSH <= USED 0
+;FILE app_sec.o
+__asm___9_app_sec_c_9f4819f3____REV16 <= USED 0
+__asm___9_app_sec_c_9f4819f3____REVSH <= USED 0
+app_sec_get_bond_status <= USED 0
+app_sec_init <= USED 0
+app_sec_remove_bond <= USED 0
+;FILE app_task.o
+__asm___10_app_task_c_conn_dev____REV16 <= USED 0
+__asm___10_app_task_c_conn_dev____REVSH <= USED 0
+app_peer_mac_is_saved <= USED 0
+app_set_dev_name <= USED 0
+app_set_scan_rsp_data <= USED 0
+app_stop_advertising <= USED 0
+app_stop_init <= USED 0
+app_stop_scanning <= USED 0
+;FILE arch_main.o
+__asm___11_arch_main_c_fd31ea27____REV16 <= USED 0
+__asm___11_arch_main_c_fd31ea27____REVSH <= USED 0
+;FILE battery_voltage.o
+__asm___17_battery_voltage_c_e2bfc32a____REV16 <= USED 0
+__asm___17_battery_voltage_c_e2bfc32a____REVSH <= USED 0
+;FILE ble_central_data_handler.o
+__asm___26_ble_central_data_handler_c_ca32eca7____REV16 <= USED 0
+__asm___26_ble_central_data_handler_c_ca32eca7____REVSH <= USED 0
+ble_central_data_handler_write <= USED 0
+ble_central_on_gatt_ready <= USED 0
+ble_central_send_mode_set <= USED 0
+;FILE key_interrupt.o
+Key_Int_Reset <= USED 0
+__asm___15_key_interrupt_c_3cb9a2fb____REV16 <= USED 0
+__asm___15_key_interrupt_c_3cb9a2fb____REVSH <= USED 0
+;FILE nvds.o
+__asm___6_nvds_c_4f985c9b____REV16 <= USED 0
+__asm___6_nvds_c_4f985c9b____REVSH <= USED 0
+nvds_lock <= USED 0
+;FILE ringbuffer.o
+ring_buffer_create <= USED 0
+ring_buffer_dequeue <= USED 0
+ring_buffer_dequeue_arr <= USED 0
+ring_buffer_is_empty <= USED 0
+ring_buffer_is_full <= USED 0
+ring_buffer_num_items <= USED 0
+ring_buffer_peek <= USED 0
+ring_buffer_queue <= USED 0
+ring_buffer_queue_arr <= USED 0
+;FILE scheduler.o
+__asm___11_scheduler_c_tick____REV16 <= USED 0
+__asm___11_scheduler_c_tick____REVSH <= USED 0
+scheduler_all_tasks_suspended <= USED 0
+scheduler_get_tick <= USED 0
+scheduler_reset_tick <= USED 0
+scheduler_task_is_suspended <= USED 0
+scheduler_task_resume <= USED 0
+scheduler_task_suspend <= USED 0
+scheduler_timer_stop <= USED 0
+;FILE sleep.o
+__asm___7_sleep_c_efd8dd31____REV16 <= USED 0
+__asm___7_sleep_c_efd8dd31____REVSH <= USED 0
+cpu_enter_deepsleep <= USED 0
+cpu_switch_16M <= USED 0
+enter_cpu_sleep <= USED 0
+system_deepsleep_cfg <= USED 0
+system_deepsleep_init <= USED 0
+xc_ble_sleep <= USED 0
+;FILE startup_xinc.o
+;FILE system_xinc.o
+__asm___13_system_xinc_c_bf2b7dca____REV16 <= USED 0
+__asm___13_system_xinc_c_bf2b7dca____REVSH <= USED 0
+_ttywrch <= USED 0
+;FILE usr_client.o
+__asm___12_usr_client_c_3096fd6e____REV16 <= USED 0
+__asm___12_usr_client_c_3096fd6e____REVSH <= USED 0
+send_data <= USED 0
+;FILE usr_server.o
+__asm___12_usr_server_c_16ab253a____REV16 <= USED 0
+__asm___12_usr_server_c_16ab253a____REVSH <= USED 0
+;FILE xc_drv_adc.o
+__asm___12_xc_drv_adc_c_08f6e5db____REV16 <= USED 0
+__asm___12_xc_drv_adc_c_08f6e5db____REVSH <= USED 0
+xc_adc_ch_auto_disable <= USED 0
+xc_adc_ch_auto_enable <= USED 0
+xc_adc_ch_auto_set <= USED 0
+xc_adc_ch_not_auto_set <= USED 0
+xc_adc_data_get <= USED 0
+xc_adc_disable <= USED 0
+xc_adc_disable_it <= USED 0
+xc_adc_enable <= USED 0
+xc_adc_enable_it <= USED 0
+xc_adc_fifo_req_len_set <= USED 0
+xc_adc_it_collectval_get <= USED 0
+xc_adc_it_collectval_set <= USED 0
+xc_adc_it_get <= USED 0
+xc_adc_it_set <= USED 0
+xc_adc_wait_time_set <= USED 0
+;FILE xc_drv_bor.o
+__asm___12_xc_drv_bor_c_4cf467fc____REV16 <= USED 0
+__asm___12_xc_drv_bor_c_4cf467fc____REVSH <= USED 0
+;FILE xc_drv_clock.o
+__asm___14_xc_drv_clock_c_54f5dcab____REV16 <= USED 0
+__asm___14_xc_drv_clock_c_54f5dcab____REVSH <= USED 0
+xc_clock_hfclk_src_get <= USED 0
+xc_clock_lfclk_in_get <= USED 0
+xc_clock_set_osc32m <= USED 0
+xc_clock_set_osc32m_bbpll_16m <= USED 0
+xc_clock_set_osc32m_bbpll_24m <= USED 0
+xc_clock_set_osc32m_bbpll_32m <= USED 0
+xc_clock_set_osc32m_bbpll_48m <= USED 0
+xc_clock_set_osc32m_bbpll_64m <= USED 0
+xc_clock_set_osc32m_bbpll_96m <= USED 0
+xc_clock_set_osc32m_div_16m <= USED 0
+xc_clock_set_rc16m <= USED 0
+xc_clock_set_rc16m_bbpll_32m <= USED 0
+xc_clock_set_rc16m_bbpll_48m <= USED 0
+xc_clock_set_rc16m_bbpll_64m <= USED 0
+xc_clock_set_rc16m_bbpll_96m <= USED 0
+xc_system_param_check_rf24g <= USED 0
+;FILE xc_drv_fmc_spi.o
+__asm___16_xc_drv_fmc_spi_c_0d19a3b4____REV16 <= USED 0
+__asm___16_xc_drv_fmc_spi_c_0d19a3b4____REVSH <= USED 0
+xc_adc_2v4_calibrate_read <= USED 0
+xc_fmc_spi_flash_erase_page <= USED 0
+xc_fmc_spi_flash_erase_sector <= USED 0
+xc_fmc_spi_flash_power_down <= USED 0
+xc_fmc_spi_flash_write <= USED 0
+;FILE xc_drv_gpio.o
+__asm___13_xc_drv_gpio_c_f617b6af____REV16 <= USED 0
+__asm___13_xc_drv_gpio_c_f617b6af____REVSH <= USED 0
+xc_gpio_toggle_pin <= USED 0
+xc_gpio_write_pin <= USED 0
+;FILE xc_drv_pwm.o
+__asm___12_xc_drv_pwm_c_dff6e571____REV16 <= USED 0
+__asm___12_xc_drv_pwm_c_dff6e571____REVSH <= USED 0
+pwm_pin_set <= USED 0
+pwm_src_enable_set <= USED 0
+xc_pwm_brake_clear <= USED 0
+xc_pwm_brake_debounce_set <= USED 0
+xc_pwm_brake_disable <= USED 0
+xc_pwm_brake_enable <= USED 0
+xc_pwm_brake_recovery_mode_get <= USED 0
+xc_pwm_brake_recovery_mode_set <= USED 0
+xc_pwm_brake_signal_mask_set <= USED 0
+xc_pwm_brake_signal_trigger_level_set <= USED 0
+xc_pwm_brake_signal_valid_get <= USED 0
+xc_pwm_capture_counter_disable <= USED 0
+xc_pwm_capture_counter_enable <= USED 0
+xc_pwm_capture_debounce_disable <= USED 0
+xc_pwm_capture_debounce_enable <= USED 0
+xc_pwm_capture_disable <= USED 0
+xc_pwm_capture_disable_it <= USED 0
+xc_pwm_capture_edge_set <= USED 0
+xc_pwm_capture_enable <= USED 0
+xc_pwm_capture_enable_it <= USED 0
+xc_pwm_capture_psc_set <= USED 0
+xc_pwm_capture_signal_set <= USED 0
+xc_pwm_capture_val_get <= USED 0
+xc_pwm_dutycycle_set <= USED 0
+xc_pwm_init <= USED 0
+xc_pwm_lowpower_countdirection_set <= USED 0
+xc_pwm_lowpower_disable <= USED 0
+xc_pwm_lowpower_enable <= USED 0
+xc_pwm_start <= USED 0
+xc_pwm_start_all <= USED 0
+xc_pwm_stop <= USED 0
+xc_pwm_stop_all <= USED 0
+xc_pwm_timer_deinit <= USED 0
+xc_pwm_timer_init <= USED 0
+xc_pwm_timer_set_dutycycle <= USED 0
+xc_pwm_timer_set_freq <= USED 0
+xc_pwm_timer_set_high_cnt <= USED 0
+xc_pwm_timer_set_low_cnt <= USED 0
+xc_pwm_timer_start <= USED 0
+xc_pwm_timer_stop <= USED 0
+;FILE xc_drv_pwr.o
+__asm___12_xc_drv_pwr_c_ed5c409a____REV16 <= USED 0
+__asm___12_xc_drv_pwr_c_ed5c409a____REVSH <= USED 0
+xc_adc_powerdown <= USED 0
+xc_adc_wakeup <= USED 0
+xc_deep_sleep <= USED 0
+xc_pwr_ao_timer_pclk32k_set <= USED 0
+xc_pwr_ao_timer_pclk32m_Set <= USED 0
+xc_pwr_ble_sleep_enter <= USED 0
+xc_pwr_cpu_sleep_enter <= USED 0
+xc_pwr_dcdc_close <= USED 0
+xc_pwr_dcdc_init <= USED 0
+xc_pwr_dcdc_open <= USED 0
+xc_pwr_gpio_lightsleep_wake_config <= USED 0
+xc_pwr_pwrkey_deepsleep_wake_config <= USED 0
+xc_pwr_pwrkey_init <= USED 0
+xc_pwr_pwrkey_toggle_pin <= USED 0
+xc_pwr_pwrkey_write_pin <= USED 0
+xc_pwr_sleep_init <= USED 0
+xc_sleep <= USED 0
+;FILE xc_drv_systick.o
+__asm___16_xc_drv_systick_c_b672aa62____REV16 <= USED 0
+__asm___16_xc_drv_systick_c_b672aa62____REVSH <= USED 0
+;FILE xc_drv_timer.o
+__asm___14_xc_drv_timer_c_a67257da____REV16 <= USED 0
+__asm___14_xc_drv_timer_c_a67257da____REVSH <= USED 0
+xc_timer_stop <= USED 0
+;FILE xc_drv_uart.o
+__asm___13_xc_drv_uart_c_c8f8d781____REV16 <= USED 0
+__asm___13_xc_drv_uart_c_c8f8d781____REVSH <= USED 0
+xc_uart_ctl_block_reset <= USED 0
+xc_uart_disable_rx_it <= USED 0
+xc_uart_enable_rx_it <= USED 0
+xc_uart_register_receive_cb <= USED 0
+xc_uart_send_byte <= USED 0
+xc_uart_send_data <= USED 0
+;FILE xc_drv_wdt.o
+__asm___12_xc_drv_wdt_c_acf1ef54____REV16 <= USED 0
+__asm___12_xc_drv_wdt_c_acf1ef54____REVSH <= USED 0
+xc_ext32k_wdt_init <= USED 0
+xc_ext32k_wdt_start <= USED 0
+xc_wdt_stop <= USED 0
+;FILE xc_gap_api.o
+__asm___12_xc_gap_api_c_9acb6967____REV16 <= USED 0
+__asm___12_xc_gap_api_c_9acb6967____REVSH <= USED 0
+xc_ble_activity_delete <= USED 0
+xc_ble_activity_stop <= USED 0
+xc_ble_bond <= USED 0
+xc_ble_bond_cfm <= USED 0
+xc_ble_disconnect <= USED 0
+xc_ble_encrypt <= USED 0
+xc_ble_encrypt_cfm <= USED 0
+xc_ble_gen_random_addr <= USED 0
+xc_ble_gen_random_nb <= USED 0
+xc_ble_get_dev_info <= USED 0
+xc_ble_get_ral_addr <= USED 0
+xc_ble_req_security <= USED 0
+xc_ble_resolve_addr <= USED 0
+xc_ble_set_channel_map <= USED 0
+xc_ble_set_pkt_size <= USED 0
+xc_ble_set_ral_list <= USED 0
+xc_ble_set_rx_pkt_size <= USED 0
+xc_ble_set_scan_rsp_data <= USED 0
+xc_ble_set_white_list <= USED 0
+;FILE xc_gatt_client_api.o
+__asm___20_xc_gatt_client_api_c_d2fbc8a0____REV16 <= USED 0
+__asm___20_xc_gatt_client_api_c_d2fbc8a0____REVSH <= USED 0
+xc_ble_gatt_cli_discover_cancel <= USED 0
+xc_ble_gatt_cli_discover_char <= USED 0
+xc_ble_gatt_cli_discover_desc <= USED 0
+xc_ble_gatt_cli_discover_svc <= USED 0
+xc_ble_gatt_cli_read <= USED 0
+xc_ble_gatt_cli_read_by_uuid <= USED 0
+;FILE xc_gatt_server_api.o
+__asm___20_xc_gatt_server_api_c_5107e764____REV16 <= USED 0
+__asm___20_xc_gatt_server_api_c_5107e764____REVSH <= USED 0
+xc_ble_gatt_srv_indicate <= USED 0
