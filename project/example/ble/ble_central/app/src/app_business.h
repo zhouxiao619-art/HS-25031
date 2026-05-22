@@ -62,4 +62,7 @@ void app_ble_connection_update(bool connected);
 /** 根据 CMD1 模式值(0/1/2)同步本地马达/RGB 及单击档位索引 */
 void app_vibe_sync_from_ble_mode(uint8_t mode);
 
+/** 待机标志：切模式时赋值，待机关机任务只读此变量 */
+extern volatile bool g_app_standby_mode;
+
 #endif /* _APP_BUSINESS_H_ */

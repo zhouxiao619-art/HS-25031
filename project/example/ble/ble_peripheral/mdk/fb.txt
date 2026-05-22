@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Fri May 22 08:49:17 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Fri May 22 09:33:57 2026
 ;VERSION 0.2
 ;FILE aes.o
 __asm___5_aes_c____REV16 <= USED 0
@@ -51,7 +51,6 @@ __asm___15_key_interrupt_c_3cb9a2fb____REVSH <= USED 0
 ;FILE motor_driver.o
 __asm___14_motor_driver_c_0a34c51d____REV16 <= USED 0
 __asm___14_motor_driver_c_0a34c51d____REVSH <= USED 0
-motor_get_mode <= USED 0
 ;FILE nvds.o
 __asm___6_nvds_c_4f985c9b____REV16 <= USED 0
 __asm___6_nvds_c_4f985c9b____REVSH <= USED 0

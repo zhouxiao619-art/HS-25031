@@ -26,7 +26,10 @@
 #include "key_interrupt.h"
 #include "usr_server.h"
 
+extern void cpu_enter_deepsleep(void);
 
+#define STANDBY_SHUTDOWN_TIMEOUT_MS     (3U * 60U * 1000U)
+#define STANDBY_SHUTDOWN_TASK_PERIOD_MS  1000U
 
 #define CHE_PIN  10    /* GPIO10：充电状态 TP445 */
 #define BAT_PIN  6     /* GPIO6：充电线/电源接入 */
@@ -100,6 +103,34 @@ static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
     }
 }
 
+volatile bool g_app_standby_mode = false;
+
+static uint32_t s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
+
+static void standby_shutdown_task(void)
+{
+    static bool timer_started = false;
+
+    if (!g_app_standby_mode) {
+        timer_started = false;
+        s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
+        return;
+    }
+
+    if (!timer_started) {
+        timer_started = true;
+        s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
+        printf("[STANDBY] shutdown timer start 3min\r\n");
+    }
+
+    if (s_standby_shutdown_remain_ms <= STANDBY_SHUTDOWN_TASK_PERIOD_MS) {
+        printf("[STANDBY] 3min timeout, shutdown\r\n");
+        cpu_enter_deepsleep();
+        return;
+    }
+    s_standby_shutdown_remain_ms -= STANDBY_SHUTDOWN_TASK_PERIOD_MS;
+}
+
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
     if (profile == NULL) {
@@ -107,6 +138,7 @@ static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
     }
     motor_set_mode(profile->motor);
     rgb_led_set_effect(profile->rgb);
+    g_app_standby_mode = !s_lights_only_mode && (motor_get_mode() == MOTOR_MODE_STANDBY);
 }
 
 static void app_report_mode_to_host(motor_mode_t motor)
@@ -129,6 +161,7 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
     s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
     motor_set_mode_force(s_vibe_click_cycle[idx].motor);
     rgb_led_set_effect(s_vibe_click_cycle[idx].rgb);
+    g_app_standby_mode = !s_lights_only_mode && (motor_get_mode() == MOTOR_MODE_STANDBY);
     printf("[VIBE] sync from host CMD1=%d -> motor=%d rgb=%d\r\n", mode,
            (int)s_vibe_click_cycle[idx].motor, (int)s_vibe_click_cycle[idx].rgb);
 }
@@ -215,6 +248,7 @@ void callback(KeyIntEventType_t event)
                      printf("s_lights_only_mode start");
                     
              s_lights_only_mode = true;
+             g_app_standby_mode = false;
              // 进入仅灯光模式后立即挂起非灯光任务
              (void)scheduler_task_suspend(TASK_IDX_BATTERY_CHECK);
             (void)scheduler_task_suspend(TASK_IDX_BLE_UPLOAD);
@@ -322,6 +356,7 @@ static scheduler_task_t g_business_tasks[] = {
     {0,         10,       key_int_process},
     {0,         10,       motor_rgb_task_process},
     {0,        100,       charging_Status_detection},
+    {0,       STANDBY_SHUTDOWN_TASK_PERIOD_MS, standby_shutdown_task},
 };
 
 // 业务任务数量
@@ -383,6 +418,8 @@ int app_business_init(void)
         printf("app_business_init faild, ret=%d\r\n", ret);
         return -1;
     }
+    g_app_standby_mode = false;
+
     // 初始化任务调度定时器（TIMER1 1ms 周期中断）
     ret = scheduler_timer_init();
     if (ret != 0) {

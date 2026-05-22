@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Fri May 22 08:30:06 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Fri May 22 09:33:45 2026
 ;VERSION 0.2
 ;FILE app_business.o
 __asm___14_app_business_c_e7d2c479____REV16 <= USED 0
@@ -68,11 +68,8 @@ scheduler_timer_stop <= USED 0
 ;FILE sleep.o
 __asm___7_sleep_c_efd8dd31____REV16 <= USED 0
 __asm___7_sleep_c_efd8dd31____REVSH <= USED 0
-cpu_enter_deepsleep <= USED 0
 cpu_switch_16M <= USED 0
 enter_cpu_sleep <= USED 0
-system_deepsleep_cfg <= USED 0
-system_deepsleep_init <= USED 0
 xc_ble_sleep <= USED 0
 ;FILE startup_xinc.o
 ;FILE system_xinc.o
@@ -137,7 +134,6 @@ xc_fmc_spi_flash_write <= USED 0
 __asm___13_xc_drv_gpio_c_f617b6af____REV16 <= USED 0
 __asm___13_xc_drv_gpio_c_f617b6af____REVSH <= USED 0
 xc_gpio_toggle_pin <= USED 0
-xc_gpio_write_pin <= USED 0
 ;FILE xc_drv_pwm.o
 __asm___12_xc_drv_pwm_c_dff6e571____REV16 <= USED 0
 __asm___12_xc_drv_pwm_c_dff6e571____REVSH <= USED 0
@@ -180,18 +176,11 @@ xc_pwm_timer_stop <= USED 0
 __asm___12_xc_drv_pwr_c_ed5c409a____REV16 <= USED 0
 __asm___12_xc_drv_pwr_c_ed5c409a____REVSH <= USED 0
 xc_adc_powerdown <= USED 0
-xc_adc_wakeup <= USED 0
-xc_deep_sleep <= USED 0
-xc_pwr_ao_timer_pclk32k_set <= USED 0
-xc_pwr_ao_timer_pclk32m_Set <= USED 0
 xc_pwr_ble_sleep_enter <= USED 0
 xc_pwr_cpu_sleep_enter <= USED 0
-xc_pwr_dcdc_close <= USED 0
 xc_pwr_dcdc_init <= USED 0
 xc_pwr_dcdc_open <= USED 0
 xc_pwr_gpio_lightsleep_wake_config <= USED 0
-xc_pwr_pwrkey_deepsleep_wake_config <= USED 0
-xc_pwr_pwrkey_init <= USED 0
 xc_pwr_pwrkey_toggle_pin <= USED 0
 xc_pwr_pwrkey_write_pin <= USED 0
 xc_pwr_sleep_init <= USED 0

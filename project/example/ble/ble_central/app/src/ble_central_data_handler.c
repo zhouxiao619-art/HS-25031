@@ -8,6 +8,7 @@
 #include "app_business.h"
 #include "app_task.h"
 #include "motor_driver.h"
+#include "app_business.h"
 #include "rgb_led.h"
 #include "dbg.h"
 #include "gatt.h"
@@ -129,6 +130,7 @@ void ble_central_apply_peer_mode(uint8_t mode)
     default:
         return;
     }
+    g_app_standby_mode = (mode == 0);
     LOGI("[CENTRAL_DH] apply peer mode=%d motor+rgb\r\n", mode);
 }
 

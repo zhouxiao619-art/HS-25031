@@ -1,8 +1,8 @@
 .\objects\app_business.o: ..\app\src\app_business.c
 .\objects\app_business.o: ..\app\src\app_business.h
 .\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
-.\objects\app_business.o: ..\app\src\scheduler.h
 .\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\app_business.o: ..\app\src\scheduler.h
 .\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\app_business.o: ..\app\src\usr_server.h
 .\objects\app_business.o: ..\app\api\app_task.h
