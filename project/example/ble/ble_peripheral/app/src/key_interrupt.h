@@ -15,7 +15,7 @@
 /*============================================================================*
  *                              配置参数
  *============================================================================*/
-#define KEY_INT_PIN             27       // 按键GPIO引脚号
+#define KEY_INT_PIN             5       /* 用户按键 GPIO5 */
 #define KEY_INT_DEBOUNCE_MS     5     // 防抖计数（Key_Int_Process 每 10ms 减 1）
 #define KEY_INT_PROCESS_MS      10    // Key_Int_Process 调用周期（毫秒）
 #define KEY_INT_LONG_PRESS_MS   1500  // 长按阈值（毫秒）

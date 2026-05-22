@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 18:16:33 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri May 22 08:49:17 2026
 <BR><P>
 <H3>Maximum Stack Usage =        680 bytes + Unknown(Functions without stacksize, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -798,7 +798,7 @@ Global Symbols
 <P><STRONG><a name="[247]"></a>__rt_entry_postsh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000009))
 
 <P><STRONG><a name="[83]"></a>__rt_entry_main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000D))
-<BR><BR>[Stack]<UL><LI>Max Depth = 552 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 544 + Unknown Stack Size
 <LI>Call Chain = __rt_entry_main &rArr; main &rArr; bluetooth_init &rArr; flash_init &rArr; xc_unique_identification_read &rArr; xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -1221,9 +1221,9 @@ Global Symbols
 <P><STRONG><a name="[a4]"></a>_printf_wctomb</STRONG> (Thumb, 182 bytes, Stack size 56 bytes, _printf_wctomb.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 80<LI>Call Chain = _printf_wctomb &rArr; _wcrtomb &rArr; __rt_ctype_table
 </UL>
-<BR>[Calls]<UL><LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_wcrtomb
-<LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_post_padding
+<BR>[Calls]<UL><LI><a href="#[8e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_post_padding
 <LI><a href="#[8d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_pre_padding
+<LI><a href="#[a5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_wcrtomb
 </UL>
 <BR>[Called By]<UL><LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_lcs_common
 </UL>
@@ -1365,9 +1365,9 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[7b]"></a>__rt_locale</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, rt_locale_intlibspace.o(.text))
-<BR><BR>[Called By]<UL><LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_ctype_table
-<LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_fp_dec_real
+<BR><BR>[Called By]<UL><LI><a href="#[49]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_fp_dec_real
 <LI><a href="#[7a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_lib_init_lc_common
+<LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_ctype_table
 </UL>
 
 <P><STRONG><a name="[ae]"></a>_printf_fp_infnan</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, _printf_fp_infnan.o(.text))
@@ -1638,8 +1638,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[2e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GADC_Handler
 </UL>
 
-<P><STRONG><a name="[d2]"></a>app_business_init</STRONG> (Thumb, 140 bytes, Stack size 24 bytes, app_business.o(i.app_business_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 264 + Unknown Stack Size
+<P><STRONG><a name="[d2]"></a>app_business_init</STRONG> (Thumb, 182 bytes, Stack size 32 bytes, app_business.o(i.app_business_init))
+<BR><BR>[Stack]<UL><LI>Max Depth = 272 + Unknown Stack Size
 <LI>Call Chain = app_business_init &rArr; rgb_led_init &rArr; rgb_pwm_init_channel &rArr; xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_apply_vibe_profile_local
@@ -1695,7 +1695,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[e3]"></a>app_init</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, app_task.o(i.app_init))
-<BR><BR>[Stack]<UL><LI>Max Depth = 272 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 280 + Unknown Stack Size
 <LI>Call Chain = app_init &rArr; app_business_init &rArr; rgb_led_init &rArr; rgb_pwm_init_channel &rArr; xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gapm_reset
@@ -1893,7 +1893,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_business.o(i.app_business_init)
 </UL>
-<P><STRONG><a name="[9]"></a>charging_Status_detection</STRONG> (Thumb, 324 bytes, Stack size 24 bytes, app_business.o(i.charging_Status_detection))
+<P><STRONG><a name="[9]"></a>charging_Status_detection</STRONG> (Thumb, 320 bytes, Stack size 24 bytes, app_business.o(i.charging_Status_detection))
 <BR><BR>[Stack]<UL><LI>Max Depth = 240 + Unknown Stack Size
 <LI>Call Chain = charging_Status_detection &rArr; cpu_enter_deepsleep &rArr; xc_pwr_pwrkey_deepsleep_wake_config &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2037,13 +2037,12 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init
 </UL>
 
-<P><STRONG><a name="[84]"></a>main</STRONG> (Thumb, 120 bytes, Stack size 16 bytes, arch_main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 552 + Unknown Stack Size
+<P><STRONG><a name="[84]"></a>main</STRONG> (Thumb, 92 bytes, Stack size 8 bytes, arch_main.o(i.main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 544 + Unknown Stack Size
 <LI>Call Chain = main &rArr; bluetooth_init &rArr; flash_init &rArr; xc_unique_identification_read &rArr; xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_reload
 <LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_system_param_check
-<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 <LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_bor_init
 <LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
 <LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rwip_schedule (via Veneer)
@@ -2093,7 +2092,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode
 </UL>
 
-<P><STRONG><a name="[14e]"></a>motor_update</STRONG> (Thumb, 74 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
+<P><STRONG><a name="[14e]"></a>motor_update</STRONG> (Thumb, 88 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = motor_update &rArr; motor_enter_phase
 </UL>
 <BR>[Calls]<UL><LI><a href="#[14a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
@@ -2301,7 +2300,7 @@ Global Symbols
 <LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode
 </UL>
 
-<P><STRONG><a name="[14f]"></a>rgb_led_update</STRONG> (Thumb, 92 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_led_update))
+<P><STRONG><a name="[14f]"></a>rgb_led_update</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_led_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = rgb_led_update &rArr; rgb_show_color &rArr; rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
 <BR>[Calls]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
@@ -2599,7 +2598,6 @@ Global Symbols
 <LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
 <LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
 <LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
-<LI><a href="#[84]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_uart_init
 <LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Int_Init

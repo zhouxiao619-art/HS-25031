@@ -436,16 +436,7 @@ int main(void)
 	#if (SLEEP_ENABLE)
     sleep_init();
 #endif // (SLEEP_ENABLE)
-	       {
-        GPIO_InitCfg_t gpio_cfg = {0};
-        gpio_cfg.Mux   = GPIO_Mux0;
-        gpio_cfg.Pull  = GPIO_PULLUP;
-        gpio_cfg.Int   = NOT_INT;
-        gpio_cfg.Pin   = GPIO_6;
-        gpio_cfg.Dir   = GPIO_DIR_INPUT;
-        gpio_cfg.FunSel = GPIO_Dx;
-        xc_gpio_init(&gpio_cfg);
-    }
+    /* CHE/BAT 由 app_business_init 配置（GPIO10/GPIO6） */
     bluetooth_init();
 	
     //lvr bor_intr

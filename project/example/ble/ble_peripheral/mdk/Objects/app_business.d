@@ -3,6 +3,7 @@
 .\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\app_business.o: ..\app\src\scheduler.h
 .\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\app_business.o: ..\app\src\usr_server.h
 .\objects\app_business.o: ..\app\api\app_task.h
 .\objects\app_business.o: ..\..\..\..\..\component\ble\modules\common\api\co_bt_defines.h
@@ -79,7 +80,6 @@
 .\objects\app_business.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_pwm.h
 .\objects\app_business.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_bor.h
 .\objects\app_business.o: ..\..\..\..\..\component\ble\modules\common\api\co_bt.h
-.\objects\app_business.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\app_business.o: ..\..\..\..\..\component\ble\modules\common\api\co_lmp.h
 .\objects\app_business.o: ..\..\..\..\..\component\ble\modules\common\api\co_bt.h
 .\objects\app_business.o: ..\..\..\..\..\component\ble\modules\common\api\co_hci.h

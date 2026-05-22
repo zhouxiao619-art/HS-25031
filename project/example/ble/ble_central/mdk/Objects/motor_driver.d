@@ -60,3 +60,4 @@
 .\objects\motor_driver.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_pwm.h
 .\objects\motor_driver.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_bor.h
 .\objects\motor_driver.o: ..\app\src\scheduler.h
+.\objects\motor_driver.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h

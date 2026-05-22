@@ -61,3 +61,4 @@
 .\objects\rgb_led.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_bor.h
 .\objects\rgb_led.o: ..\app\src\motor_driver.h
 .\objects\rgb_led.o: ..\app\src\scheduler.h
+.\objects\rgb_led.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h

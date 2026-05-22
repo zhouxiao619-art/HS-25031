@@ -386,18 +386,18 @@ void cpu_enter_deepsleep()
     xc_pwr_pwrkey_init();
 	   xc_wdt_reload();
     //gpio27上拉,gpio4下拉
-    xc_gpio_pull_config(GPIO_27, GPIO_PULLUP);
+    xc_gpio_pull_config(GPIO_5, GPIO_PULLUP);
 //	printf("xc_pwr_pwrkey_init\n");
 //    printf("gpio27=%d******************************************-2\n",xc_gpio_read_pin(GPIO_27));
 //     printf("gpio4=%d******************************************-2\n",xc_gpio_read_pin(GPIO_4));
    // ????????:swck????????(????????)
-   xc_pwr_pwrkey_deepsleep_wake_config(GPIO_27, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); //????? 
+   xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); 
 //	printf("LOW_POWER_WAKE\n");
 	rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
     xc_pwr_pwrkey_deepsleep_wake_config(GPIO_4, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); //????? 
 rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 
-xc_pwr_pwrkey_deepsleep_wake_config(GPIO_16, DEEP_SLEEP_GPIO_WAKE_HIGH_LEVEL); //????? 
+xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_HIGH_LEVEL);
 rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 //    printf("GPIO_4\n");
 	  delay_ms(500);

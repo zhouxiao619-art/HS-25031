@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu May 21 19:07:32 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri May 22 08:30:06 2026
 <BR><P>
 <H3>Maximum Stack Usage =        792 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -260,8 +260,8 @@ Global Symbols
 <LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode (via Veneer)
 <LI><a href="#[19f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_us_to_ticks (via Veneer)
 <LI><a href="#[195]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set (via Veneer)
-<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average (via Veneer)
 <LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period (via Veneer)
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average (via Veneer)
 </UL>
 
 <P><STRONG><a name="[236]"></a>__aeabi_idiv</STRONG> (Thumb, 0 bytes, Stack size 8 bytes, aeabi_sdiv.o(.text), UNUSED)
@@ -2389,7 +2389,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 </UL>
 
-<P><STRONG><a name="[166]"></a>motor_update</STRONG> (Thumb, 96 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
+<P><STRONG><a name="[166]"></a>motor_update</STRONG> (Thumb, 100 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = motor_update &rArr; motor_enter_phase
 </UL>
 <BR>[Calls]<UL><LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
@@ -2437,9 +2437,9 @@ Global Symbols
 <P><STRONG><a name="[124]"></a>nvds_init</STRONG> (Thumb, 48 bytes, Stack size 8 bytes, nvds.o(i.nvds_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = nvds_init &rArr; nvds_is_magic_number_ok &rArr; memcmp
 </UL>
-<BR>[Calls]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
-<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
+<BR>[Calls]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
 <LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_fota_env_addr
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
 </UL>
 <BR>[Called By]<UL><LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init
 </UL>
@@ -2462,9 +2462,9 @@ Global Symbols
 <P><STRONG><a name="[16e]"></a>nvds_purge</STRONG> (Thumb, 98 bytes, Stack size 40 bytes, nvds.o(i.nvds_purge))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = nvds_purge &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
-<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
+<BR>[Calls]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
 <LI><a href="#[9d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
+<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
 </UL>
@@ -2472,9 +2472,9 @@ Global Symbols
 <P><STRONG><a name="[fe]"></a>nvds_put</STRONG> (Thumb, 202 bytes, Stack size 304 bytes, nvds.o(i.nvds_put))
 <BR><BR>[Stack]<UL><LI>Max Depth = 376<LI>Call Chain = nvds_put &rArr; nvds_purge &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
+<BR>[Calls]<UL><LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
+<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
 <LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
-<LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_save_peer_mac
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
@@ -2502,8 +2502,8 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = nvds_walk_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
 <LI><a href="#[168]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
+<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
 </UL>
 
 <P><STRONG><a name="[3f]"></a>nvds_write</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, nvds.o(i.nvds_write))
@@ -2591,7 +2591,7 @@ Global Symbols
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_central_apply_peer_mode
 </UL>
 
-<P><STRONG><a name="[167]"></a>rgb_led_update</STRONG> (Thumb, 92 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_led_update))
+<P><STRONG><a name="[167]"></a>rgb_led_update</STRONG> (Thumb, 104 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_led_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = rgb_led_update &rArr; rgb_show_color &rArr; rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
 <BR>[Calls]<UL><LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
@@ -2762,8 +2762,8 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = xc_adc_start_get_value &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average
-<LI><a href="#[18b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
+<BR>[Calls]<UL><LI><a href="#[18b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
+<LI><a href="#[d4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average
 <LI><a href="#[91]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage

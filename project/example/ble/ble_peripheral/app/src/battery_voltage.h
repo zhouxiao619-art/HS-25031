@@ -9,12 +9,13 @@
 #define __BATTERY_VOLTAGE_H__
 #include <stdint.h>
 #include <stdbool.h>
+#include "xc_drv_adc.h"
 
 /*------------------------------------------------------------------------------------
                                         Macros
  -------------------------------------------------------------------------------------*/
 // 电池电压检测相关配置
-#define BATTERY_CHANNEL       (ADC_ChannelTypeDef_t)6  // 电池电压检测ADC通道
+#define BATTERY_CHANNEL       ADC_CH15_PIN7  /* 电量 ADC：GPIO7 */
 #define VOLTAGE_R1            1000000.0f               // 分压电阻R1，单位：欧姆 (1MΩ)
 #define VOLTAGE_R2            100000.0f                // 分压电阻R2，单位：欧姆 (100kΩ)
 #define VOLTAGE_DIVIDER_RATIO ((VOLTAGE_R1 + VOLTAGE_R2) / VOLTAGE_R2) // 分压比：(R1+R2)/R2

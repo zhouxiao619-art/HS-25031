@@ -16,6 +16,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 // 系统统一时基（单位：10ms）
 // 由 scheduler.c 内 TIMER1 中断按固定节拍更新

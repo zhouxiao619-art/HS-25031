@@ -6,13 +6,13 @@
 #include "xc_drv_gpio.h" // 你现有的GPIO接口声明处
 
 // —— 配置 ——
-// 用到的 6 根 GPIO（与你工程中对应的 GPIO_n 常量一致）
+// 数码管矩阵脚（GPIO6/10 已用于 BAT/CHE，段选改到 16/17）
 #define SEG_PIN_1  GPIO_3
-#define SEG_PIN_2  GPIO_6
-#define SEG_PIN_3  GPIO_7
+#define SEG_PIN_2  GPIO_16
+#define SEG_PIN_3  GPIO_21   /* GPIO7 已用于电量 ADC */
 #define SEG_PIN_4  GPIO_8
 #define SEG_PIN_5  GPIO_9
-#define SEG_PIN_6  GPIO_10
+#define SEG_PIN_6  GPIO_17
 
 #define SEG_PIN_COUNT 6
 #define SEG_DIGIT_COUNT 3

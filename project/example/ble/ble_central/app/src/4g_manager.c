@@ -13,6 +13,9 @@
  ------------------------------------------------------------------------------------*/
 #include "4g_manager.h"
 #include "uart_driver.h"
+
+/* 4G 开机键（GPIO5 为用户按键，改接 GPIO27） */
+#define G4_MODEM_PWRKEY_GPIO    27
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -44,9 +47,9 @@ typedef enum {
     POWER_STATE_BOOST_KEY_HOLD,     // 升压按键保持（28ms）
     POWER_STATE_BOOST_KEY_RELEASE,  // 升压按键释放（SWCK(GPIO_12)拉高）
     POWER_STATE_WAIT_BOOST_STABLE,  // 等待升压稳定（200ms）
-    POWER_STATE_POWER_KEY_PRESS,    // 步骤3：开机按键按下（GPIO_5拉低）
+    POWER_STATE_POWER_KEY_PRESS,    // 步骤3：4G 开机键按下（GPIO27 拉低）
     POWER_STATE_POWER_KEY_HOLD,     // 开机按键保持（2000ms）
-    POWER_STATE_POWER_KEY_RELEASE,  // 开机按键释放（GPIO_5拉高）
+    POWER_STATE_POWER_KEY_RELEASE,  // 4G 开机键释放（拉高）
     POWER_STATE_WAIT_POWER_ON,      // 等待4G模块开机完成（200ms）
     POWER_STATE_WAIT_STARTUP_MSG,   // 等待并清空4G模块启动信息（1500ms）
     POWER_STATE_COMPLETE             // 电源开启完成
@@ -327,10 +330,8 @@ static bool g4_power_sequence_process(void)
             break;
             
         case POWER_STATE_POWER_KEY_PRESS:
-            // 步骤3：开机按键按下（GPIO_5拉低）
-            xc_gpio_direction_config(GPIO_5, GPIO_DIR_OUTPUT);
-            xc_gpio_write_pin(GPIO_5, GPIO_PIN_RESET);
-            // printf("4G: Power key pressed (GPIO_5)\r\n");
+            xc_gpio_direction_config(G4_MODEM_PWRKEY_GPIO, GPIO_DIR_OUTPUT);
+            xc_gpio_write_pin(G4_MODEM_PWRKEY_GPIO, GPIO_PIN_RESET);
             g_power_state = POWER_STATE_POWER_KEY_HOLD;
             g_power_state_start_tick = tick;
             break;
@@ -344,8 +345,7 @@ static bool g4_power_sequence_process(void)
             break;
             
         case POWER_STATE_POWER_KEY_RELEASE:
-            // 开机按键释放（GPIO_5拉高）
-            xc_gpio_write_pin(GPIO_5, GPIO_PIN_SET);
+            xc_gpio_write_pin(G4_MODEM_PWRKEY_GPIO, GPIO_PIN_SET);
             // printf("4G: Power key released\r\n");
             g_power_state = POWER_STATE_WAIT_POWER_ON;
             g_power_state_start_tick = tick;

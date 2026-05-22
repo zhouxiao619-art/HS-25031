@@ -28,8 +28,8 @@
 
 
 
-#define CHE_PIN  6   //TP445
- #define BAT_PIN  0    // 充电仓电源检测：高=在仓(睡眠)，低=离开(唤醒)
+#define CHE_PIN  10    /* GPIO10：充电状态 TP445 */
+#define BAT_PIN  6     /* GPIO6：充电线/电源接入 */
 
 volatile bool rf_send_timer_flag    = false;
 extern uint32_t led_set;
@@ -226,7 +226,7 @@ void callback(KeyIntEventType_t event)
          }
      }
  
-     // 仅灯光模式下：GPIO6(CHE_PIN)持续高电平1秒则进入深度睡眠
+     // 仅灯光模式下：GPIO10(CHE) 持续高电平 1s 则进入深度睡眠
      if (s_lights_only_mode) {
          static uint16_t che_high_start_tick = 0xFFFE;
          static bool     che_sleep_triggered = false;
@@ -354,6 +354,20 @@ int app_business_init(void)
     
     // 统一在初始化阶段读取一次NVDS状态（后续仅使用全局变量）
     ble_data_handler_init_nvds_state();
+
+    {
+        GPIO_InitCfg_t chg_cfg = {0};
+        chg_cfg.Mux     = GPIO_Mux0;
+        chg_cfg.FunSel  = GPIO_Dx;
+        chg_cfg.Int     = NOT_INT;
+        chg_cfg.Pin     = CHE_PIN;
+        chg_cfg.Pull    = GPIO_PULLUP;
+        chg_cfg.Dir     = GPIO_DIR_INPUT;
+        xc_gpio_init(&chg_cfg);
+        chg_cfg.Pin  = BAT_PIN;
+        chg_cfg.Pull = GPIO_PULLDOWN;
+        xc_gpio_init(&chg_cfg);
+    }
 
     Key_Int_Init(KEY_INT_PIN);
     Key_Int_SetCallback(callback);

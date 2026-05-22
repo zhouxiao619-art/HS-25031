@@ -37,8 +37,8 @@
 #include "nvds.h"
 #endif
 #define CHECK_PIN 4
-#define CHE_PIN  17     // 充电状态检测（上拉输入）：低=充电中/闪烁，低→高=充满/关灯 
-#define BAT_PIN  16    //检测充电线是否连接
+#define CHE_PIN  10    /* GPIO10：充电状态 TP445，低=充电中，低→高=充满 */
+#define BAT_PIN  6     /* GPIO6：充电线/电源接入 */
 
 // 设备名称（用于 NVDS_TAG_DEVICE_NAME=0x02，和 app_task.c/app_load_target_name() 对齐）
 #if (NVDS_SUPPORT)
@@ -387,7 +387,7 @@ int app_business_init(void)
  // 初始化充电状态检测引脚（CHE_PIN和BAT_PIN）
  {
      GPIO_InitCfg_t gpio_cfg = {0};
-     // 配置CHE_PIN (GPIO_17) 为上拉输入：低=充电中，低→高=充满
+     // 配置 CHE (GPIO10) 为上拉输入：低=充电中，低→高=充满
      gpio_cfg.Pin = CHE_PIN;
      gpio_cfg.Mux = GPIO_Mux0;
      gpio_cfg.FunSel = GPIO_Dx;
@@ -396,14 +396,14 @@ int app_business_init(void)
      gpio_cfg.Int = NOT_INT;
      xc_gpio_init(&gpio_cfg);
      
-     // 配置BAT_PIN (GPIO_16) 为输入模式，下拉输入以正确读取外部信号
+     // 配置 BAT (GPIO6) 为输入，下拉
      gpio_cfg.Pin = BAT_PIN;
      xc_gpio_init(&gpio_cfg);
 
     
  }                 
  //中断按键
-	 Key_Int_Init(27);
+	 Key_Int_Init(KEY_INT_PIN);
 	 Key_Int_SetCallback(callback);
      motor_init();
      motor_set_vibe_on_cb(motor_on_vibe_start_sync_peer);

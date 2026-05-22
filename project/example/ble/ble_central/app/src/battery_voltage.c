@@ -9,10 +9,10 @@
 
 // 充电状态检测引脚（与 app_business.c 保持一致）
 #ifndef CHE_PIN
-#define CHE_PIN 17
+#define CHE_PIN 10
 #endif
 #ifndef BAT_PIN
-#define BAT_PIN 16
+#define BAT_PIN 6
 #endif
 /*------------------------------------------------------------------------------------
                                      Global Variables

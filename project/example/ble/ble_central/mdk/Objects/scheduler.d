@@ -2,6 +2,7 @@
 .\objects\scheduler.o: ..\app\src\scheduler.h
 .\objects\scheduler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\scheduler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
+.\objects\scheduler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h
 .\objects\scheduler.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_timer.h
 .\objects\scheduler.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\scheduler.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\CMSIS\Device\xc6xxx.h

@@ -15,6 +15,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include <stddef.h>
 
 /** 业务统一时基，单位 10ms（motor/rgb/key，与 ble_central 的 tick 一致） */
 extern volatile uint16_t tick;

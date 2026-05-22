@@ -2,8 +2,8 @@
 .\objects\battery_voltage.o: ..\app\src\battery_voltage.h
 .\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdint.h
 .\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
-.\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_adc.h
+.\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\CMSIS\Device\xc6xxx.h
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\CMSIS\Device\xc65xx.h
 .\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\string.h
