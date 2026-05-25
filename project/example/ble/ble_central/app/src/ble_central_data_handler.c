@@ -172,6 +172,8 @@ void ble_central_on_gatt_ready(uint8_t conidx)
 
 int ble_central_request_mac_pair(uint8_t conidx)
 {
+    app_clear_peer_pairing();
+
     if (conidx == INVALID_DATA) {
         LOGI_ERR("[CENTRAL_DH] CMD2 req: not connected\r\n");
         return -1;

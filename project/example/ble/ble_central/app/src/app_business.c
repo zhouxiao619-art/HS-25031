@@ -236,7 +236,7 @@ void callback(KeyIntEventType_t event) {
         s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
         app_apply_vibe_profile(profile);
     } else if (event == KEY_INT_EVENT_LONG_PRESS) {
-        printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC pair req\r\n");
+        printf("KEY_INT_EVENT_LONG_PRESS -> clear pairing + CMD2 MAC req\r\n");
         (void)ble_central_request_mac_pair(app_env.master_conidx);
     }
 }

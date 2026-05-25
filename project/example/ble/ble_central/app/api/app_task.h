@@ -109,6 +109,8 @@ extern struct app_env_tag app_env;
 
 void app_save_peer_mac(const uint8_t *addr);
 bool app_peer_mac_is_saved(void);
+/** 清除配对信息并改按默认广播名扫描（长按重新配对前调用） */
+void app_clear_peer_pairing(void);
 
 /// Application environment structure
 struct app_env_tag

@@ -127,6 +127,31 @@ bool app_peer_mac_is_saved(void)
     return g_use_mac_connect && app_is_valid_target_addr(g_target_addr);
 }
 
+void app_clear_peer_pairing(void)
+{
+    g_use_mac_connect = false;
+    memset(g_target_addr, 0, sizeof(g_target_addr));
+    app_load_scan_name();
+
+#if (NVDS_SUPPORT)
+    (void)nvds_del(NVDS_TAG_PEER_BD_ADDRESS);
+    (void)nvds_del(NVDS_TAG_LTK);
+    (void)nvds_del(NVDS_TAG_PEER_IRK);
+    app_sec_env.bonded = false;
+    (void)nvds_put(NVDS_TAG_PERIPH_BONDED, NVDS_LEN_PERIPH_BONDED,
+                    (uint8_t *)&app_sec_env.bonded);
+#endif
+
+    /* 未连接时允许按广播名重新扫描/连接 */
+    if (!app_env.master_connected) {
+        connect_idle = true;
+        app_create_scan();
+        app_start_scan();
+    }
+
+    LOGI("pairing cleared, scan by name: %.*s\r\n", g_scan_name_len, g_scan_name);
+}
+
 static bool app_addr_matched(const uint8_t *addr)
 {
     if (addr == NULL) {
@@ -1026,7 +1051,10 @@ static uint8_t gapc_callback(ke_msg_id_t const msgid, void const *param,
             app_env.master_conidx    = INVALID_DATA;
             app_env.master_connected = false;
             connect_idle             = true;
-           // app_start_scan();
+            if (!g_use_mac_connect) {
+                app_create_scan();
+                app_start_scan();
+            }
         }
         #else
         app_start_init(0,NULL);

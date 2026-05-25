@@ -51,6 +51,7 @@ static int ble_validate_packet(const uint8_t *data, uint8_t len);
 static uint8_t ble_calc_checksum_sum(const uint8_t *data, uint8_t len_no_checksum);
 static int ble_pack_mode_frame(uint8_t *packet, uint8_t dir, uint8_t mode);
 static void ble_apply_mode(uint8_t mode);
+static void ble_clear_mac_paired(void);
 static int ble_pack_mac_pair_frame(uint8_t *packet, uint8_t dir,
                                    uint8_t mac_flag, const uint8_t *mac);
 static bool ble_mac_is_valid(const uint8_t *mac);
@@ -143,7 +144,8 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len)
             break;
         }
         if (data[4] == BLE_CMD2_MAC_REQ_FLAG) {
-            printf("[BLE_PROTOCOL] CMD2 MAC req from host\r\n");
+            printf("[BLE_PROTOCOL] CMD2 MAC req from host, clear old pair\r\n");
+            ble_clear_mac_paired();
             (void)ble_mac_pair_reply_to_host_req();
         } else if (data[4] == BLE_CMD2_MAC_RSP_FLAG) {
             g_mac_paired = true;
@@ -239,6 +241,14 @@ static int ble_pack_mode_frame(uint8_t *packet, uint8_t dir, uint8_t mode)
     packet[4] = mode;
     packet[11] = ble_calc_checksum_sum(packet, 11);
     return 0;
+}
+
+static void ble_clear_mac_paired(void)
+{
+    g_mac_paired = false;
+#if (NVDS_SUPPORT)
+    (void)nvds_del(BLE_MAC_PAIRED_NVDS_TAG);
+#endif
 }
 
 static void ble_apply_mode(uint8_t mode)
