@@ -318,12 +318,13 @@ void app_init()
                APP_DFLT_DEVICE_NAME_LEN);
         app_env.dev_name_len = APP_DFLT_DEVICE_NAME_LEN;
     }
-		app_business_init();
-    // Reset the stack
+    /* 先读 NVDS 配对 MAC，再 init 业务/灯效，避免已配对上电误显示绿灯 */
     app_load_scan_name();
     app_load_target_addr();
     LOGI("BLE connect: paired->MAC else name %.*s\r\n", g_scan_name_len,
          g_scan_name);
+    app_business_init();
+    // Reset the stack
     xc_ble_gapm_reset();
     for(uint8_t i  = 0;i<CONNECT_DEV_NUM;i++)
     {

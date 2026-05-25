@@ -17,7 +17,7 @@
 // 电池电压检测相关配置
 #define BATTERY_CHANNEL       ADC_CH15_PIN7  /* 电量 ADC：GPIO7 */
 #define VOLTAGE_R1            1000000.0f               // 分压电阻R1，单位：欧姆 (1MΩ)
-#define VOLTAGE_R2            100000.0f                // 分压电阻R2，单位：欧姆 (100kΩ)
+#define VOLTAGE_R2            1000000.0f                // 分压电阻R2，单位：欧姆 (100kΩ)
 #define VOLTAGE_DIVIDER_RATIO ((VOLTAGE_R1 + VOLTAGE_R2) / VOLTAGE_R2) // 分压比：(R1+R2)/R2
 #define VOLTAGE_CALIBRATION_FACTOR 0.998f          // 电压校准系数（根据实测：实测/MCU≈0.933）
 #define ADC_REF_VOLTAGE       3.0f                     // ADC参考电压
