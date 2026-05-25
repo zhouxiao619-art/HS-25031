@@ -653,12 +653,26 @@ void battery_check_task()
             low_battery_blink_triggered = false;  // 重置触发标志，允许充电后重新触发
         }*/
     } else {
+        /* 未入仓：电量 0% 且电压确已触底 → 关机深睡（入仓/仅灯光由 charging 任务处理） */
+        if (!s_lights_only_mode && g_battery_level ) {
+            printf("[BATT] 0%%, enter deepsleep\r\n");
+            rgb_led_set_effect(RGB_EFFECT_OFF);
+            motor_set_mode(MOTOR_MODE_STANDBY);
+            cpu_enter_deepsleep();
+            return;
+        }
+
         // 未充电状态下的电量检测
         // 检测电量状态变化
         bool is_critical_low = (g_battery_level <= 5);      // 严重低电（<=5%）
         bool is_low_battery = (g_battery_level <= 30);      // 低电（<=30%）
         bool was_critical_low = (last_battery_level <= 5);  // 上次是否严重低电
         bool was_low_battery = (last_battery_level <= 30);  // 上次是否低电
+        (void)is_critical_low;
+        (void)is_low_battery;
+        (void)was_critical_low;
+        (void)was_low_battery;
+        (void)low_battery_blink_triggered;
         /*
         if (is_critical_low) {
             // 严重低电（<=5%）：持续闪烁
@@ -692,6 +706,7 @@ void battery_check_task()
                 low_battery_blink_triggered = false;  // 重置触发标志，允许下次低电时重新触发
             }
         }*/
+        last_battery_level = g_battery_level;
     }
 }
 /*------------------------------------------------------------------------------------

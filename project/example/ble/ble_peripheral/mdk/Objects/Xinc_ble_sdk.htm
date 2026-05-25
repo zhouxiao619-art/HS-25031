@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon May 25 18:59:18 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon May 25 20:12:41 2026
 <BR><P>
 <H3>Maximum Stack Usage =        680 bytes + Unknown(Functions without stacksize, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -962,6 +962,7 @@ Global Symbols
 <LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_data_handler_init_nvds_state
 <LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;charging_Status_detection
 <LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;callback
+<LI><a href="#[6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_check_task
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_stop
 <LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_start
@@ -1830,11 +1831,15 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 </UL>
 
-<P><STRONG><a name="[6]"></a>battery_check_task</STRONG> (Thumb, 8 bytes, Stack size 8 bytes, app_business.o(i.battery_check_task))
+<P><STRONG><a name="[6]"></a>battery_check_task</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, app_business.o(i.battery_check_task))
 <BR><BR>[Stack]<UL><LI>Max Depth = 240 + Unknown Stack Size
 <LI>Call Chain = battery_check_task &rArr; read_battery_level &rArr; read_battery_voltage &rArr; xc_adc_start_get_value &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_level
+<BR>[Calls]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
+<LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_set_effect
+<LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_level
+<LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_set_mode
+<LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_business.o(.data)
 </UL>
@@ -2018,6 +2023,7 @@ Global Symbols
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
+<LI><a href="#[6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_check_task
 <LI><a href="#[a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;standby_shutdown_task
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_lights_only_process
 </UL>
@@ -2179,6 +2185,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_link_ready
 <LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;callback
+<LI><a href="#[6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_check_task
 <LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_refresh_service_state
 <LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_lights_only_enter
 </UL>
@@ -2409,6 +2416,7 @@ Global Symbols
 <LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_end
 <LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_link_ready
 <LI><a href="#[43]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;callback
+<LI><a href="#[6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_check_task
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode
 <LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_refresh_service_state
 <LI><a href="#[d3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_start

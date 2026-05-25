@@ -46,7 +46,6 @@ extern void cpu_enter_deepsleep(void);
 
 #define CHE_PIN  10    /* GPIO10：充电状态 TP445，低=充电中 */
 #define BAT_PIN  6     /* GPIO6：充电线/电源接入 */
-
 volatile bool rf_send_timer_flag    = false;
 extern uint32_t led_set;
 extern uint8_t adc_read_stats;
@@ -557,12 +556,13 @@ static void motor_rgb_task_process(void)
 void battery_check_task()
 {
     read_battery_level();
-    // 电量低于5%时开启闪烁提示
-    if (g_battery_level <= 5) {
-//        breathing_light_set_low_battery_lock(true);
-//        breathing_light_set_mode(BREATHING_MODE_BLINK);
-    } else {
- //       breathing_light_set_low_battery_lock(false);
+
+    if (!s_lights_only_mode && g_battery_level == 0 ) {
+        printf("[BATT] 0%%, enter deepsleep\r\n");
+        rgb_led_set_effect(RGB_EFFECT_OFF);
+        motor_set_mode(MOTOR_MODE_STANDBY);
+        cpu_enter_deepsleep();
+        return;
     }
 }
 /*------------------------------------------------------------------------------------
