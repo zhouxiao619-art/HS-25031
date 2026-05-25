@@ -114,6 +114,9 @@ static int therm_write_packet(uint8_t conidx, const uint8_t *pkt)
 
 void ble_central_apply_peer_mode(uint8_t mode)
 {
+    if (app_ble_pairing_indication_active()) {
+        return;
+    }
     switch (mode) {
     case 0:
         motor_set_mode_force(MOTOR_MODE_CONTINUOUS);
@@ -172,6 +175,7 @@ void ble_central_on_gatt_ready(uint8_t conidx)
 
 int ble_central_request_mac_pair(uint8_t conidx)
 {
+    app_ble_pairing_indication_start();
     app_clear_peer_pairing();
 
     if (conidx == INVALID_DATA) {
@@ -212,6 +216,7 @@ void ble_central_data_handler_on_att_val_evt(uint8_t conidx, uint8_t user_lid,
             /* 从机按键：同步主机显示与轮询索引，不再回写 CMD1 */
             ble_central_apply_peer_mode(mode);
             app_vibe_sync_from_ble_mode(mode);
+            app_ble_suppress_peer_phase_sync();
         }
         return;
     }
@@ -222,6 +227,7 @@ void ble_central_data_handler_on_att_val_evt(uint8_t conidx, uint8_t user_lid,
              data[5], data[6], data[7], data[8], data[9], data[10]);
         app_save_peer_mac(&data[5]);
         (void)ble_central_data_handler_send_cmd2_mac_ack(conidx);
+        app_ble_pairing_indication_stop();
     }
 }
 

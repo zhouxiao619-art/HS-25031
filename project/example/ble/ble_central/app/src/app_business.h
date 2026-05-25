@@ -74,4 +74,15 @@ void app_ble_vibe_on_waiting(void);
 /** 链路就绪：自动进入 CMD1 模式1，允许短按切档 */
 void app_ble_vibe_on_link_ready(void);
 
+/** 配对进行中：红灯闪烁，暂停短按切档 */
+void app_ble_pairing_indication_start(void);
+
+/** 配对结束：恢复配对前的灯效/按键状态 */
+void app_ble_pairing_indication_stop(void);
+
+bool app_ble_pairing_indication_active(void);
+
+/** 从机 CMD1 上行改模式后，短时禁止主机交替震相下发 CMD1（防滞后包拉回旧档） */
+void app_ble_suppress_peer_phase_sync(void);
+
 #endif /* _APP_BUSINESS_H_ */

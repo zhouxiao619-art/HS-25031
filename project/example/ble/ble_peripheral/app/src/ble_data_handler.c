@@ -145,6 +145,7 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len)
         }
         if (data[4] == BLE_CMD2_MAC_REQ_FLAG) {
             printf("[BLE_PROTOCOL] CMD2 MAC req from host, clear old pair\r\n");
+            app_ble_pairing_indication_start();
             ble_clear_mac_paired();
             (void)ble_mac_pair_reply_to_host_req();
         } else if (data[4] == BLE_CMD2_MAC_RSP_FLAG) {
@@ -156,6 +157,7 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len)
             }
 #endif
             printf("[BLE_PROTOCOL] CMD2 MAC pair ack from host, paired=1\r\n");
+            app_ble_pairing_indication_stop();
         }
     } break;
     default:

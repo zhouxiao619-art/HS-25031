@@ -132,4 +132,10 @@ void app_ble_vibe_on_waiting(void);
 
 void app_ble_vibe_on_link_ready(void);
 
+void app_ble_pairing_indication_start(void);
+
+void app_ble_pairing_indication_stop(void);
+
+bool app_ble_pairing_indication_active(void);
+
 #endif /* _APP_BUSINESS_H_ */

@@ -8,7 +8,22 @@
 #include "rgb_led.h"
 #include "motor_driver.h"
 #include "scheduler.h"
+#include "xc_drv_gpio.h"
 #include <stdio.h>
+
+/** 从机上电检测后 reclaim GPIO12(PWM2 蓝) 为 PWM 输出 */
+static void rgb_periph_reclaim_blue_pin(void)
+{
+    GPIO_InitCfg_t gpio_cfg = {0};
+
+    gpio_cfg.Pin    = RGB_LED_PIN_B;
+    gpio_cfg.Mux    = GPIO_Mux3;
+    gpio_cfg.Dir    = GPIO_DIR_OUTPUT;
+    gpio_cfg.Pull   = GPIO_NOPULL;
+    gpio_cfg.Int    = NOT_INT;
+    gpio_cfg.FunSel = GPIO_Dx;
+    xc_gpio_init(&gpio_cfg);
+}
 
 #define RGB_PWM_ACC              1000U
 #define RGB_PWM_PERIOD           79U
@@ -81,7 +96,7 @@ static void rgb_color_to_levels(rgb_color_t color, rgb_level_t *lv)
 
     switch (color) {
     case RGB_COLOR_WHITE:
-        lv->r = 850;
+        lv->r = 750;
         lv->g = 850;
         lv->b = 850;
         break;
@@ -95,6 +110,10 @@ static void rgb_color_to_levels(rgb_color_t color, rgb_level_t *lv)
         break;
     case RGB_COLOR_RED:
         lv->r = RGB_PWM_ACC;
+        break;
+    case RGB_COLOR_ORANGE:
+        lv->r = RGB_PWM_ACC;
+        lv->g = 420;
         break;
     case RGB_COLOR_YELLOW:
         lv->r = RGB_PWM_ACC;
@@ -115,6 +134,7 @@ static void rgb_show_color(rgb_color_t color)
 
 void rgb_led_init(void)
 {
+    rgb_periph_reclaim_blue_pin();
     rgb_pwm_init_channel(RGB_PWM_IDX_R, RGB_LED_PIN_R);
     rgb_pwm_init_channel(RGB_PWM_IDX_G, RGB_LED_PIN_G);
     rgb_pwm_init_channel(RGB_PWM_IDX_B, RGB_LED_PIN_B);
@@ -130,7 +150,7 @@ void rgb_led_init(void)
 
 void rgb_led_set_effect(rgb_effect_t effect)
 {
-    if (effect > RGB_EFFECT_SOLID_COLOR) {
+    if (effect > RGB_EFFECT_ORANGE_BLINK) {
         effect = RGB_EFFECT_OFF;
     }
     s_effect = effect;
@@ -191,6 +211,14 @@ void rgb_led_update(void)
 
     case RGB_EFFECT_SOLID_COLOR:
         rgb_show_color(s_solid_color);
+        return;
+
+    case RGB_EFFECT_ORANGE_BLINK:
+        if (scheduler_tick_elapsed(tick, &s_blink_phase_start) >= RGB_WHITE_BLINK_HALF_TICKS) {
+            s_blink_phase_start = tick;
+            s_blink_on = !s_blink_on;
+        }
+        rgb_show_color(s_blink_on ? RGB_COLOR_ORANGE : RGB_COLOR_OFF);
         return;
 
     default:

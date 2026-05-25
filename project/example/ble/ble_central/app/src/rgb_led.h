@@ -30,12 +30,18 @@
 #define RGB_PWM_IDX_G          PWM5_IDX
 #define RGB_PWM_IDX_B          PWM2_IDX
 
+/* 白灯混色（主从共用基准；从机在 rgb_led.c 可微调 B 以贴近主机观感） */
+#define RGB_LEVEL_WHITE_R      850U
+#define RGB_LEVEL_WHITE_G      850U
+#define RGB_LEVEL_WHITE_B      850U
+
 typedef enum {
     RGB_COLOR_OFF = 0,
     RGB_COLOR_WHITE,
     RGB_COLOR_BLUE,
     RGB_COLOR_PINK,
     RGB_COLOR_RED,
+    RGB_COLOR_ORANGE,
     RGB_COLOR_YELLOW,
 } rgb_color_t;
 
@@ -46,6 +52,7 @@ typedef enum {
     RGB_EFFECT_WHITE_SOLID,
     RGB_EFFECT_WHITE_BLINK,
     RGB_EFFECT_SOLID_COLOR,
+    RGB_EFFECT_ORANGE_BLINK, /* 配对进行中 */
 } rgb_effect_t;
 
 void rgb_led_init(void);

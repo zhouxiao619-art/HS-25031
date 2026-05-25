@@ -1910,9 +1910,9 @@
       </Doc>
       <Doc>
         <Name>..\app\src\ble_data_handler.c</Name>
-        <ColumnNumber>11</ColumnNumber>
-        <TopLine>232</TopLine>
-        <CurrentLine>264</CurrentLine>
+        <ColumnNumber>8</ColumnNumber>
+        <TopLine>234</TopLine>
+        <CurrentLine>266</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>
@@ -2090,9 +2090,9 @@
       </Doc>
       <Doc>
         <Name>..\app\src\motor_driver.c</Name>
-        <ColumnNumber>0</ColumnNumber>
-        <TopLine>7</TopLine>
-        <CurrentLine>33</CurrentLine>
+        <ColumnNumber>43</ColumnNumber>
+        <TopLine>55</TopLine>
+        <CurrentLine>76</CurrentLine>
         <Folding>1</Folding>
         <ContractedFolders></ContractedFolders>
         <PaneID>0</PaneID>

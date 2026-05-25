@@ -89,6 +89,17 @@ static const vibe_profile_t s_vibe_click_cycle[] = {
 static uint8_t s_vibe_click_idx;
 static bool s_ble_link_mode_applied = false;
 
+#define APP_PAIRING_IND_MS           8000U
+#define APP_PAIRING_IND_TASK_PERIOD  10U
+
+static bool s_pairing_ind_active;
+static bool s_pairing_restore_vibe_key;
+static rgb_effect_t s_pairing_restore_rgb;
+static uint32_t s_pairing_remain_ms;
+
+/** 从机上行切档后抑制主机震相同步 CMD1 的时长（10ms tick，80=800ms） */
+static uint16_t s_peer_phase_sync_suppress_ticks;
+
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
 static void app_apply_vibe_profile(const vibe_profile_t *profile);
 
@@ -107,12 +118,20 @@ static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
     }
 }
 
+void app_ble_suppress_peer_phase_sync(void)
+{
+    s_peer_phase_sync_suppress_ticks = 80;
+}
+
 /** 主机交替模式进入震相：下发 CMD1 让从机复位到停相（反相） */
 static void motor_on_vibe_start_sync_peer(void)
 {
     motor_mode_t motor = motor_get_mode();
     uint8_t ble_mode;
 
+    if (s_peer_phase_sync_suppress_ticks > 0) {
+        return;
+    }
     if (!s_ble_link_mode_applied || !g_app_vibe_key_enabled) {
         return;
     }
@@ -137,8 +156,79 @@ static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
 volatile bool g_app_standby_mode = false;
 volatile bool g_app_vibe_key_enabled = false;
 
+static void app_rgb_sync_to_current_motor(void)
+{
+    motor_mode_t m = motor_get_mode();
+
+    for (uint8_t i = 0; i < VIBE_CLICK_CYCLE_CNT; i++) {
+        if (s_vibe_click_cycle[i].motor == m) {
+            rgb_led_set_effect(s_vibe_click_cycle[i].rgb);
+            return;
+        }
+    }
+}
+
+static void app_ble_pairing_indication_end(bool restore_rgb)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    s_pairing_ind_active = false;
+    s_pairing_remain_ms = 0;
+    if (!restore_rgb) {
+        return;
+    }
+    g_app_vibe_key_enabled = s_pairing_restore_vibe_key;
+    if (g_app_vibe_key_enabled) {
+        app_rgb_sync_to_current_motor();
+    } else {
+        rgb_led_set_effect(s_pairing_restore_rgb);
+    }
+}
+
+void app_ble_pairing_indication_start(void)
+{
+    if (!s_pairing_ind_active) {
+        s_pairing_restore_rgb = rgb_led_get_effect();
+        s_pairing_restore_vibe_key = g_app_vibe_key_enabled;
+        g_app_vibe_key_enabled = false;
+    }
+    s_pairing_ind_active = true;
+    s_pairing_remain_ms = APP_PAIRING_IND_MS;
+    rgb_led_set_effect(RGB_EFFECT_ORANGE_BLINK);
+    printf("[PAIR] indication start (orange blink)\r\n");
+}
+
+void app_ble_pairing_indication_stop(void)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    app_ble_pairing_indication_end(true);
+    printf("[PAIR] indication stop, restore rgb\r\n");
+}
+
+bool app_ble_pairing_indication_active(void)
+{
+    return s_pairing_ind_active;
+}
+
+static void app_ble_pairing_indication_tick(void)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    if (s_pairing_remain_ms <= APP_PAIRING_IND_TASK_PERIOD) {
+        printf("[PAIR] indication timeout\r\n");
+        app_ble_pairing_indication_stop();
+        return;
+    }
+    s_pairing_remain_ms -= APP_PAIRING_IND_TASK_PERIOD;
+}
+
 void app_ble_vibe_on_waiting(void)
 {
+    app_ble_pairing_indication_end(false);
     g_app_vibe_key_enabled = false;
     g_app_standby_mode = false;
     s_ble_link_mode_applied = false;
@@ -186,7 +276,7 @@ static void standby_shutdown_task(void)
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
-    if (profile == NULL) {
+    if (profile == NULL || s_pairing_ind_active) {
         return;
     }
     motor_set_mode(profile->motor);
@@ -219,7 +309,8 @@ static void app_apply_vibe_profile(const vibe_profile_t *profile)
 void app_vibe_sync_from_ble_mode(uint8_t mode)
 {
     int8_t idx = ble_cmd1_to_cycle_idx(mode);
-    if (idx < 0) {
+
+    if (idx < 0 || s_pairing_ind_active) {
         return;
     }
     s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
@@ -258,6 +349,10 @@ void app_ble_connection_update(bool connected)
 
 static void motor_rgb_task_process(void)
 {
+    app_ble_pairing_indication_tick();
+    if (s_peer_phase_sync_suppress_ticks > 0) {
+        s_peer_phase_sync_suppress_ticks--;
+    }
     motor_update();
     rgb_led_update();
 }

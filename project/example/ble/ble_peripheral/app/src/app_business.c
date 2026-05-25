@@ -78,6 +78,18 @@ static const vibe_profile_t s_vibe_click_cycle[] = {
 #define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
 static uint8_t s_vibe_click_idx;
 
+#define APP_PAIRING_IND_MS           8000U
+#define APP_PAIRING_IND_TASK_PERIOD  10U
+
+static bool s_pairing_ind_active;
+static bool s_pairing_restore_vibe_key;
+static rgb_effect_t s_pairing_restore_rgb;
+static uint32_t s_pairing_remain_ms;
+
+/** 本机按键上行 CMD1 后，短时忽略主机旧模式下行（10ms tick） */
+static uint8_t s_local_cmd1_guard_mode;
+static uint16_t s_local_cmd1_guard_ticks;
+
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
 
 static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
@@ -106,11 +118,85 @@ static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
 volatile bool g_app_standby_mode = false;
 volatile bool g_app_vibe_key_enabled = false;
 
+static void app_rgb_sync_to_current_motor(void)
+{
+    motor_mode_t m = motor_get_mode();
+
+    for (uint8_t i = 0; i < VIBE_CLICK_CYCLE_CNT; i++) {
+        if (s_vibe_click_cycle[i].motor == m) {
+            rgb_led_set_effect(s_vibe_click_cycle[i].rgb);
+            return;
+        }
+    }
+}
+
+static void app_ble_pairing_indication_end(bool restore_rgb)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    s_pairing_ind_active = false;
+    s_pairing_remain_ms = 0;
+    if (!restore_rgb) {
+        return;
+    }
+    g_app_vibe_key_enabled = s_pairing_restore_vibe_key;
+    if (g_app_vibe_key_enabled) {
+        app_rgb_sync_to_current_motor();
+    } else {
+        rgb_led_set_effect(s_pairing_restore_rgb);
+    }
+}
+
+void app_ble_pairing_indication_start(void)
+{
+    if (s_lights_only_mode) {
+        return;
+    }
+    if (!s_pairing_ind_active) {
+        s_pairing_restore_rgb = rgb_led_get_effect();
+        s_pairing_restore_vibe_key = g_app_vibe_key_enabled;
+        g_app_vibe_key_enabled = false;
+    }
+    s_pairing_ind_active = true;
+    s_pairing_remain_ms = APP_PAIRING_IND_MS;
+    rgb_led_set_effect(RGB_EFFECT_ORANGE_BLINK);
+    printf("[PAIR] indication start (orange blink)\r\n");
+}
+
+void app_ble_pairing_indication_stop(void)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    app_ble_pairing_indication_end(true);
+    printf("[PAIR] indication stop, restore rgb\r\n");
+}
+
+bool app_ble_pairing_indication_active(void)
+{
+    return s_pairing_ind_active;
+}
+
+static void app_ble_pairing_indication_tick(void)
+{
+    if (!s_pairing_ind_active) {
+        return;
+    }
+    if (s_pairing_remain_ms <= APP_PAIRING_IND_TASK_PERIOD) {
+        printf("[PAIR] indication timeout\r\n");
+        app_ble_pairing_indication_stop();
+        return;
+    }
+    s_pairing_remain_ms -= APP_PAIRING_IND_TASK_PERIOD;
+}
+
 void app_ble_vibe_on_waiting(void)
 {
     if (s_lights_only_mode) {
         return;
     }
+    app_ble_pairing_indication_end(false);
     g_app_vibe_key_enabled = false;
     g_app_standby_mode = false;
     motor_set_mode(MOTOR_MODE_STANDBY);
@@ -155,7 +241,7 @@ static void standby_shutdown_task(void)
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
-    if (profile == NULL) {
+    if (profile == NULL || s_pairing_ind_active) {
         return;
     }
     motor_set_mode(profile->motor);
@@ -177,8 +263,17 @@ static void app_report_mode_to_host(motor_mode_t motor)
 void app_vibe_sync_from_ble_mode(uint8_t mode)
 {
     int8_t idx = ble_cmd1_to_cycle_idx(mode);
-    if (idx < 0) {
+
+    if (idx < 0 || s_pairing_ind_active) {
         return;
+    }
+    if (s_local_cmd1_guard_ticks > 0 && mode != s_local_cmd1_guard_mode) {
+        printf("[VIBE] ignore stale host CMD1=%d, local expect %d\r\n", mode,
+               (int)s_local_cmd1_guard_mode);
+        return;
+    }
+    if (s_local_cmd1_guard_ticks > 0 && mode == s_local_cmd1_guard_mode) {
+        s_local_cmd1_guard_ticks = 0;
     }
     s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
     motor_set_mode_force(s_vibe_click_cycle[idx].motor);
@@ -204,10 +299,13 @@ void callback(KeyIntEventType_t event)
         const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
         s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
         app_apply_vibe_profile_local(profile);
+        s_local_cmd1_guard_mode = motor_mode_to_ble_cmd1(profile->motor);
+        s_local_cmd1_guard_ticks = 80;
         printf("[VIBE] motor=%d rgb=%d\r\n", (int)profile->motor, (int)profile->rgb);
         app_report_mode_to_host(profile->motor);
     } else if (event == KEY_INT_EVENT_LONG_PRESS) {
         printf("KEY_INT_EVENT_LONG_PRESS -> CMD2 MAC uplink direct\r\n");
+        app_ble_pairing_indication_start();
         (void)ble_mac_pair_uplink_direct();
     }
 }
@@ -357,6 +455,10 @@ void app_business_task_exec(void)
 
 static void motor_rgb_task_process(void)
 {
+    app_ble_pairing_indication_tick();
+    if (s_local_cmd1_guard_ticks > 0) {
+        s_local_cmd1_guard_ticks--;
+    }
     motor_update();
     rgb_led_update();
 }
