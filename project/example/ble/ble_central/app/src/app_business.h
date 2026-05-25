@@ -68,6 +68,9 @@ extern volatile bool g_app_standby_mode;
 /** 为 true 时允许短按切换震动档位 */
 extern volatile bool g_app_vibe_key_enabled;
 
+/** 按配对/连接刷新绿灯提示或震动业务（主从统一入口） */
+void app_ble_refresh_service_state(void);
+
 /** 未连接/连接中：白灯闪烁，禁止短按切档 */
 void app_ble_vibe_on_waiting(void);
 

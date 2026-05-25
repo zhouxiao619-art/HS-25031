@@ -44,59 +44,41 @@ compiling sleep.c...
 ..\app\src\sleep.c(426): warning:  #111-D: statement is unreachable
   														printf("................................\n");
 ..\app\src\sleep.c: 4 warnings, 0 errors
-compiling key_interrupt.c...
-compiling ble_central_data_handler.c...
 compiling ringbuffer.c...
-compiling usr_client.c...
-..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
-      uint16_t status;
-..\app\src\usr_client.c: 1 warning, 0 errors
-compiling app_sec.c...
+compiling key_interrupt.c...
 compiling motor_driver.c...
 ..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
       PWM_InitCfg_t pwm_cfg = {0};
 ..\app\src\motor_driver.c: 1 warning, 0 errors
 compiling usr_server.c...
-compiling app_task.c...
-..\app\src\app_task.c(148): warning:  #223-D: function "app_create_scan" declared implicitly
-          app_create_scan();
-..\app\src\app_task.c(149): warning:  #223-D: function "app_start_scan" declared implicitly
-          app_start_scan();
-..\app\src\app_task.c(202): warning:  #223-D: function "app_start_init" declared implicitly
-      app_start_init(addr_type, (uint8_t *)addr);
-..\app\src\app_task.c(222): warning:  #223-D: function "app_start_init" declared implicitly
-      app_start_init(addr_type, (uint8_t *)addr);
-..\app\src\app_task.c(431): warning:  #159-D: declaration is incompatible with previous "app_create_scan"  (declared at line 148)
-  void app_create_scan(void)
-..\app\src\app_task.c(442): warning:  #159-D: declaration is incompatible with previous "app_start_scan"  (declared at line 149)
-  void app_start_scan(void)
-..\app\src\app_task.c(483): warning:  #159-D: declaration is incompatible with previous "app_start_init"  (declared at line 202)
-  void app_start_init(uint8_t addr_type, uint8_t *addr)
-..\app\src\app_task.c(921): warning:  #550-D: variable "connected"  was set but never used
-              bool connected = false;
-..\app\src\app_task.c: 8 warnings, 0 errors
+compiling usr_client.c...
+..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
+      uint16_t status;
+..\app\src\usr_client.c: 1 warning, 0 errors
+compiling app_sec.c...
+compiling ble_central_data_handler.c...
+compiling rgb_led.c...
+..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\rgb_led.c: 1 warning, 0 errors
 compiling arch_main.c...
 ..\app\src\arch_main.c(263): warning:  #223-D: function "rf_tx_power_set" declared implicitly
       rf_tx_power_set(TRANS_POWER_13_35DBM);
 ..\app\src\arch_main.c(440): warning:  #223-D: function "sleep_init" declared implicitly
   	  sleep_init();
 ..\app\src\arch_main.c: 2 warnings, 0 errors
-compiling rgb_led.c...
-..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\rgb_led.c: 1 warning, 0 errors
 compiling app_business.c...
 ..\app\src\4g_manager.h(202): warning:  #1-D: last line of file ends without a newline
    
-..\app\src\app_business.c(469): warning:  #177-D: variable "is_critical_low"  was declared but never referenced
+..\app\src\app_business.c(509): warning:  #177-D: variable "is_critical_low"  was declared but never referenced
           bool is_critical_low = (g_battery_level <= 5);      // 涓ラ噸浣庣數锛?<=5%锛?
-..\app\src\app_business.c(470): warning:  #177-D: variable "is_low_battery"  was declared but never referenced
+..\app\src\app_business.c(510): warning:  #177-D: variable "is_low_battery"  was declared but never referenced
           bool is_low_battery = (g_battery_level <= 30);      // 浣庣數锛?<=30%锛?
-..\app\src\app_business.c(471): warning:  #177-D: variable "was_critical_low"  was declared but never referenced
+..\app\src\app_business.c(511): warning:  #177-D: variable "was_critical_low"  was declared but never referenced
           bool was_critical_low = (last_battery_level <= 5);  // 涓婃鏄惁涓ラ噸浣庣數
-..\app\src\app_business.c(472): warning:  #177-D: variable "was_low_battery"  was declared but never referenced
+..\app\src\app_business.c(512): warning:  #177-D: variable "was_low_battery"  was declared but never referenced
           bool was_low_battery = (last_battery_level <= 30);  // 涓婃鏄惁浣庣數
-..\app\src\app_business.c(455): warning:  #177-D: variable "low_battery_blink_triggered"  was declared but never referenced
+..\app\src\app_business.c(495): warning:  #177-D: variable "low_battery_blink_triggered"  was declared but never referenced
       static bool low_battery_blink_triggered = false;  // 30%浣庣數闂儊宸茶Е鍙戞爣蹇?
 ..\app\src\app_business.c(63): warning:  #177-D: variable "gpio4_sample_pending"  was declared but never referenced
   static bool gpio4_sample_pending = false;
@@ -111,53 +93,71 @@ compiling app_business.c...
 ..\app\src\app_business.c(74): warning:  #177-D: variable "g_sn_loaded_from_nvds"  was declared but never referenced
   static bool g_sn_loaded_from_nvds = false;
 ..\app\src\app_business.c: 12 warnings, 0 errors
+compiling app_task.c...
+..\app\src\app_task.c(148): warning:  #223-D: function "app_create_scan" declared implicitly
+          app_create_scan();
+..\app\src\app_task.c(149): warning:  #223-D: function "app_start_scan" declared implicitly
+          app_start_scan();
+..\app\src\app_task.c(203): warning:  #223-D: function "app_start_init" declared implicitly
+      app_start_init(addr_type, (uint8_t *)addr);
+..\app\src\app_task.c(223): warning:  #223-D: function "app_start_init" declared implicitly
+      app_start_init(addr_type, (uint8_t *)addr);
+..\app\src\app_task.c(432): warning:  #159-D: declaration is incompatible with previous "app_create_scan"  (declared at line 148)
+  void app_create_scan(void)
+..\app\src\app_task.c(443): warning:  #159-D: declaration is incompatible with previous "app_start_scan"  (declared at line 149)
+  void app_start_scan(void)
+..\app\src\app_task.c(484): warning:  #159-D: declaration is incompatible with previous "app_start_init"  (declared at line 203)
+  void app_start_init(uint8_t addr_type, uint8_t *addr)
+..\app\src\app_task.c(922): warning:  #550-D: variable "connected"  was set but never used
+              bool connected = false;
+..\app\src\app_task.c: 8 warnings, 0 errors
 compiling xc_drv_clock.c...
-compiling xc_drv_systick.c...
 compiling xc_drv_gpio.c...
+compiling xc_drv_pwr.c...
+compiling xc_drv_systick.c...
+compiling xc_drv_uart.c...
+compiling xc_drv_bor.c...
 compiling xc_drv_timer.c...
 compiling xc_drv_wdt.c...
-compiling xc_drv_pwr.c...
-compiling xc_drv_bor.c...
-compiling xc_drv_uart.c...
 compiling xc_drv_adc.c...
 compiling xc_drv_fmc_spi.c...
 compiling xc_drv_pwm.c...
 compiling nvds.c...
+compiling xc_gap_api.c...
 compiling xc_gatt_client_api.c...
 compiling xc_gatt_server_api.c...
-compiling xc_gap_api.c...
 linking...
 .\Linker\cpu_xip.scat(21): warning: L6314W: No section matches pattern uread4.o(.text).
-Program Size: Code=34652 RO-data=2568 RW-data=864 ZI-data=2036  
+Program Size: Code=34856 RO-data=2568 RW-data=864 ZI-data=2036  
 Finished: 0 information, 1 warning and 0 error messages.
 After Build - User command #1: fromelf --bin --output=app.bin .\Objects\Xinc_ble_sdk.axf
 After Build - User command #2: .\output_tool\BAT\ge_ota.bat
 子目录或文件 output_bin 已经存在。
-Size of file: 37308 bytes.
-all_size=37308
-size:37308 PageCNT146
+Size of file: 37512 bytes.
+all_size=37512
+size:37512 PageCNT147
 dual_xip
-length:37640
-size:37640
+length:37896
+size:37896
 Addr:16000
-            Size:0x9200
+            Size:0x9300
             BAddr:0x12000
-            Acheck:0xafe5a340
+            Acheck:0x6c081e00
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
             Is xip ota?:1
 ota_data.bin success已复制         1 个文件。
-Size of file: 37308 bytes.
-all_size=37308
-size:37308 PageCNT146
+Size of file: 37512 bytes.
+all_size=37512
+size:37512 PageCNT147
 dual_xip
-length:37640
-size:37640
+length:37896
+size:37896
 Addr:16000
-            Size:0x9200
+            Size:0x9300
             BAddr:0x1e000
-            Acheck:0xafe5a340
+            Acheck:0x6c081e00
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
@@ -191,7 +191,7 @@ is_db=1
 is_th=0
 需要填充0个sector
 all_size:20000
-size: 37308
+size: 37512
 updata file success !
 已复制         1 个文件。
 ".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 31 Warning(s).

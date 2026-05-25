@@ -42,6 +42,7 @@ typedef enum {
     RGB_COLOR_PINK,
     RGB_COLOR_RED,
     RGB_COLOR_ORANGE,
+    RGB_COLOR_GREEN,
     RGB_COLOR_YELLOW,
 } rgb_color_t;
 
@@ -52,7 +53,9 @@ typedef enum {
     RGB_EFFECT_WHITE_SOLID,
     RGB_EFFECT_WHITE_BLINK,
     RGB_EFFECT_SOLID_COLOR,
-    RGB_EFFECT_ORANGE_BLINK, /* 配对进行中 */
+    RGB_EFFECT_ORANGE_BLINK,  /* 配对进行中 */
+    RGB_EFFECT_GREEN_BLINK,  /* 未配对：未连接 */
+    RGB_EFFECT_GREEN_SOLID,  /* 未配对：已连接 */
 } rgb_effect_t;
 
 void rgb_led_init(void);

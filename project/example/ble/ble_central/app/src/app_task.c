@@ -150,6 +150,7 @@ void app_clear_peer_pairing(void)
     }
 
     LOGI("pairing cleared, scan by name: %.*s\r\n", g_scan_name_len, g_scan_name);
+    app_ble_refresh_service_state();
 }
 
 static bool app_addr_matched(const uint8_t *addr)

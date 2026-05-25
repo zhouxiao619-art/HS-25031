@@ -158,6 +158,7 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len)
 #endif
             printf("[BLE_PROTOCOL] CMD2 MAC pair ack from host, paired=1\r\n");
             app_ble_pairing_indication_stop();
+            app_ble_refresh_service_state();
         }
     } break;
     default:
@@ -251,10 +252,15 @@ static void ble_clear_mac_paired(void)
 #if (NVDS_SUPPORT)
     (void)nvds_del(BLE_MAC_PAIRED_NVDS_TAG);
 #endif
+    app_ble_refresh_service_state();
 }
 
 static void ble_apply_mode(uint8_t mode)
 {
+    if (!ble_is_mac_paired()) {
+        printf("[BLE_PROTOCOL] CMD1 ignored (not paired), mode=%d\r\n", mode);
+        return;
+    }
     if (mode > BLE_MODE_MAX) {
         printf("[BLE_PROTOCOL] CMD1 invalid mode=%d\r\n", mode);
         return;

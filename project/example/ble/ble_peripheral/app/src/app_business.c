@@ -25,6 +25,7 @@
 #include "rgb_led.h"
 #include "key_interrupt.h"
 #include "usr_server.h"
+#include "app_task.h"
 
 extern void cpu_enter_deepsleep(void);
 
@@ -91,6 +92,17 @@ static uint8_t s_local_cmd1_guard_mode;
 static uint16_t s_local_cmd1_guard_ticks;
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
+
+static bool app_ble_is_paired(void)
+{
+    return ble_is_mac_paired();
+}
+
+static bool app_ble_link_connected(void)
+{
+    struct app_env_tag *env = get_app_env();
+    return env->slave_connected;
+}
 
 static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
 {
@@ -191,16 +203,39 @@ static void app_ble_pairing_indication_tick(void)
     s_pairing_remain_ms -= APP_PAIRING_IND_TASK_PERIOD;
 }
 
+void app_ble_refresh_service_state(void)
+{
+    if (s_lights_only_mode || s_pairing_ind_active) {
+        return;
+    }
+
+    if (!app_ble_is_paired()) {
+        g_app_vibe_key_enabled = false;
+        g_app_standby_mode = false;
+        motor_set_mode(MOTOR_MODE_STANDBY);
+        if (app_ble_link_connected()) {
+            rgb_led_set_effect(RGB_EFFECT_GREEN_SOLID);
+        } else {
+            rgb_led_set_effect(RGB_EFFECT_GREEN_BLINK);
+        }
+        return;
+    }
+
+    /* 已配对：未收到主机 CMD1 前保持白闪、马达待机 */
+    g_app_vibe_key_enabled = false;
+    g_app_standby_mode = false;
+    motor_set_mode(MOTOR_MODE_STANDBY);
+    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+    (void)usr_server_link_ready();
+}
+
 void app_ble_vibe_on_waiting(void)
 {
     if (s_lights_only_mode) {
         return;
     }
     app_ble_pairing_indication_end(false);
-    g_app_vibe_key_enabled = false;
-    g_app_standby_mode = false;
-    motor_set_mode(MOTOR_MODE_STANDBY);
-    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+    app_ble_refresh_service_state();
 }
 
 void app_ble_vibe_on_link_ready(void)
@@ -208,8 +243,14 @@ void app_ble_vibe_on_link_ready(void)
     if (s_lights_only_mode) {
         return;
     }
+    if (!app_ble_is_paired()) {
+        app_ble_refresh_service_state();
+        return;
+    }
     /* Notify 已开，仍白灯闪烁，等主机下发 CMD1 后再切模式（与主机同步） */
     g_app_vibe_key_enabled = false;
+    motor_set_mode(MOTOR_MODE_STANDBY);
+    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
     printf("[VIBE] BLE notify ready, wait host CMD1\r\n");
 }
 
@@ -241,7 +282,7 @@ static void standby_shutdown_task(void)
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
-    if (profile == NULL || s_pairing_ind_active) {
+    if (profile == NULL || s_pairing_ind_active || !app_ble_is_paired()) {
         return;
     }
     motor_set_mode(profile->motor);
@@ -264,7 +305,7 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
 {
     int8_t idx = ble_cmd1_to_cycle_idx(mode);
 
-    if (idx < 0 || s_pairing_ind_active) {
+    if (idx < 0 || s_pairing_ind_active || !app_ble_is_paired()) {
         return;
     }
     if (s_local_cmd1_guard_ticks > 0 && mode != s_local_cmd1_guard_mode) {

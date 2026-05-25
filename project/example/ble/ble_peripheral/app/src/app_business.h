@@ -128,6 +128,8 @@ extern volatile bool g_app_standby_mode;
 
 extern volatile bool g_app_vibe_key_enabled;
 
+void app_ble_refresh_service_state(void);
+
 void app_ble_vibe_on_waiting(void);
 
 void app_ble_vibe_on_link_ready(void);

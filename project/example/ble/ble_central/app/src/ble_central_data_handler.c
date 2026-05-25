@@ -114,7 +114,7 @@ static int therm_write_packet(uint8_t conidx, const uint8_t *pkt)
 
 void ble_central_apply_peer_mode(uint8_t mode)
 {
-    if (app_ble_pairing_indication_active()) {
+    if (app_ble_pairing_indication_active() || !app_peer_mac_is_saved()) {
         return;
     }
     switch (mode) {
@@ -228,6 +228,8 @@ void ble_central_data_handler_on_att_val_evt(uint8_t conidx, uint8_t user_lid,
         app_save_peer_mac(&data[5]);
         (void)ble_central_data_handler_send_cmd2_mac_ack(conidx);
         app_ble_pairing_indication_stop();
+        app_ble_refresh_service_state();
+        app_ble_vibe_on_link_ready();
     }
 }
 

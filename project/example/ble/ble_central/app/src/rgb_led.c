@@ -100,6 +100,9 @@ static void rgb_color_to_levels(rgb_color_t color, rgb_level_t *lv)
         lv->r = RGB_PWM_ACC;
         lv->g = 420;
         break;
+    case RGB_COLOR_GREEN:
+        lv->g = RGB_PWM_ACC;
+        break;
     case RGB_COLOR_YELLOW:
         lv->r = RGB_PWM_ACC;
         lv->g = 650;
@@ -134,7 +137,7 @@ void rgb_led_init(void)
 
 void rgb_led_set_effect(rgb_effect_t effect)
 {
-    if (effect > RGB_EFFECT_ORANGE_BLINK) {
+    if (effect > RGB_EFFECT_GREEN_SOLID) {
         effect = RGB_EFFECT_OFF;
     }
     s_effect = effect;
@@ -203,6 +206,18 @@ void rgb_led_update(void)
             s_blink_on = !s_blink_on;
         }
         rgb_show_color(s_blink_on ? RGB_COLOR_ORANGE : RGB_COLOR_OFF);
+        return;
+
+    case RGB_EFFECT_GREEN_BLINK:
+        if (scheduler_tick_elapsed(tick, &s_blink_phase_start) >= RGB_WHITE_BLINK_HALF_TICKS) {
+            s_blink_phase_start = tick;
+            s_blink_on = !s_blink_on;
+        }
+        rgb_show_color(s_blink_on ? RGB_COLOR_GREEN : RGB_COLOR_OFF);
+        return;
+
+    case RGB_EFFECT_GREEN_SOLID:
+        rgb_show_color(RGB_COLOR_GREEN);
         return;
 
     default:

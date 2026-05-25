@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 13:46:29 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 14:00:26 2026
 ;VERSION 0.2
 ;FILE app_business.o
 __asm___14_app_business_c_e7d2c479____REV16 <= USED 0
@@ -12,7 +12,6 @@ app_sec_remove_bond <= USED 0
 ;FILE app_task.o
 __asm___10_app_task_c_conn_dev____REV16 <= USED 0
 __asm___10_app_task_c_conn_dev____REVSH <= USED 0
-app_peer_mac_is_saved <= USED 0
 app_set_dev_name <= USED 0
 app_set_scan_rsp_data <= USED 0
 app_stop_advertising <= USED 0

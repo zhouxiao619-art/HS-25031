@@ -103,6 +103,16 @@ static uint16_t s_peer_phase_sync_suppress_ticks;
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
 static void app_apply_vibe_profile(const vibe_profile_t *profile);
 
+static bool app_ble_is_paired(void)
+{
+    return app_peer_mac_is_saved();
+}
+
+static bool app_ble_link_connected(void)
+{
+    return app_env.master_connected;
+}
+
 static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
 {
     switch (mode) {
@@ -226,19 +236,46 @@ static void app_ble_pairing_indication_tick(void)
     s_pairing_remain_ms -= APP_PAIRING_IND_TASK_PERIOD;
 }
 
+void app_ble_refresh_service_state(void)
+{
+    if (s_pairing_ind_active) {
+        return;
+    }
+
+    if (!app_ble_is_paired()) {
+        g_app_vibe_key_enabled = false;
+        g_app_standby_mode = false;
+        s_ble_link_mode_applied = false;
+        motor_set_mode(MOTOR_MODE_STANDBY);
+        if (app_ble_link_connected()) {
+            rgb_led_set_effect(RGB_EFFECT_GREEN_SOLID);
+        } else {
+            rgb_led_set_effect(RGB_EFFECT_GREEN_BLINK);
+        }
+        return;
+    }
+
+    if (!s_ble_link_mode_applied) {
+        g_app_vibe_key_enabled = false;
+        g_app_standby_mode = false;
+        motor_set_mode(MOTOR_MODE_STANDBY);
+        rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+    }
+}
+
 void app_ble_vibe_on_waiting(void)
 {
     app_ble_pairing_indication_end(false);
-    g_app_vibe_key_enabled = false;
-    g_app_standby_mode = false;
-    s_ble_link_mode_applied = false;
-    motor_set_mode(MOTOR_MODE_STANDBY);
-    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+    app_ble_refresh_service_state();
 }
 
 void app_ble_vibe_on_link_ready(void)
 {
     if (s_ble_link_mode_applied) {
+        return;
+    }
+    if (!app_ble_is_paired()) {
+        app_ble_refresh_service_state();
         return;
     }
     s_ble_link_mode_applied = true;
@@ -276,7 +313,7 @@ static void standby_shutdown_task(void)
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
-    if (profile == NULL || s_pairing_ind_active) {
+    if (profile == NULL || s_pairing_ind_active || !app_ble_is_paired()) {
         return;
     }
     motor_set_mode(profile->motor);
@@ -310,7 +347,7 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
 {
     int8_t idx = ble_cmd1_to_cycle_idx(mode);
 
-    if (idx < 0 || s_pairing_ind_active) {
+    if (idx < 0 || s_pairing_ind_active || !app_ble_is_paired()) {
         return;
     }
     s_vibe_click_idx = (uint8_t)((idx + 1) % VIBE_CLICK_CYCLE_CNT);
@@ -338,7 +375,10 @@ void callback(KeyIntEventType_t event) {
 void app_ble_connection_update(bool connected)
 {
     if (!connected) {
+        s_ble_link_mode_applied = false;
         app_ble_vibe_on_waiting();
+    } else {
+        app_ble_refresh_service_state();
     }
 }
  void key_int_process()

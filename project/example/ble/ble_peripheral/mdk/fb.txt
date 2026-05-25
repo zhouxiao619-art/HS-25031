@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 13:46:29 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 14:00:38 2026
 ;VERSION 0.2
 ;FILE aes.o
 __asm___5_aes_c____REV16 <= USED 0
@@ -40,7 +40,6 @@ __asm___18_ble_data_handler_c_8282b544____REV16 <= USED 0
 __asm___18_ble_data_handler_c_8282b544____REVSH <= USED 0
 ble_check_and_report_battery_change <= USED 0
 ble_get_current_mode <= USED 0
-ble_is_mac_paired <= USED 0
 ble_mac_pair_reply_to_host_req <= USED 0
 ble_mac_pair_send <= USED 0
 ble_pack_battery <= USED 0
