@@ -17,9 +17,9 @@
 // 电池电压检测相关配置
 #define BATTERY_CHANNEL       ADC_CH15_PIN7  /* 电量 ADC：GPIO7 */
 #define VOLTAGE_R1            1000000.0f               // 分压电阻R1，单位：欧姆 (1MΩ)
-#define VOLTAGE_R2            1000000.0f                // 分压电阻R2，单位：欧姆 (100kΩ)
+#define VOLTAGE_R2            1000000.0f                // 分压电阻R2，单位：欧姆 (1MΩ)
 #define VOLTAGE_DIVIDER_RATIO ((VOLTAGE_R1 + VOLTAGE_R2) / VOLTAGE_R2) // 分压比：(R1+R2)/R2
-#define ADC_REF_VOLTAGE       2.48f                    // ADC参考电压
+#define ADC_REF_VOLTAGE       2.48f                    // 与 ADC_REF_VOL_2_48V 一致
 #define ADC_MAX_VALUE         4095.0f                  // 12位ADC最大值
 
 // 电压校准参数（根据实际测量值调整）
@@ -45,6 +45,7 @@
 extern float g_battery_voltage;       // 全局电池电压值
 extern uint8_t g_battery_level;        // 全局电池电量百分比
 extern uint16_t g_battery_adc_val;     // 全局ADC值
+extern bool g_is_charging;             // 充电状态（BAT=1 && CHE=0）
 
 /*------------------------------------------------------------------------------------
                                         Functions

@@ -376,48 +376,18 @@ void system_deepsleep_cfg()
 void cpu_enter_deepsleep()
 {
     system_deepsleep_init();
-    // PWRKEY Initialization is required after deep sleep wakeup
     xc_pwr_pwrkey_init();
-    
+    xc_wdt_reload();
 
-   // ????????:swck????????(????????)
-   xc_pwr_pwrkey_deepsleep_wake_config(GPIO_12, DEEP_SLEEP_GPIO_WAKE_HIGH_LEVEL);  
-     GPIO_InitCfg_t gpio_cfg = {0};
-    gpio_cfg.Pin = GPIO_12;
-//-    gpio_cfg.Mux = GPIO_Mux0;  
-		gpio_cfg.Mux = GPIO_Mux1;  // mux=1?GPIO12???swck
-    gpio_cfg.Dir = GPIO_DIR_INPUT;
-    gpio_cfg.FunSel = GPIO_Dx;
-//-    gpio_cfg.Pull = GPIO_PULLDOWN;  // ?????
-		gpio_cfg.Pull = GPIO_PULLUP;  // ?????
-    gpio_cfg.Int = NOT_INT;
-    xc_gpio_init(&gpio_cfg);
-// 
-    
+    /* 与主机一致：GPIO5/6 低电平唤醒（BAT 拔出等） */
+    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
+    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
+    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+
     system_deepsleep_cfg();
-    /* GPIO20、GPIO21：内部上拉 + 输出高，避免深睡时悬空/漏电 */
-    {
-        GPIO_InitCfg_t io20 = {0};
-        io20.Pin = GPIO_20;
-        io20.Mux = GPIO_Mux0;
-        io20.FunSel = GPIO_Dx;
-        io20.Dir = GPIO_DIR_OUTPUT;
-        io20.Pull = GPIO_PULLUP;
-        io20.Int = NOT_INT;
-        xc_gpio_init(&io20);
-        xc_gpio_write_pin(GPIO_20, GPIO_PIN_SET);
-
-        GPIO_InitCfg_t io21 = {0};
-        io21.Pin = GPIO_21;
-        io21.Mux = GPIO_Mux0;
-        io21.FunSel = GPIO_Dx;
-        io21.Dir = GPIO_DIR_OUTPUT;
-        io21.Pull = GPIO_PULLUP;
-        io21.Int = NOT_INT;
-        xc_gpio_init(&io21);
-        xc_gpio_write_pin(GPIO_21, GPIO_PIN_SET);
-    }
-
+   
     printf("deep sleep start++++++++++++++++++++++++++\n");		
      delay_ms(500); 	
 

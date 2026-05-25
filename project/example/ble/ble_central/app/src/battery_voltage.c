@@ -1,4 +1,5 @@
 #include "battery_voltage.h"
+#include "app_business.h"
 #include "xc_drv_adc.h"
 #include "xc_drv_gpio.h"
 #include "scheduler.h"         // 任务调度系统
@@ -60,7 +61,7 @@ void battery_adc_init(){
     
     // 配置ADC参数
     adc_cfg.Freq          = ADC_FREQ_1M;                // ADC采样频率：电池电压变化缓慢，降低采样频率节省功耗
-    adc_cfg.RefVol        = ADC_REF_VOL_3_3V;           // ADC参考电压3.3V：与系统电压匹配
+    adc_cfg.RefVol        = ADC_REF_VOL_2_48V;          // 与从机一致，电池档专用参考
     adc_cfg.SampEdge      = ADC_SAMPEDGE_RISE;          // 采样边沿选择上升沿
     // 内部触发模式下，以下参数应简化
     adc_cfg.ExtDataMode   = ADC_EXT_DATA_MODE_32BIT;    // 32位数据模式足以满足电压检测精度需求
@@ -156,53 +157,35 @@ uint8_t battery_level_calculate(float voltage){
  * @retval      float: 电池电压值（伏特）
  */
 float read_battery_voltage(void){
-    uint16_t adc_val = 0;  // 初始化为0，确保无效时能检测到
+    uint16_t adc_val;
     float voltage;
     uint8_t i;
     uint32_t sum = 0;
-    uint8_t valid_count = 0;  // 有效采样计数
-    uint16_t temp_adc_val;
-     
-    // 关键修复：在采样前重新配置通道，确保通道正确
-    // 因为RX设备有多个ADC通道（电池、温度、GPIO4），通道可能被其他模块切换
+
+    /* 与从机一致：读前恢复 2.48V 参考 + GPIO7 通道（check_port_voltage 等会切走 ADC） */
+    {
+        ADC_InitCfg_t adc_cfg;
+        adc_cfg.Freq          = ADC_FREQ_1M;
+        adc_cfg.RefVol        = ADC_REF_VOL_2_48V;
+        adc_cfg.SampEdge      = ADC_SAMPEDGE_RISE;
+        adc_cfg.ExtDataMode   = ADC_EXT_DATA_MODE_32BIT;
+        adc_cfg.ExtEdgeSel    = ADC_EXT_EDGE_SEL_INTER;
+        adc_cfg.ExtSampleNum  = ADC_EXT_SAMPLE_NUM_8;
+        xc_adc_init(&adc_cfg);
+    }
     xc_adc_channel_gpio_config(BATTERY_CHANNEL);
-    
-    // 多次采样取平均值，提高精度
-    // 只累加有效采样值（0-4095范围内）
-    for(i = 0; i < 3; i++) {
-        temp_adc_val = 0;  // 每次循环初始化，避免使用上次的值
-        xc_adc_start_get_value(BATTERY_CHANNEL, &temp_adc_val);
-        
-        // 检查采样值是否有效（12位ADC最大值4095）
-        // xc_adc_start_get_value在通道不匹配或超时时会直接return，不更新adc_val
-        // 所以需要检查adc_val是否在有效范围内
-        if (temp_adc_val > 0 && temp_adc_val <= 4095) {
-            sum += temp_adc_val;
-            valid_count++;
-        }
+
+    for (i = 0; i < 20; i++) {
+        uint16_t sample = 0;
+        xc_adc_start_get_value(BATTERY_CHANNEL, &sample);
+        sum += sample;
     }
-    
-    // 如果至少有一次有效采样，计算平均值
-    if (valid_count > 0) {
-        adc_val = sum / valid_count;
-    } else {
-        // 所有采样都失败，使用上次有效值
-        adc_val = g_battery_adc_val;
-        if (adc_val == 0 || adc_val > 4095) {
-            // 如果上次值也无效，返回上次电压值
-            return g_battery_voltage;
-        }
-    }
-    
-    // 更新全局变量
+    adc_val = (uint16_t)(sum / 20);
+
     g_battery_adc_val = adc_val;
-    
-    // 转换为电池电压
     voltage = battery_voltage_treatment(adc_val);
-    
-    // 更新全局变量
     g_battery_voltage = voltage;
-    
+
     return voltage;
 }
 
@@ -240,10 +223,11 @@ static uint8_t battery_level_smooth(uint8_t current_level, bool is_charging)
     
     // 检测充电状态变化
     if (is_charging && !last_charging_state) {
-        // 刚进入充电状态：记录充电开始前的真实电量和时间
-        // 注意：此时电压可能已经被充电器提升，所以使用上次平滑后的电量值
-        // 这个值是在充电器插入前最后一次读取的真实电量
+        // 刚进入充电：以平滑历史为起点；若当前 ADC 电量更高（入仓后电压抬升），同步起点
         charging_start_level = g_last_smooth_battery_level;
+        if (current_level > charging_start_level) {
+            charging_start_level = current_level;
+        }
         charging_start_tick = tick_now;
         charging_start_level_set = true;
         g_battery_trend = 1;  // 设置为上升趋势（充电时电量上升）
@@ -290,8 +274,10 @@ static uint8_t battery_level_smooth(uint8_t current_level, bool is_charging)
         // 如果当前计算电量明显高于基于时间的电量（可能是充电电压提升），使用基于时间的电量
         // 如果当前计算电量在合理范围内，可以稍微参考，但主要使用基于时间的电量
         if (current_level > time_based_level + 10) {
-            // 计算电量远高于基于时间的电量，使用基于时间的电量
-            target_level = time_based_level;
+            /* 电压换算电量明显高于时间轴：逐步向真实值靠拢，避免长期卡在 0% */
+            target_level = (g_last_smooth_battery_level + 2 < current_level)
+                ? (uint8_t)(g_last_smooth_battery_level + 2)
+                : current_level;
         } else if (current_level > time_based_level) {
             // 计算电量略高于基于时间的电量，允许小幅参考，但不超过计算值
             target_level = current_level;
@@ -328,9 +314,16 @@ static uint8_t battery_level_smooth(uint8_t current_level, bool is_charging)
     int8_t diff = (int8_t)current_level - (int8_t)g_last_smooth_battery_level;
     int8_t abs_diff = (diff < 0) ? -diff : diff;  // 计算绝对值
     
-    // 放电时：不允许上升（防止测量波动导致的异常上升）
+    // 放电时：默认不允许上升；若电压换算明显高于平滑值则允许追赶（避免卡在 0%）
     if (diff > 0) {
-        // 出现上升，保持上次值不变
+        if (current_level >= g_last_smooth_battery_level + 5) {
+            uint8_t step = (uint8_t)(current_level - g_last_smooth_battery_level);
+            if (step > BATTERY_MAX_DROP_PER_UPDATE) {
+                step = BATTERY_MAX_DROP_PER_UPDATE;
+            }
+            g_last_smooth_battery_level += step;
+            g_battery_trend = 1;
+        }
         return g_last_smooth_battery_level;
     }
     
@@ -409,11 +402,15 @@ uint8_t read_battery_level(void){
     // 计算电量百分比
     level = battery_level_calculate(voltage);
     
-    // 平滑处理，防止闪烁（传入充电状态）
-    // 注意：在充电开始时，battery_level_smooth会使用g_last_smooth_battery_level
-    // 这个值是在充电开始前最后一次非充电状态下的真实电量
-    smooth_level = battery_level_smooth(level, is_charging);
-//     printf("smooth_level=%d, is_charging=%d\n", smooth_level, is_charging);
+    /* 仅灯光/入仓展示：直接用电压换算电量，不走充电时间轴（BAT=1 时 is_charging 常为 1） */
+    if (s_lights_only_mode) {
+        smooth_level = level;
+        g_last_smooth_battery_level = level;
+    } else {
+        smooth_level = battery_level_smooth(level, is_charging);
+    }
+    printf("level=%d, smooth_level=%d, is_charging=%d\r\n",
+           (int)level, (int)smooth_level, (int)is_charging);
     
     // 更新全局变量（使用平滑后的电量）
     g_battery_level = smooth_level;

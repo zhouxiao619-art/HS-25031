@@ -88,4 +88,7 @@ bool app_ble_pairing_indication_active(void);
 /** 从机 CMD1 上行改模式后，短时禁止主机交替震相下发 CMD1（防滞后包拉回旧档） */
 void app_ble_suppress_peer_phase_sync(void);
 
+/** 充电仓接入后的仅灯光模式（RGB 按电量配色，3 分钟后熄灭） */
+extern volatile bool s_lights_only_mode;
+
 #endif /* _APP_BUSINESS_H_ */

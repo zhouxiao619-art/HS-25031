@@ -26,13 +26,25 @@
 #include "key_interrupt.h"
 #include "usr_server.h"
 #include "app_task.h"
+#include "xc_drv_systick.h"
 
 extern void cpu_enter_deepsleep(void);
 
 #define STANDBY_SHUTDOWN_TIMEOUT_MS     (3U * 60U * 1000U)
 #define STANDBY_SHUTDOWN_TASK_PERIOD_MS  1000U
 
-#define CHE_PIN  10    /* GPIO10：充电状态 TP445 */
+#define LIGHTS_ONLY_BAT_STABLE_MS       300U
+#define LIGHTS_ONLY_DURATION_MS         (3U * 60U * 1000U)
+#define LIGHTS_ONLY_TICK_MS             100U
+#define LIGHTS_ONLY_LEVEL_REFRESH_MS    1000U
+
+#define TASK_IDX_BATTERY_CHECK      0
+#define TASK_IDX_KEY_INT            1
+#define TASK_IDX_MOTOR_RGB          2
+#define TASK_IDX_CHARGING_DETECT    3
+#define TASK_IDX_STANDBY_SHUTDOWN   4
+
+#define CHE_PIN  10    /* GPIO10：充电状态 TP445，低=充电中 */
 #define BAT_PIN  6     /* GPIO6：充电线/电源接入 */
 
 volatile bool rf_send_timer_flag    = false;
@@ -54,13 +66,10 @@ uint8_t bat_last_state = 0;             // 上一次BAT_PIN状态
 #define BAT_THRESHOLD_3TIMES 5*2            // 配对
 #define BAT_THRESHOLD_6TIMES 10*2            // 校准
 
-/** 仅灯光模式：在仓1秒稳定高电平后只保留呼吸灯，关闭RF/温度/充电检测等 */
+/** 仅灯光模式：与主机一致，入仓 BAT 稳定 300ms 后仅显示充电灯色 */
 volatile bool s_lights_only_mode = false;
-#define TASK_IDX_BATTERY_CHECK   0
-#define TASK_IDX_BLE_UPLOAD      1
-#define TASK_IDX_TEMPERATURE     2
-#define TASK_IDX_BREATHING_LIGHT 3
-#define TASK_IDX_CHARGING_CHECK  4
+static uint32_t s_lights_only_remain_ms;
+static uint16_t s_lights_only_level_div;
 
 extern bool is_paired ;
 
@@ -256,6 +265,93 @@ void app_ble_vibe_on_link_ready(void)
 
 static uint32_t s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
 
+static void app_charging_lights_apply_by_level(void)
+{
+    uint8_t lvl = g_battery_level;
+
+    if (lvl < 10) {
+        rgb_led_set_solid_color(RGB_COLOR_RED);
+        rgb_led_set_effect(RGB_EFFECT_SOLID_COLOR);
+    } else if (lvl < 60) {
+        rgb_led_set_solid_color(RGB_COLOR_YELLOW);
+        rgb_led_set_effect(RGB_EFFECT_SOLID_COLOR);
+    } else {
+        rgb_led_set_effect(RGB_EFFECT_WHITE_SOLID);
+    }
+}
+
+static void app_lights_only_tasks_suspend(void)
+{
+    (void)scheduler_task_suspend(TASK_IDX_BATTERY_CHECK);
+    (void)scheduler_task_suspend(TASK_IDX_KEY_INT);
+    (void)scheduler_task_suspend(TASK_IDX_MOTOR_RGB);
+    (void)scheduler_task_suspend(TASK_IDX_STANDBY_SHUTDOWN);
+}
+
+static void app_lights_only_tasks_resume(void)
+{
+    (void)scheduler_task_resume(TASK_IDX_BATTERY_CHECK);
+    (void)scheduler_task_resume(TASK_IDX_KEY_INT);
+    (void)scheduler_task_resume(TASK_IDX_MOTOR_RGB);
+    (void)scheduler_task_resume(TASK_IDX_STANDBY_SHUTDOWN);
+}
+
+static void app_lights_only_exit(bool refresh_ble_state)
+{
+    if (!s_lights_only_mode) {
+        return;
+    }
+    s_lights_only_mode = false;
+    s_lights_only_remain_ms = 0;
+    s_lights_only_level_div = 0;
+    rgb_led_set_effect(RGB_EFFECT_OFF);
+    app_lights_only_tasks_resume();
+    if (refresh_ble_state) {
+        app_ble_refresh_service_state();
+    }
+}
+
+static void app_lights_only_enter(void)
+{
+    s_lights_only_mode = true;
+    g_app_vibe_key_enabled = false;
+    g_app_standby_mode = false;
+    motor_set_mode(MOTOR_MODE_STANDBY);
+    s_lights_only_remain_ms = LIGHTS_ONLY_DURATION_MS;
+    s_lights_only_level_div = 0;
+    (void)read_battery_level();
+    app_charging_lights_apply_by_level();
+    app_lights_only_tasks_suspend();
+    printf("[LIGHTS] charging dock -> lights only, bat=%d%%\r\n",
+           (int)g_battery_level);
+    // 主动关闭 2.4G RF 模块电源（数字前端 + 调制解调）
+    xc_pwr_rfdigital_off();
+    xc_pwr_modem_off();       
+}
+
+static void app_lights_only_process(void)
+{
+    if (!s_lights_only_mode) {
+        return;
+    }
+
+    if (s_lights_only_remain_ms <= LIGHTS_ONLY_TICK_MS) {
+        printf("[LIGHTS] 3min timeout, lights off -> cpu_enter_deepsleep\r\n");
+        app_lights_only_exit(false);
+        cpu_enter_deepsleep();
+        return;
+    }
+    s_lights_only_remain_ms -= LIGHTS_ONLY_TICK_MS;
+
+    if (s_lights_only_level_div < (LIGHTS_ONLY_LEVEL_REFRESH_MS / LIGHTS_ONLY_TICK_MS)) {
+        s_lights_only_level_div++;
+        return;
+    }
+    s_lights_only_level_div = 0;
+    (void)read_battery_level();
+    app_charging_lights_apply_by_level();
+}
+
 static void standby_shutdown_task(void)
 {
     static bool timer_started = false;
@@ -282,7 +378,8 @@ static void standby_shutdown_task(void)
 
 static void app_apply_vibe_profile_local(const vibe_profile_t *profile)
 {
-    if (profile == NULL || s_pairing_ind_active || !app_ble_is_paired()) {
+    if (profile == NULL || s_lights_only_mode || s_pairing_ind_active ||
+        !app_ble_is_paired()) {
         return;
     }
     motor_set_mode(profile->motor);
@@ -305,7 +402,7 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
 {
     int8_t idx = ble_cmd1_to_cycle_idx(mode);
 
-    if (idx < 0 || s_pairing_ind_active || !app_ble_is_paired()) {
+    if (idx < 0 || s_lights_only_mode || s_pairing_ind_active || !app_ble_is_paired()) {
         return;
     }
     if (s_local_cmd1_guard_ticks > 0 && mode != s_local_cmd1_guard_mode) {
@@ -334,7 +431,7 @@ static void key_int_process(void)
 void callback(KeyIntEventType_t event)
 {
     if (event == KEY_INT_EVENT_FIRST_CLICK) {
-        if (!g_app_vibe_key_enabled) {
+        if (s_lights_only_mode || !g_app_vibe_key_enabled) {
             return;
         }
         const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
@@ -367,115 +464,68 @@ void callback(KeyIntEventType_t event)
     /* 指令1 为模式设置，由主机下发；周期任务仅处理 MAC 配对 */
     return 0;
  }
- //充电状态检查
- void charging_Status_detection()
- {
-    uint16_t tick = scheduler_get_tick()/10;
-     uint8_t current_che_state = xc_gpio_read_pin(CHE_PIN);   //tp445
-   uint8_t current_bat_state = xc_gpio_read_pin(BAT_PIN);   //电源接入检查
- 
-  //-    printf("current_che_state=%d\n",current_che_state);
- 
-     // 1秒持续为真 → 进入深度睡眠（GPIO唤醒）
-     // 使用 tick（10ms 基准）做时间消抖与持续检测，仅在稳定为真达到1秒时触发一次
-     static uint8_t  bat_last_for_deep = 0;
-     static bool     bat_waiting_for_deep = false;
-     static bool     bat_deep_triggered_once = false;
-     static uint16_t bat_true_start_tick = 0; // 记录开始 tick
- 
-     // 边沿检测：状态变化时更新等待/重置触发
-     if (current_bat_state != bat_last_for_deep) {
-         bat_last_for_deep = current_bat_state;
-         if (current_bat_state) {
-             // 进入高电平：开始等待持续为真
-             bat_waiting_for_deep = true;
-             bat_deep_triggered_once = false;
-             bat_true_start_tick = tick;
-         } else {
-             // 变为低电平：停止等待，退出仅灯光模式，恢复正常功能
-  //           bat_waiting_for_deep = false;
-   //          bat_deep_triggered_once = false;
-   //          s_lights_only_mode = false;
-         }
-     }
- 
-     // 持续真并未触发过 → 计算是否达到300ms
-     if (bat_waiting_for_deep && !bat_deep_triggered_once) {
-         uint16_t elapsed_ticks;
-         if (tick >= bat_true_start_tick) {
-             elapsed_ticks = tick - bat_true_start_tick;
-         } else {
-             elapsed_ticks = (uint16_t)(SCHEDULER_TICK_WRAP_10MS - bat_true_start_tick + tick);
-         }
- 
-         if ((uint32_t)elapsed_ticks * 10 >= 300) {
-             // 达到1秒稳定高电平：只关闭所有功能，仅保留灯光显示（不进入深度睡眠）
-                     printf("s_lights_only_mode start");
-                    
-             s_lights_only_mode = true;
-             g_app_standby_mode = false;
-             // 进入仅灯光模式后立即挂起非灯光任务
-             (void)scheduler_task_suspend(TASK_IDX_BATTERY_CHECK);
-            (void)scheduler_task_suspend(TASK_IDX_BLE_UPLOAD);
-            (void)scheduler_task_suspend(TASK_IDX_TEMPERATURE);
-             bat_deep_triggered_once = true; // 防止重复触发
-                                  // 主动关闭 2.4G RF 模块电源（数字前端 + 调制解调）
-              xc_pwr_rfdigital_off();
-              xc_pwr_modem_off();
-         }
-     }
- 
-     // 仅灯光模式下：GPIO10(CHE) 持续高电平 1s 则进入深度睡眠
-     if (s_lights_only_mode) {
-         static uint16_t che_high_start_tick = 0xFFFE;
-         static bool     che_sleep_triggered = false;
-         if (current_che_state) {
-             if (che_high_start_tick > 0xFFFD)
-                 che_high_start_tick = tick;
-             if (!che_sleep_triggered) {
-                 uint16_t elapsed = (tick >= che_high_start_tick)
-                     ? (tick - che_high_start_tick)
-                     : (60000 - che_high_start_tick + tick + 1);
-                 if ((uint32_t)elapsed * 10 >= 1000) {
-                                     printf("s_lights_only_mode end,sleeping");
- //                    s_deep_timer_active = true;
-         
-                     che_sleep_triggered = true;
-                     cpu_enter_deepsleep();
-                 }
-             }
-         } else {
-             che_high_start_tick = 0xFFFE;
-             che_sleep_triggered = false;
-         }
-     }
- 
-     // 无论是否仅灯光模式：GPIO12(swck) 由低变高时进入睡眠（BAT=0 时也会检查）
-     {
-         static uint8_t last_gpio12_state = 2; // 2=未初始化
-         uint8_t gpio12 = xc_gpio_read_pin(GPIO_12);
- //       printf("gpio12=%d\n",gpio12);
-         if (last_gpio12_state == 2)
-             last_gpio12_state = gpio12;
-         else {
-             if (last_gpio12_state == 0 && gpio12 == 1 ) {
-                 // 使用芯片 CPR 软件复位：先解除 mask，再产生 1→0 复位脉冲
-                 cpr_rstctl_m0rst_mask__m0_sysresetn_mask__setf(0);  // 允许软件复位生效
-                 cpr_rstctl_m0rst_sw__m0_sysresetn__setf(1);          // 先释放
-                 for (volatile uint32_t d = 0; d < 1000; d++) { }
-                 cpr_rstctl_m0rst_sw__m0_sysresetn__setf(0);          // 再拉低触发复位
-             }
-             last_gpio12_state = gpio12;
-         }
-     }
- 
-         // 更新上一次状态
-         last_che_state = current_che_state;
-         last_bat_state = current_bat_state;
-         
-         // 清除充电检查标志，避免重复检测
-         charging_check_flag = false;
- }
+void charging_Status_detection(void)
+{
+    uint8_t current_che_state = xc_gpio_read_pin(CHE_PIN);
+    uint8_t current_bat_state = xc_gpio_read_pin(BAT_PIN);
+    uint16_t tick_now = scheduler_get_tick() / 10;
+
+    g_is_charging = (current_bat_state == 1 && current_che_state == 0);
+
+    /* BAT 稳定高 300ms → 仅灯光（与主机一致） */
+    {
+        static uint8_t bat_last_for_lights = 0xFF;
+        static bool bat_waiting_lights = false;
+        static bool bat_lights_entered = false;
+        static uint16_t bat_true_start_tick = 0;
+
+        if (bat_last_for_lights == 0xFF) {
+            bat_last_for_lights = current_bat_state;
+        }
+        if (current_bat_state != bat_last_for_lights) {
+            bat_last_for_lights = current_bat_state;
+            if (current_bat_state) {
+                bat_waiting_lights = true;
+                bat_lights_entered = false;
+                bat_true_start_tick = tick_now;
+            } else {
+                bat_waiting_lights = false;
+                bat_lights_entered = false;
+                if (s_lights_only_mode) {
+                    printf("[LIGHTS] bat out, exit lights only\r\n");
+                    app_lights_only_exit(true);
+                }
+            }
+        }
+        if (bat_waiting_lights && !bat_lights_entered && current_bat_state) {
+            uint16_t elapsed = (tick_now >= bat_true_start_tick)
+                ? (tick_now - bat_true_start_tick)
+                : (uint16_t)(60000U - bat_true_start_tick + tick_now);
+            if ((uint32_t)elapsed * 10U >= LIGHTS_ONLY_BAT_STABLE_MS) {
+                bat_lights_entered = true;
+                app_lights_only_enter();
+            }
+        }
+    }
+
+    if (current_bat_state == 0 && last_bat_state == 1) {
+        printf("bat out\n");
+        cpr_rstctl_m0rst_mask__m0_sysresetn_mask__setf(0);
+        cpr_rstctl_m0rst_sw__m0_sysresetn__setf(1);
+        for (volatile uint32_t d = 0; d < 1000; d++) { }
+        cpr_rstctl_m0rst_sw__m0_sysresetn__setf(0);
+        while (1) { __NOP(); }
+    }
+
+    if (s_lights_only_mode) {
+        app_lights_only_process();
+        rgb_led_update();
+    }
+
+    last_che_state = current_che_state;
+    last_bat_state = current_bat_state;
+    charging_check_flag = false;
+}
 /**
  * @brief 蓝牙定时上传数据任务
  * @note 定时上传电量、使用状态、血氧等数据（蓝牙连接状态除外）
@@ -544,8 +594,7 @@ int app_business_init(void)
     /* GPIO12 与 RGB 蓝灯(PWM2) 共用：上电检测在 power_on_check_s1s2 内短暂配输入，检测后由 rgb_led_init 切回 PWM */
     power_on_check_s1s2();
     battery_adc_init();
-    
-    // 统一在初始化阶段读取一次NVDS状态（后续仅使用全局变量）
+    delay_ms(50);
     ble_data_handler_init_nvds_state();
 
     {
@@ -557,9 +606,15 @@ int app_business_init(void)
         chg_cfg.Pull    = GPIO_PULLUP;
         chg_cfg.Dir     = GPIO_DIR_INPUT;
         xc_gpio_init(&chg_cfg);
-        chg_cfg.Pin  = BAT_PIN;
-        chg_cfg.Pull = GPIO_PULLDOWN;
-        xc_gpio_init(&chg_cfg);
+
+        GPIO_InitCfg_t bat_cfg = {0};
+        bat_cfg.Pin    = BAT_PIN;
+        bat_cfg.Mux    = GPIO_Mux0;
+        bat_cfg.FunSel = GPIO_Dx;
+        bat_cfg.Dir    = GPIO_DIR_INPUT;
+        bat_cfg.Int    = NOT_INT;
+        bat_cfg.Pull   = GPIO_NOPULL;
+        xc_gpio_init(&bat_cfg);
     }
 
     Key_Int_Init(KEY_INT_PIN);
@@ -578,6 +633,7 @@ int app_business_init(void)
         return -1;
     }
     g_app_standby_mode = false;
+    read_battery_level();
 
     // 初始化任务调度定时器（TIMER1 1ms 周期中断）
     ret = scheduler_timer_init();

@@ -140,4 +140,6 @@ void app_ble_pairing_indication_stop(void);
 
 bool app_ble_pairing_indication_active(void);
 
+extern volatile bool s_lights_only_mode;
+
 #endif /* _APP_BUSINESS_H_ */

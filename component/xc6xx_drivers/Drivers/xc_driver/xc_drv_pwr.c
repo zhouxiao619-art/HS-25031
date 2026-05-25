@@ -775,7 +775,7 @@ void xc_pwr_pwrkey_deepsleep_wake_config(uint8_t pin, uint8_t level)
         rtc_pwrkey_ctrl0__powkey_edge__setf(val);
 
     } else if (level == DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL) {
-        gpio_cfg.Pull  = GPIO_PULLUP;
+        gpio_cfg.Pull  = GPIO_NOPULL;
         val            = rtc_pwrkey_ctrl0__powkey_edge__getf();
         val           |= (1 << pin);
         rtc_pwrkey_ctrl0__powkey_edge__setf(val);

@@ -30,7 +30,7 @@ Rebuild target 'ble-sdk-xip'
 assembling startup_xinc.s...
 compiling scheduler.c...
 compiling battery_voltage.c...
-..\app\src\battery_voltage.c(29): warning:  #550-D: variable "g_battery_trend"  was set but never used
+..\app\src\battery_voltage.c(30): warning:  #550-D: variable "g_battery_trend"  was set but never used
   static int8_t g_battery_trend = 0;     // 电量变化趋势�?>0表示上升�?<0表示下降�?=0表示稳定
 ..\app\src\battery_voltage.c: 1 warning, 0 errors
 compiling system_xinc.c...
@@ -39,60 +39,19 @@ compiling sleep.c...
       system_lightsleep_cfg();
 ..\app\src\sleep.c(359): warning:  #223-D: function "xc_fmc_spi_init_oprt" declared implicitly
       xc_fmc_spi_init_oprt();
-..\app\src\sleep.c(393): warning:  #2532-D: support for trigraphs is disabled
+..\app\src\sleep.c(386): warning:  #2532-D: support for trigraphs is disabled
      // ????????:swck????????(????????)
-..\app\src\sleep.c(426): warning:  #111-D: statement is unreachable
-  														printf("................................\n");
-..\app\src\sleep.c: 4 warnings, 0 errors
+..\app\src\sleep.c: 3 warnings, 0 errors
 compiling ringbuffer.c...
-compiling key_interrupt.c...
-compiling motor_driver.c...
-..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\motor_driver.c: 1 warning, 0 errors
-compiling rgb_led.c...
-..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\rgb_led.c: 1 warning, 0 errors
 compiling arch_main.c...
 ..\app\src\arch_main.c(263): warning:  #223-D: function "rf_tx_power_set" declared implicitly
       rf_tx_power_set(TRANS_POWER_13_35DBM);
 ..\app\src\arch_main.c(440): warning:  #223-D: function "sleep_init" declared implicitly
   	  sleep_init();
 ..\app\src\arch_main.c: 2 warnings, 0 errors
-compiling usr_client.c...
-..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
-      uint16_t status;
-..\app\src\usr_client.c: 1 warning, 0 errors
 compiling app_sec.c...
-compiling usr_server.c...
+compiling key_interrupt.c...
 compiling ble_central_data_handler.c...
-compiling app_business.c...
-..\app\src\4g_manager.h(202): warning:  #1-D: last line of file ends without a newline
-   
-..\app\src\app_business.c(509): warning:  #177-D: variable "is_critical_low"  was declared but never referenced
-          bool is_critical_low = (g_battery_level <= 5);      // 严重低电�?<=5%�?
-..\app\src\app_business.c(510): warning:  #177-D: variable "is_low_battery"  was declared but never referenced
-          bool is_low_battery = (g_battery_level <= 30);      // 低电�?<=30%�?
-..\app\src\app_business.c(511): warning:  #177-D: variable "was_critical_low"  was declared but never referenced
-          bool was_critical_low = (last_battery_level <= 5);  // 上次是否严重低电
-..\app\src\app_business.c(512): warning:  #177-D: variable "was_low_battery"  was declared but never referenced
-          bool was_low_battery = (last_battery_level <= 30);  // 上次是否低电
-..\app\src\app_business.c(495): warning:  #177-D: variable "low_battery_blink_triggered"  was declared but never referenced
-      static bool low_battery_blink_triggered = false;  // 30%低电闪烁已触发标�?
-..\app\src\app_business.c(63): warning:  #177-D: variable "gpio4_sample_pending"  was declared but never referenced
-  static bool gpio4_sample_pending = false;
-..\app\src\app_business.c(64): warning:  #177-D: variable "gpio4_sample_start_tick"  was declared but never referenced
-  static uint16_t gpio4_sample_start_tick = 0;
-..\app\src\app_business.c(66): warning:  #177-D: variable "g4_disabled"  was declared but never referenced
-  static bool g4_disabled = false;
-..\app\src\app_business.c(68): warning:  #177-D: variable "che_low_detecting"  was declared but never referenced
-  static bool che_low_detecting = false;  // 是否正在检测CHE_PIN低电�?
-..\app\src\app_business.c(69): warning:  #177-D: variable "che_low_start_tick"  was declared but never referenced
-  static uint16_t che_low_start_tick = 0;  // CHE_PIN低电平开始时�?
-..\app\src\app_business.c(74): warning:  #177-D: variable "g_sn_loaded_from_nvds"  was declared but never referenced
-  static bool g_sn_loaded_from_nvds = false;
-..\app\src\app_business.c: 12 warnings, 0 errors
 compiling app_task.c...
 ..\app\src\app_task.c(148): warning:  #223-D: function "app_create_scan" declared implicitly
           app_create_scan();
@@ -111,53 +70,96 @@ compiling app_task.c...
 ..\app\src\app_task.c(923): warning:  #550-D: variable "connected"  was set but never used
               bool connected = false;
 ..\app\src\app_task.c: 8 warnings, 0 errors
+compiling app_business.c...
+..\app\src\check_port_voltage.h(21): warning:  #47-D: incompatible redefinition of macro "ADC_REF_VOLTAGE"  (declared at line 22 of "..\app\src\battery_voltage.h")
+  #define ADC_REF_VOLTAGE       3.0f                     // ADC参考电�?
+..\app\src\4g_manager.h(202): warning:  #1-D: last line of file ends without a newline
+   
+..\app\src\app_business.c(612): warning:  #111-D: statement is unreachable
+              printf("soft reset----------------------------------------------------------\n");  
+..\app\src\app_business.c(658): warning:  #177-D: variable "is_critical_low"  was declared but never referenced
+          bool is_critical_low = (g_battery_level <= 5);      // 严重低电�?<=5%�?
+..\app\src\app_business.c(659): warning:  #177-D: variable "is_low_battery"  was declared but never referenced
+          bool is_low_battery = (g_battery_level <= 30);      // 低电�?<=30%�?
+..\app\src\app_business.c(660): warning:  #177-D: variable "was_critical_low"  was declared but never referenced
+          bool was_critical_low = (last_battery_level <= 5);  // 上次是否严重低电
+..\app\src\app_business.c(661): warning:  #177-D: variable "was_low_battery"  was declared but never referenced
+          bool was_low_battery = (last_battery_level <= 30);  // 上次是否低电
+..\app\src\app_business.c(644): warning:  #177-D: variable "low_battery_blink_triggered"  was declared but never referenced
+      static bool low_battery_blink_triggered = false;  // 30%低电闪烁已触发标�?
+..\app\src\app_business.c(77): warning:  #177-D: variable "gpio4_sample_pending"  was declared but never referenced
+  static bool gpio4_sample_pending = false;
+..\app\src\app_business.c(78): warning:  #177-D: variable "gpio4_sample_start_tick"  was declared but never referenced
+  static uint16_t gpio4_sample_start_tick = 0;
+..\app\src\app_business.c(80): warning:  #177-D: variable "g4_disabled"  was declared but never referenced
+  static bool g4_disabled = false;
+..\app\src\app_business.c(82): warning:  #177-D: variable "che_low_detecting"  was declared but never referenced
+  static bool che_low_detecting = false;  // 是否正在检测CHE_PIN低电�?
+..\app\src\app_business.c(83): warning:  #177-D: variable "che_low_start_tick"  was declared but never referenced
+  static uint16_t che_low_start_tick = 0;  // CHE_PIN低电平开始时�?
+..\app\src\app_business.c(88): warning:  #177-D: variable "g_sn_loaded_from_nvds"  was declared but never referenced
+  static bool g_sn_loaded_from_nvds = false;
+..\app\src\app_business.c: 14 warnings, 0 errors
+compiling usr_client.c...
+..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
+      uint16_t status;
+..\app\src\usr_client.c: 1 warning, 0 errors
+compiling usr_server.c...
+compiling rgb_led.c...
+..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\rgb_led.c: 1 warning, 0 errors
+compiling motor_driver.c...
+..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\motor_driver.c: 1 warning, 0 errors
 compiling xc_drv_clock.c...
-compiling xc_drv_gpio.c...
-compiling xc_drv_bor.c...
-compiling xc_drv_systick.c...
-compiling xc_drv_pwr.c...
-compiling xc_drv_wdt.c...
-compiling xc_drv_uart.c...
-compiling xc_drv_adc.c...
 compiling xc_drv_timer.c...
-compiling xc_drv_fmc_spi.c...
+compiling xc_drv_uart.c...
+compiling xc_drv_pwr.c...
+compiling xc_drv_systick.c...
+compiling xc_drv_wdt.c...
+compiling xc_drv_gpio.c...
 compiling xc_drv_pwm.c...
+compiling xc_drv_bor.c...
+compiling xc_drv_fmc_spi.c...
+compiling xc_drv_adc.c...
 compiling xc_gap_api.c...
 compiling xc_gatt_client_api.c...
 compiling nvds.c...
 compiling xc_gatt_server_api.c...
 linking...
 .\Linker\cpu_xip.scat(21): warning: L6314W: No section matches pattern uread4.o(.text).
-Program Size: Code=34852 RO-data=2568 RW-data=864 ZI-data=2036  
+Program Size: Code=35500 RO-data=2568 RW-data=872 ZI-data=2036  
 Finished: 0 information, 1 warning and 0 error messages.
 After Build - User command #1: fromelf --bin --output=app.bin .\Objects\Xinc_ble_sdk.axf
 After Build - User command #2: .\output_tool\BAT\ge_ota.bat
 ��Ŀ¼���ļ� output_bin �Ѿ����ڡ�
-Size of file: 37508 bytes.
-all_size=37508
-size:37508 PageCNT147
+Size of file: 38156 bytes.
+all_size=38156
+size:38156 PageCNT150
 dual_xip
-length:37896
-size:37896
+length:38664
+size:38664
 Addr:16000
-            Size:0x9300
+            Size:0x9600
             BAddr:0x12000
-            Acheck:0xa2e176a0
+            Acheck:0x395890c0
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
             Is xip ota?:1
 ota_data.bin success�Ѹ���         1 ���ļ���
-Size of file: 37508 bytes.
-all_size=37508
-size:37508 PageCNT147
+Size of file: 38156 bytes.
+all_size=38156
+size:38156 PageCNT150
 dual_xip
-length:37896
-size:37896
+length:38664
+size:38664
 Addr:16000
-            Size:0x9300
+            Size:0x9600
             BAddr:0x1e000
-            Acheck:0xa2e176a0
+            Acheck:0x395890c0
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
@@ -191,10 +193,10 @@ is_db=1
 is_th=0
 ��Ҫ���0��sector
 all_size:20000
-size: 37508
+size: 38156
 updata file success !
 �Ѹ���         1 ���ļ���
-".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 31 Warning(s).
+".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 32 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -207,7 +209,7 @@ Package Vendor: ARM
   C:\Users\Administrator\AppData\Local\Arm\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM0\Include
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:11
+Build Time Elapsed:  00:00:25
 </pre>
 </body>
 </html>

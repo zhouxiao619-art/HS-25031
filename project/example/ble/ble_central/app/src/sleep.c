@@ -378,30 +378,19 @@ void system_deepsleep_cfg()
 void cpu_enter_deepsleep()
 {
 	
-
-//     printf("gpio27=%d******************************************-1\n",xc_gpio_read_pin(GPIO_27));
- //    printf("gpio4=%d******************************************-1\n",xc_gpio_read_pin(GPIO_4));
     system_deepsleep_init();
     // PWRKEY Initialization is required after deep sleep wakeup
     xc_pwr_pwrkey_init();
 	   xc_wdt_reload();
-    //gpio27上拉,gpio4下拉
-    xc_gpio_pull_config(GPIO_5, GPIO_PULLUP);
 //	printf("xc_pwr_pwrkey_init\n");
-//    printf("gpio27=%d******************************************-2\n",xc_gpio_read_pin(GPIO_27));
-//     printf("gpio4=%d******************************************-2\n",xc_gpio_read_pin(GPIO_4));
    // ????????:swck????????(????????)
    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); 
 //	printf("LOW_POWER_WAKE\n");
 	rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
-    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_4, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); //????? 
-rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
-
-xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_HIGH_LEVEL);
+xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
 rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 //    printf("GPIO_4\n");
-	  delay_ms(500);
-    xc_gpio_pull_config(GPIO_4,GPIO_PULLDOWN);            
+	  delay_ms(500);   
             printf("deep sleep start++++++++++++++++++++++++++\n");           
          //   xc_pwr_gpio_sleep_config();  //???,??? gpio ????,????
             
@@ -409,28 +398,9 @@ rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 #if (PLF_NVDS)
 
 #endif
-            delay_ms(500);
-            // ???????,?????(????????????????)         
-						 uint8_t gpio4_state = xc_gpio_read_pin(GPIO_4);
-						printf("gpio4_state=%d  end----------------------------------\n",gpio4_state);
-//						delay_ms(1000);
-						if (gpio4_state == 0) {
-							              printf("rest++++++++++++++++++++++++++++++++++++++++\n");
-                            // ???? CPR ????:??? mask,??? 1?0 ????
-                            cpr_rstctl_m0rst_mask__m0_sysresetn_mask__setf(0);  // ????????
-                            cpr_rstctl_m0rst_sw__m0_sysresetn__setf(1);          // ???
-                            for (volatile uint32_t d = 0; d < 1000; d++) { }
-                            cpr_rstctl_m0rst_sw__m0_sysresetn__setf(0);          // ???????
-                            // ?????,????????????,??????? HardFault
-                            while (1) { __NOP(); }
-														printf("................................\n");
-                        }
+            delay_ms(500);         
 //xc_pwr_gpio_sleep_config();
-    /* GPIO_12(SWCK)：深睡前 GPIO 输出低 + 内部下拉，避免悬空/误状态 */
-    xc_gpio_mux_ctl(GPIO_12, GPIO_Mux1);
-    xc_gpio_pull_config(GPIO_12, GPIO_PULLDOWN);
-    xc_gpio_direction_config(GPIO_12, GPIO_DIR_OUTPUT);
-    xc_gpio_write_pin(GPIO_12, GPIO_PIN_RESET);
+
 
     system_deepsleep_cfg();
     

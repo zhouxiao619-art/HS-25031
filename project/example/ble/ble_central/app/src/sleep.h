@@ -13,6 +13,7 @@
 
 void sleep_init(void);
 void sleep_schedule(void);
+void enter_cpu_sleep(void);
 
 #endif //_SLEEP_H_
 

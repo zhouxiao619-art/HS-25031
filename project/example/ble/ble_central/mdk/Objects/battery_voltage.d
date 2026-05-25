@@ -59,5 +59,6 @@
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_adc.h
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_pwm.h
 .\objects\battery_voltage.o: ..\..\..\..\..\component\xc6xx_drivers\Drivers\xc_driver\xc_drv_bor.h
+.\objects\battery_voltage.o: ..\app\src\app_business.h
 .\objects\battery_voltage.o: ..\app\src\scheduler.h
 .\objects\battery_voltage.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stddef.h

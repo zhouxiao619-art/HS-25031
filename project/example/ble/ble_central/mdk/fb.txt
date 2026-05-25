@@ -1,4 +1,4 @@
-;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 14:53:58 2026
+;#<FEEDBACK># ARM Linker, 5060960: Last Updated: Mon May 25 18:08:19 2026
 ;VERSION 0.2
 ;FILE app_business.o
 __asm___14_app_business_c_e7d2c479____REV16 <= USED 0
@@ -42,7 +42,6 @@ nvds_lock <= USED 0
 ;FILE rgb_led.o
 __asm___9_rgb_led_c_226ef8dd____REV16 <= USED 0
 __asm___9_rgb_led_c_226ef8dd____REVSH <= USED 0
-rgb_led_set_solid_color <= USED 0
 ;FILE ringbuffer.o
 ring_buffer_create <= USED 0
 ring_buffer_dequeue <= USED 0
@@ -57,11 +56,8 @@ ring_buffer_queue_arr <= USED 0
 __asm___11_scheduler_c_tick____REV16 <= USED 0
 __asm___11_scheduler_c_tick____REVSH <= USED 0
 scheduler_all_tasks_suspended <= USED 0
-scheduler_get_tick <= USED 0
 scheduler_reset_tick <= USED 0
 scheduler_task_is_suspended <= USED 0
-scheduler_task_resume <= USED 0
-scheduler_task_suspend <= USED 0
 scheduler_timer_stop <= USED 0
 ;FILE sleep.o
 __asm___7_sleep_c_efd8dd31____REV16 <= USED 0
@@ -132,6 +128,7 @@ xc_fmc_spi_flash_write <= USED 0
 __asm___13_xc_drv_gpio_c_f617b6af____REV16 <= USED 0
 __asm___13_xc_drv_gpio_c_f617b6af____REVSH <= USED 0
 xc_gpio_toggle_pin <= USED 0
+xc_gpio_write_pin <= USED 0
 ;FILE xc_drv_pwm.o
 __asm___12_xc_drv_pwm_c_dff6e571____REV16 <= USED 0
 __asm___12_xc_drv_pwm_c_dff6e571____REVSH <= USED 0
