@@ -379,12 +379,14 @@ void cpu_enter_deepsleep()
     xc_pwr_pwrkey_init();
     xc_wdt_reload();
 
-    /* 与主机一致：GPIO5/6 低电平唤醒（BAT 拔出等） */
-    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
-    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
-    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
-    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
-    rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+    xc_gpio_pull_config(GPIO_5, GPIO_PULLUP);
+
+    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); 
+ //	printf("LOW_POWER_WAKE\n");
+     rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+     xc_gpio_pull_config(GPIO_6, GPIO_PULLUP);
+ xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
+ rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 
     system_deepsleep_cfg();
    

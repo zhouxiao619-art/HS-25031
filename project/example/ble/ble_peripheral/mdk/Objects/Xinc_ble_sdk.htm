@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Xinc_ble_sdk.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Xinc_ble_sdk.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon May 25 18:08:18 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon May 25 18:59:18 2026
 <BR><P>
 <H3>Maximum Stack Usage =        680 bytes + Unknown(Functions without stacksize, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -115,20 +115,20 @@ Global Symbols
 <P><STRONG><a name="[1de]"></a>co_buf_release</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE), UNUSED)
 <BR><BR>[Called By]<UL></UL>
 
-<P><STRONG><a name="[148]"></a>ke_msg_alloc</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[149]"></a>ke_msg_alloc</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_activity_delete (via Veneer)
-<LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind (via Veneer)
+<LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind (via Veneer)
 <LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_req_ind_handler (via Veneer)
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler (via Veneer)
 </UL>
 
-<P><STRONG><a name="[14a]"></a>ke_msg_send</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[14b]"></a>ke_msg_send</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_activity_delete (via Veneer)
 <LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_req_ind_handler (via Veneer)
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler (via Veneer)
 </UL>
 
-<P><STRONG><a name="[153]"></a>ke_state_get</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[154]"></a>ke_state_get</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_callback (via Veneer)
 </UL>
 
@@ -144,7 +144,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init (via Veneer)
 </UL>
 
-<P><STRONG><a name="[159]"></a>rwip_schedule</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[15a]"></a>rwip_schedule</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main (via Veneer)
 </UL>
 
@@ -155,28 +155,28 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init (via Veneer)
 </UL>
 
-<P><STRONG><a name="[17f]"></a>FMC_SPI_Init_Oprt</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init (via Veneer)
+<P><STRONG><a name="[180]"></a>FMC_SPI_Init_Oprt</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<BR><BR>[Called By]<UL><LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init (via Veneer)
 </UL>
 
 <P><STRONG><a name="[1a3]"></a>FMC_SPI_Flash_PowerDown</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
 </UL>
 
 <P><STRONG><a name="[1a4]"></a>FMC_SPI_Flash_WakeUp</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
 <LI><a href="#[36]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;MPU_Handler (via Veneer)
 </UL>
 
-<P><STRONG><a name="[168]"></a>FMC_SPI_FlashWrite</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[169]"></a>FMC_SPI_FlashWrite</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[46]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_write (via Veneer)
 </UL>
 
-<P><STRONG><a name="[167]"></a>FMC_SPI_FlashRead</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[168]"></a>FMC_SPI_FlashRead</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[45]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_read (via Veneer)
 </UL>
 
-<P><STRONG><a name="[162]"></a>rom_xc_fmc_spi_flash_erase_page</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[163]"></a>rom_xc_fmc_spi_flash_erase_page</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_erase (via Veneer)
 </UL>
 
@@ -210,10 +210,10 @@ Global Symbols
 <LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_create_advertising (via Veneer)
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback (via Veneer)
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_cb_att_read_get (via Veneer)
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rom_env_host_init (via Veneer)
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel (via Veneer)
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel (via Veneer)
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_init (via Veneer)
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
@@ -231,12 +231,12 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler (via Veneer)
 <LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_uart_init (via Veneer)
 <LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;clock_init (via Veneer)
-<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage (via Veneer)
+<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage (via Veneer)
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_level_smooth (via Veneer)
 <LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;charging_Status_detection (via Veneer)
 <LI><a href="#[191]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_us_to_ticks (via Veneer)
-<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set (via Veneer)
-<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period (via Veneer)
+<LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set (via Veneer)
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period (via Veneer)
 <LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average (via Veneer)
 </UL>
 
@@ -286,14 +286,14 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[1a1]"></a>xc_pwr_ao_timer_pclk32k_set</STRONG> (Thumb, 32 bytes, Stack size 0 bytes, xc_drv_pwr.o(ram_code))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep
 </UL>
 
 <P><STRONG><a name="[1a2]"></a>xc_pwr_dcdc_close</STRONG> (Thumb, 82 bytes, Stack size 0 bytes, xc_drv_pwr.o(ram_code))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep
 </UL>
 
-<P><STRONG><a name="[137]"></a>xc_deep_sleep</STRONG> (Thumb, 292 bytes, Stack size 16 bytes, xc_drv_pwr.o(ram_code))
+<P><STRONG><a name="[138]"></a>xc_deep_sleep</STRONG> (Thumb, 292 bytes, Stack size 16 bytes, xc_drv_pwr.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = xc_deep_sleep
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1a2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_dcdc_close
@@ -306,18 +306,18 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep (via Veneer)
 </UL>
 
-<P><STRONG><a name="[13f]"></a>xc_fmc_spi_init_oprt</STRONG> (Thumb, 138 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[140]"></a>xc_fmc_spi_init_oprt</STRONG> (Thumb, 138 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = xc_fmc_spi_init_oprt
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_status_wait_idle
 </UL>
 <BR>[Called By]<UL><LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_init (via Veneer)
-<LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
-<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
+<LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
+<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init (via Veneer)
 </UL>
 
-<P><STRONG><a name="[140]"></a>xc_fmc_spi_flash_wake_up</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[141]"></a>xc_fmc_spi_flash_wake_up</STRONG> (Thumb, 40 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = xc_fmc_spi_flash_wake_up &rArr; xc_fmc_spi_write_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_disable
@@ -325,12 +325,12 @@ Global Symbols
 <LI><a href="#[1a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_status_wait_idle
 <LI><a href="#[1a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_write_nbyte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
-<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
+<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init (via Veneer)
 </UL>
 
-<P><STRONG><a name="[179]"></a>xc_fmc_spi_flash_write_page</STRONG> (Thumb, 104 bytes, Stack size 280 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[17a]"></a>xc_fmc_spi_flash_write_page</STRONG> (Thumb, 104 bytes, Stack size 280 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 328<LI>Call Chain = xc_fmc_spi_flash_write_page &rArr; xc_fmc_spi_flash_wait_busy &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_disable
@@ -355,10 +355,10 @@ Global Symbols
 <LI><a href="#[1ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ram_memcpy_bytes
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
 </UL>
 
-<P><STRONG><a name="[178]"></a>xc_fmc_spi_flash_read_page</STRONG> (Thumb, 126 bytes, Stack size 72 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[179]"></a>xc_fmc_spi_flash_read_page</STRONG> (Thumb, 126 bytes, Stack size 72 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_disable
@@ -376,14 +376,14 @@ Global Symbols
 <P><STRONG><a name="[192]"></a>xc_fmc_spi_flash_read</STRONG> (Thumb, 142 bytes, Stack size 296 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 392<LI>Call Chain = xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Calls]<UL><LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<BR>[Calls]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
 <LI><a href="#[1ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ram_memcpy_bytes
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 </UL>
-<BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read (via Veneer)
 </UL>
 
-<P><STRONG><a name="[142]"></a>xc_fmc_spi_flash_ruid</STRONG> (Thumb, 104 bytes, Stack size 64 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[143]"></a>xc_fmc_spi_flash_ruid</STRONG> (Thumb, 104 bytes, Stack size 64 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = xc_fmc_spi_flash_ruid &rArr; xc_fmc_spi_flash_wait_busy &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_disable
@@ -398,7 +398,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init (via Veneer)
 </UL>
 
-<P><STRONG><a name="[141]"></a>xc_fmc_spi_flash_rdid</STRONG> (Thumb, 86 bytes, Stack size 24 bytes, xc_drv_fmc_spi.o(ram_code))
+<P><STRONG><a name="[142]"></a>xc_fmc_spi_flash_rdid</STRONG> (Thumb, 86 bytes, Stack size 24 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = xc_fmc_spi_flash_rdid &rArr; xc_fmc_spi_flash_wait_busy &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[1aa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_disable
@@ -409,7 +409,7 @@ Global Symbols
 <LI><a href="#[1a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_write_nbyte
 <LI><a href="#[1ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ram_memcpy_bytes
 </UL>
-<BR>[Called By]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
+<BR>[Called By]<UL><LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get (via Veneer)
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init (via Veneer)
 </UL>
 
@@ -427,7 +427,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_xinc.o(RESET)
 </UL>
-<P><STRONG><a name="[149]"></a>co_rand_word</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[14a]"></a>co_rand_word</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
 </UL>
 
@@ -435,7 +435,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init
 </UL>
 
-<P><STRONG><a name="[147]"></a>gapc_get_bdaddr</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[148]"></a>gapc_get_bdaddr</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_ind_handler
 </UL>
 
@@ -472,7 +472,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_start_advertising
 </UL>
 
-<P><STRONG><a name="[14b]"></a>xc_ble_conn_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[14c]"></a>xc_ble_conn_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
 
@@ -480,35 +480,35 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_init
 </UL>
 
-<P><STRONG><a name="[14c]"></a>xc_ble_gatt_cli_mtu_exch</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[14d]"></a>xc_ble_gatt_cli_mtu_exch</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
 
-<P><STRONG><a name="[13a]"></a>xc_ble_gatt_service16_add</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
+<P><STRONG><a name="[13b]"></a>xc_ble_gatt_service16_add</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<BR><BR>[Called By]<UL><LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
 </UL>
 
-<P><STRONG><a name="[17b]"></a>xc_ble_gatt_srv_notify</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[17c]"></a>xc_ble_gatt_srv_notify</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;slave_send_data
 </UL>
 
-<P><STRONG><a name="[13b]"></a>xc_ble_gatt_srv_read_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[13c]"></a>xc_ble_gatt_srv_read_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_cb_att_read_get
 </UL>
 
-<P><STRONG><a name="[13c]"></a>xc_ble_gatt_srv_write_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[13d]"></a>xc_ble_gatt_srv_write_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_cb_att_val_set
 </UL>
 
-<P><STRONG><a name="[139]"></a>xc_ble_gatt_user_srv_register</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
+<P><STRONG><a name="[13a]"></a>xc_ble_gatt_user_srv_register</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<BR><BR>[Called By]<UL><LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
 </UL>
 
-<P><STRONG><a name="[151]"></a>xc_ble_get_dev_info_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
+<P><STRONG><a name="[152]"></a>xc_ble_get_dev_info_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<BR><BR>[Called By]<UL><LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
 </UL>
 
-<P><STRONG><a name="[14f]"></a>xc_ble_param_update_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[150]"></a>xc_ble_param_update_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
 
@@ -516,11 +516,11 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_set_adv_data
 </UL>
 
-<P><STRONG><a name="[154]"></a>xc_ble_set_dev_config</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
-<BR><BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<P><STRONG><a name="[155]"></a>xc_ble_set_dev_config</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<BR><BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 </UL>
 
-<P><STRONG><a name="[14e]"></a>xc_ble_set_dev_info_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
+<P><STRONG><a name="[14f]"></a>xc_ble_set_dev_info_cfm</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, rom_symdefs.o(ABSOLUTE))
 <BR><BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
 
@@ -821,7 +821,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[99]"></a>__aeabi_memcpy4</STRONG> (Thumb, 56 bytes, Stack size 0 bytes, rt_memcpy.o(.emb_text))
-<BR><BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<BR><BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
 
@@ -925,10 +925,10 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[8b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_char_file
 </UL>
-<BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
+<BR>[Called By]<UL><LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
 <LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 <LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_delete_advertising
-<LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 <LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_callback
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 <LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_handle_downlink_cmd
@@ -936,18 +936,18 @@ Global Symbols
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;slave_send_data
 <LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_cb_att_val_set
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_cb_att_read_get
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
+<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
 <LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
 <LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_req_ind_handler
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_ind_handler
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
 <LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_ind_handler
-<LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_system_param_check
-<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
+<LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_system_param_check
+<LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init
 <LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;board_init
-<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
+<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
 <LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_voltage_treatment
 <LI><a href="#[11e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_send_data_to_app
 <LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_validate_packet
@@ -971,7 +971,7 @@ Global Symbols
 <LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_lights_only_enter
 <LI><a href="#[29]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WDT_Handler
 <LI><a href="#[cd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart_user_handler
-<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_intr_callback
 <LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_erase
 </UL>
@@ -1065,12 +1065,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[a3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_char_common
 </UL>
 
-<P><STRONG><a name="[150]"></a>memcmp</STRONG> (Thumb, 90 bytes, Stack size 8 bytes, memcmp.o(.text))
+<P><STRONG><a name="[151]"></a>memcmp</STRONG> (Thumb, 90 bytes, Stack size 8 bytes, memcmp.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = memcmp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
 <LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_req_ind_handler
-<LI><a href="#[164]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
+<LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
 </UL>
 
 <P><STRONG><a name="[98]"></a>__aeabi_memcpy</STRONG> (Thumb, 130 bytes, Stack size 24 bytes, rt_memcpy.o(.text))
@@ -1086,7 +1086,7 @@ Global Symbols
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
 <LI><a href="#[48]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_single_addr_name
 <LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_mac_pair_send_ex
-<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
+<LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
 </UL>
 
 <P><STRONG><a name="[25d]"></a>__rt_memcpy</STRONG> (Thumb, 0 bytes, Stack size 24 bytes, rt_memcpy.o(.text), UNUSED)
@@ -1608,15 +1608,15 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[b6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;btod_internal_mul
 </UL>
 
-<P><STRONG><a name="[146]"></a>__ARM_common_switch8</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, app_sec.o(i.__ARM_common_switch8))
+<P><STRONG><a name="[147]"></a>__ARM_common_switch8</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, app_sec.o(i.__ARM_common_switch8))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = __ARM_common_switch8
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_ind_handler
-<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_color_to_levels
+<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_color_to_levels
 <LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
-<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
+<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
 </UL>
 
 <P><STRONG><a name="[ae]"></a>__ARM_fpclassify</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, fpclassify.o(i.__ARM_fpclassify))
@@ -1744,7 +1744,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[ee]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_advertise_create
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 </UL>
 
 <P><STRONG><a name="[ef]"></a>app_delete_advertising</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, app_task.o(i.app_delete_advertising))
@@ -1754,7 +1754,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[f0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_activity_delete
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 </UL>
 
 <P><STRONG><a name="[f1]"></a>app_get_dev_name</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, app_task.o(i.app_get_dev_name))
@@ -1762,7 +1762,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
-<BR>[Called By]<UL><LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
+<BR>[Called By]<UL><LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
 </UL>
 
 <P><STRONG><a name="[f2]"></a>app_init</STRONG> (Thumb, 54 bytes, Stack size 8 bytes, app_task.o(i.app_init))
@@ -1795,7 +1795,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_advertise_start
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
 
@@ -1862,7 +1862,7 @@ Global Symbols
 <LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_frsub
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
+<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
 </UL>
 
 <P><STRONG><a name="[e1]"></a>ble_data_handler_init_nvds_state</STRONG> (Thumb, 60 bytes, Stack size 24 bytes, ble_data_handler.o(i.ble_data_handler_init_nvds_state))
@@ -2003,15 +2003,16 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;board_init
 </UL>
 
-<P><STRONG><a name="[fc]"></a>cpu_enter_deepsleep</STRONG> (Thumb, 74 bytes, Stack size 16 bytes, sleep.o(i.cpu_enter_deepsleep))
+<P><STRONG><a name="[fc]"></a>cpu_enter_deepsleep</STRONG> (Thumb, 88 bytes, Stack size 16 bytes, sleep.o(i.cpu_enter_deepsleep))
 <BR><BR>[Stack]<UL><LI>Max Depth = 192 + Unknown Stack Size
 <LI>Call Chain = cpu_enter_deepsleep &rArr; xc_pwr_pwrkey_deepsleep_wake_config &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[133]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_init
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
-<LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
+<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
+<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_pull_config
+<LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
 <LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_init
-<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_cfg
+<LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_cfg
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_reload
 <LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2021,22 +2022,22 @@ Global Symbols
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_lights_only_process
 </UL>
 
-<P><STRONG><a name="[138]"></a>custom_svc_add</STRONG> (Thumb, 98 bytes, Stack size 32 bytes, usr_server.o(i.custom_svc_add))
+<P><STRONG><a name="[139]"></a>custom_svc_add</STRONG> (Thumb, 98 bytes, Stack size 32 bytes, usr_server.o(i.custom_svc_add))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = custom_svc_add &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_service16_add
-<LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_user_srv_register
+<BR>[Calls]<UL><LI><a href="#[13b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_service16_add
+<LI><a href="#[13a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_user_srv_register
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<BR>[Called By]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 </UL>
 
 <P><STRONG><a name="[53]"></a>custom_svc_cb_att_read_get</STRONG> (Thumb, 80 bytes, Stack size 544 bytes, usr_server.o(i.custom_svc_cb_att_read_get))
 <BR><BR>[Stack]<UL><LI>Max Depth = 680 + Unknown Stack Size
 <LI>Call Chain = custom_svc_cb_att_read_get &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_read_cfm
+<BR>[Calls]<UL><LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_read_cfm
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
@@ -2049,7 +2050,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_waiting
 <LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_handle_downlink_cmd
 <LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_link_ready
-<LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_write_cfm
+<LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_write_cfm
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> usr_server.o(.constdata)
@@ -2060,7 +2061,7 @@ Global Symbols
 <P><STRONG><a name="[e0]"></a>delay_ms</STRONG> (Thumb, 22 bytes, Stack size 16 bytes, xc_drv_systick.o(i.delay_ms))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = delay_ms &rArr; delay_us
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<BR>[Calls]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 <LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
@@ -2068,18 +2069,18 @@ Global Symbols
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[13d]"></a>delay_us</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, xc_drv_systick.o(i.delay_us))
+<P><STRONG><a name="[13e]"></a>delay_us</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, xc_drv_systick.o(i.delay_us))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = delay_us
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_systick_unit_get
+<BR>[Calls]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_systick_unit_get
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
-<LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
-<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
+<LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
 </UL>
 
 <P><STRONG><a name="[195]"></a>extract32_16</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(i.extract32_16))
-<BR><BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
+<BR><BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
 </UL>
 
 <P><STRONG><a name="[a4]"></a>ferror</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, system_xinc.o(i.ferror))
@@ -2090,13 +2091,13 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 512 + Unknown Stack Size
 <LI>Call Chain = flash_init &rArr; xc_unique_identification_read &rArr; xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Calls]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
-<LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid (via Veneer)
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid (via Veneer)
-<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
-<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
+<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid (via Veneer)
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid (via Veneer)
+<LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
+<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_idivmod (via Veneer)
 <LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2104,16 +2105,16 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init
 </UL>
 
-<P><STRONG><a name="[143]"></a>flash_size_and_type_get</STRONG> (Thumb, 86 bytes, Stack size 16 bytes, xc_drv_fmc_spi.o(i.flash_size_and_type_get))
+<P><STRONG><a name="[144]"></a>flash_size_and_type_get</STRONG> (Thumb, 86 bytes, Stack size 16 bytes, xc_drv_fmc_spi.o(i.flash_size_and_type_get))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = flash_size_and_type_get &rArr; xc_fmc_spi_flash_rdid &rArr; xc_fmc_spi_flash_wait_busy &rArr; xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
-<LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
-<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
+<BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
+<LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_space_init
 <LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init
 </UL>
 
@@ -2124,7 +2125,7 @@ Global Symbols
 <LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_refresh_service_state
 </UL>
 
-<P><STRONG><a name="[163]"></a>get_fota_env_addr</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, nvds.o(i.get_fota_env_addr))
+<P><STRONG><a name="[164]"></a>get_fota_env_addr</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, nvds.o(i.get_fota_env_addr))
 <BR><BR>[Called By]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init
 </UL>
 
@@ -2133,13 +2134,13 @@ Global Symbols
 <LI>Call Chain = main &rArr; bluetooth_init &rArr; flash_init &rArr; xc_unique_identification_read &rArr; xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
 <BR>[Calls]<UL><LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_reload
-<LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_system_param_check
-<LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_bor_init
-<LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
-<LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rwip_schedule (via Veneer)
+<LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_system_param_check
+<LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_bor_init
+<LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
+<LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rwip_schedule (via Veneer)
 <LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
 <LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_task_exec
-<LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
+<LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
 <LI><a href="#[128]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;board_init
 <LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init
 </UL>
@@ -2156,16 +2157,16 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 232 + Unknown Stack Size
 <LI>Call Chain = motor_init &rArr; xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
-<LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
-<LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
+<BR>[Calls]<UL><LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
+<LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
+<LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 </UL>
 
-<P><STRONG><a name="[171]"></a>motor_is_active</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, motor_driver.o(i.motor_is_active))
+<P><STRONG><a name="[172]"></a>motor_is_active</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, motor_driver.o(i.motor_is_active))
 <BR><BR>[Called By]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
 </UL>
 
@@ -2173,7 +2174,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 144 + Unknown Stack Size
 <LI>Call Chain = motor_set_mode &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
+<BR>[Calls]<UL><LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_link_ready
@@ -2186,24 +2187,24 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 144 + Unknown Stack Size
 <LI>Call Chain = motor_set_mode_force &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
+<BR>[Calls]<UL><LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_vibe_sync_from_ble_mode
 </UL>
 
-<P><STRONG><a name="[15f]"></a>motor_update</STRONG> (Thumb, 88 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
+<P><STRONG><a name="[160]"></a>motor_update</STRONG> (Thumb, 88 bytes, Stack size 8 bytes, motor_driver.o(i.motor_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = motor_update &rArr; motor_enter_phase
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
+<BR>[Calls]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
 </UL>
 <BR>[Called By]<UL><LI><a href="#[8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_rgb_task_process
 </UL>
 
-<P><STRONG><a name="[160]"></a>nvds_browse_tag</STRONG> (Thumb, 52 bytes, Stack size 40 bytes, nvds.o(i.nvds_browse_tag))
+<P><STRONG><a name="[161]"></a>nvds_browse_tag</STRONG> (Thumb, 52 bytes, Stack size 40 bytes, nvds.o(i.nvds_browse_tag))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = nvds_browse_tag &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
+<BR>[Calls]<UL><LI><a href="#[162]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_get
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_del
@@ -2212,7 +2213,7 @@ Global Symbols
 <P><STRONG><a name="[118]"></a>nvds_del</STRONG> (Thumb, 52 bytes, Stack size 24 bytes, nvds.o(i.nvds_del))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = nvds_del &rArr; nvds_browse_tag &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
+<BR>[Calls]<UL><LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_handle_downlink_cmd
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
@@ -2223,7 +2224,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 160 + Unknown Stack Size
 <LI>Call Chain = nvds_erase &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[162]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rom_xc_fmc_spi_flash_erase_page (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rom_xc_fmc_spi_flash_erase_page (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> nvds.o(i.nvds_init)
@@ -2231,7 +2232,7 @@ Global Symbols
 <P><STRONG><a name="[114]"></a>nvds_get</STRONG> (Thumb, 62 bytes, Stack size 40 bytes, nvds.o(i.nvds_get))
 <BR><BR>[Stack]<UL><LI>Max Depth = 112<LI>Call Chain = nvds_get &rArr; nvds_browse_tag &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
+<BR>[Calls]<UL><LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_encrypt_req_ind_handler
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
@@ -2241,34 +2242,34 @@ Global Symbols
 <P><STRONG><a name="[121]"></a>nvds_init</STRONG> (Thumb, 48 bytes, Stack size 8 bytes, nvds.o(i.nvds_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = nvds_init &rArr; nvds_is_magic_number_ok &rArr; memcmp
 </UL>
-<BR>[Calls]<UL><LI><a href="#[164]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
-<LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
-<LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_fota_env_addr
+<BR>[Calls]<UL><LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_is_magic_number_ok
+<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
+<LI><a href="#[164]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_fota_env_addr
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;bluetooth_init
 </UL>
 
-<P><STRONG><a name="[165]"></a>nvds_init_memory</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, nvds.o(i.nvds_init_memory))
+<P><STRONG><a name="[166]"></a>nvds_init_memory</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, nvds.o(i.nvds_init_memory))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = nvds_init_memory
 </UL>
 <BR>[Called By]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init
-<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
+<LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
 </UL>
 
-<P><STRONG><a name="[164]"></a>nvds_is_magic_number_ok</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, nvds.o(i.nvds_is_magic_number_ok))
+<P><STRONG><a name="[165]"></a>nvds_is_magic_number_ok</STRONG> (Thumb, 36 bytes, Stack size 16 bytes, nvds.o(i.nvds_is_magic_number_ok))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = nvds_is_magic_number_ok &rArr; memcmp
 </UL>
-<BR>[Calls]<UL><LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
+<BR>[Calls]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init
 </UL>
 
-<P><STRONG><a name="[166]"></a>nvds_purge</STRONG> (Thumb, 98 bytes, Stack size 40 bytes, nvds.o(i.nvds_purge))
+<P><STRONG><a name="[167]"></a>nvds_purge</STRONG> (Thumb, 98 bytes, Stack size 40 bytes, nvds.o(i.nvds_purge))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = nvds_purge &rArr; nvds_walk_tag
 </UL>
 <BR>[Calls]<UL><LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-<LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
-<LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
+<LI><a href="#[162]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
+<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_init_memory
 </UL>
 <BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
 </UL>
@@ -2276,9 +2277,9 @@ Global Symbols
 <P><STRONG><a name="[117]"></a>nvds_put</STRONG> (Thumb, 202 bytes, Stack size 304 bytes, nvds.o(i.nvds_put))
 <BR><BR>[Stack]<UL><LI>Max Depth = 376<LI>Call Chain = nvds_put &rArr; nvds_purge &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
-<LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
-<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
+<BR>[Calls]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
+<LI><a href="#[162]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_walk_tag
+<LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
 </UL>
 <BR>[Called By]<UL><LI><a href="#[115]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_handle_downlink_cmd
 <LI><a href="#[4e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_bond_req_ind_handler
@@ -2288,32 +2289,32 @@ Global Symbols
 <P><STRONG><a name="[45]"></a>nvds_read</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, nvds.o(i.nvds_read))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = nvds_read
 </UL>
-<BR>[Calls]<UL><LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_FlashRead (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[168]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_FlashRead (via Veneer)
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> nvds.o(i.nvds_init)
 </UL>
-<P><STRONG><a name="[144]"></a>nvds_space_init</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, nvds.o(i.nvds_space_init))
+<P><STRONG><a name="[145]"></a>nvds_space_init</STRONG> (Thumb, 52 bytes, Stack size 16 bytes, nvds.o(i.nvds_space_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152 + Unknown Stack Size
 <LI>Call Chain = nvds_space_init &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
+<BR>[Calls]<UL><LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init
 </UL>
 
-<P><STRONG><a name="[161]"></a>nvds_walk_tag</STRONG> (Thumb, 52 bytes, Stack size 32 bytes, nvds.o(i.nvds_walk_tag))
+<P><STRONG><a name="[162]"></a>nvds_walk_tag</STRONG> (Thumb, 52 bytes, Stack size 32 bytes, nvds.o(i.nvds_walk_tag))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = nvds_walk_tag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
-<LI><a href="#[166]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
-<LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
+<LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_purge
+<LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_browse_tag
 </UL>
 
 <P><STRONG><a name="[46]"></a>nvds_write</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, nvds.o(i.nvds_write))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = nvds_write
 </UL>
-<BR>[Calls]<UL><LI><a href="#[168]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_FlashWrite (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_FlashWrite (via Veneer)
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> nvds.o(i.nvds_init)
 </UL>
@@ -2342,12 +2343,12 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[30]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;PWM_Handler
 </UL>
 
-<P><STRONG><a name="[16b]"></a>pwm_pin_set</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.pwm_pin_set))
+<P><STRONG><a name="[16c]"></a>pwm_pin_set</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.pwm_pin_set))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = pwm_pin_set &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
+<BR>[Called By]<UL><LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
 </UL>
 
 <P><STRONG><a name="[e6]"></a>read_battery_level</STRONG> (Thumb, 90 bytes, Stack size 24 bytes, battery_voltage.o(i.read_battery_level))
@@ -2355,7 +2356,7 @@ Global Symbols
 <LI>Call Chain = read_battery_level &rArr; read_battery_voltage &rArr; xc_adc_start_get_value &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_read_pin
-<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
+<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
 <LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_level_calculate
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_level_smooth
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2366,11 +2367,11 @@ Global Symbols
 <LI><a href="#[f7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_lights_only_enter
 </UL>
 
-<P><STRONG><a name="[16c]"></a>read_battery_voltage</STRONG> (Thumb, 90 bytes, Stack size 40 bytes, battery_voltage.o(i.read_battery_voltage))
+<P><STRONG><a name="[16d]"></a>read_battery_voltage</STRONG> (Thumb, 90 bytes, Stack size 40 bytes, battery_voltage.o(i.read_battery_voltage))
 <BR><BR>[Stack]<UL><LI>Max Depth = 208 + Unknown Stack Size
 <LI>Call Chain = read_battery_voltage &rArr; xc_adc_start_get_value &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
+<BR>[Calls]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
 <LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_init
 <LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_voltage_treatment
@@ -2380,7 +2381,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[193]"></a>reverse_verif_is_true</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(i.reverse_verif_is_true))
-<BR><BR>[Called By]<UL><LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
+<BR><BR>[Called By]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_unique_identification_read
 </UL>
 
 <P><STRONG><a name="[d4]"></a>rgb_led_get_effect</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, rgb_led.o(i.rgb_led_get_effect))
@@ -2392,8 +2393,8 @@ Global Symbols
 <LI>Call Chain = rgb_led_init &rArr; rgb_pwm_init_channel &rArr; xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
-<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
@@ -2402,7 +2403,7 @@ Global Symbols
 <P><STRONG><a name="[d2]"></a>rgb_led_set_effect</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_led_set_effect))
 <BR><BR>[Stack]<UL><LI>Max Depth = 60<LI>Call Chain = rgb_led_set_effect &rArr; rgb_show_color &rArr; rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
-<BR>[Calls]<UL><LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
+<BR>[Calls]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 <LI><a href="#[d0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_end
@@ -2422,10 +2423,10 @@ Global Symbols
 <P><STRONG><a name="[12f]"></a>rgb_led_update</STRONG> (Thumb, 166 bytes, Stack size 16 bytes, rgb_led.o(i.rgb_led_update))
 <BR><BR>[Stack]<UL><LI>Max Depth = 68<LI>Call Chain = rgb_led_update &rArr; rgb_show_color &rArr; rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
-<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
-<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_tick_elapsed
-<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_is_active
+<BR>[Calls]<UL><LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_tick_elapsed
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_is_active
 </UL>
 <BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;charging_Status_detection
 <LI><a href="#[8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_rgb_task_process
@@ -2472,9 +2473,9 @@ Global Symbols
 <P><STRONG><a name="[e7]"></a>scheduler_timer_init</STRONG> (Thumb, 62 bytes, Stack size 32 bytes, scheduler.o(i.scheduler_timer_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 72<LI>Call Chain = scheduler_timer_init &rArr; xc_timer_set_value &rArr; xc_timer_us_to_ticks
 </UL>
-<BR>[Calls]<UL><LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_start
-<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_set_value
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_init
+<BR>[Calls]<UL><LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_start
+<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_set_value
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
 </UL>
@@ -2482,8 +2483,8 @@ Global Symbols
 <P><STRONG><a name="[48]"></a>set_single_addr_name</STRONG> (Thumb, 92 bytes, Stack size 272 bytes, arch_main.o(i.set_single_addr_name))
 <BR><BR>[Stack]<UL><LI>Max Depth = 600<LI>Call Chain = set_single_addr_name &rArr; xc_fmc_spi_flash_write_page &rArr; xc_fmc_spi_flash_wait_busy &rArr; xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Calls]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page (via Veneer)
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page (via Veneer)
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page (via Veneer)
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 </UL>
@@ -2500,52 +2501,52 @@ Global Symbols
 <LI>Call Chain = slave_send_data &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_app_env
-<LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;srv_get_hdl_from_att_idx
-<LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_notify
+<LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;srv_get_hdl_from_att_idx
+<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_srv_notify
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_send_data_to_app
 <LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ble_mac_pair_send_ex
 </UL>
 
-<P><STRONG><a name="[156]"></a>sleep_init</STRONG> (Thumb, 38 bytes, Stack size 24 bytes, sleep.o(i.sleep_init))
+<P><STRONG><a name="[157]"></a>sleep_init</STRONG> (Thumb, 38 bytes, Stack size 24 bytes, sleep.o(i.sleep_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 76<LI>Call Chain = sleep_init &rArr; system_sleep_init &rArr; xc_pwr_gpio_sleep_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_init
-<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init
-<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_lightsleep_cfg
+<BR>[Calls]<UL><LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_init
+<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init
+<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_lightsleep_cfg
 </UL>
 <BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[17a]"></a>srv_get_hdl_from_att_idx</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, usr_server.o(i.srv_get_hdl_from_att_idx))
+<P><STRONG><a name="[17b]"></a>srv_get_hdl_from_att_idx</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, usr_server.o(i.srv_get_hdl_from_att_idx))
 <BR><BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;slave_send_data
 </UL>
 
-<P><STRONG><a name="[136]"></a>system_deepsleep_cfg</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, sleep.o(i.system_deepsleep_cfg))
+<P><STRONG><a name="[137]"></a>system_deepsleep_cfg</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, sleep.o(i.system_deepsleep_cfg))
 <BR><BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
 </UL>
 
 <P><STRONG><a name="[132]"></a>system_deepsleep_init</STRONG> (Thumb, 20 bytes, Stack size 8 bytes, sleep.o(i.system_deepsleep_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = system_deepsleep_init &rArr; xc_pwr_gpio_sleep_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
-<LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
+<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
 </UL>
 <BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
 </UL>
 
-<P><STRONG><a name="[17d]"></a>system_lightsleep_cfg</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, sleep.o(i.system_lightsleep_cfg))
-<BR><BR>[Called By]<UL><LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
+<P><STRONG><a name="[17e]"></a>system_lightsleep_cfg</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, sleep.o(i.system_lightsleep_cfg))
+<BR><BR>[Called By]<UL><LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
 </UL>
 
-<P><STRONG><a name="[17c]"></a>system_sleep_init</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, sleep.o(i.system_sleep_init))
+<P><STRONG><a name="[17d]"></a>system_sleep_init</STRONG> (Thumb, 18 bytes, Stack size 8 bytes, sleep.o(i.system_sleep_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = system_sleep_init &rArr; xc_pwr_gpio_sleep_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_Init_Oprt (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FMC_SPI_Init_Oprt (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
+<BR>[Called By]<UL><LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
 </UL>
 
 <P><STRONG><a name="[ca]"></a>systick_callback</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, xc_drv_systick.o(i.systick_callback))
@@ -2578,11 +2579,11 @@ Global Symbols
 <LI><a href="#[d6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_refresh_service_state
 </UL>
 
-<P><STRONG><a name="[155]"></a>wdt_init</STRONG> (Thumb, 26 bytes, Stack size 16 bytes, arch_main.o(i.wdt_init))
+<P><STRONG><a name="[156]"></a>wdt_init</STRONG> (Thumb, 26 bytes, Stack size 16 bytes, arch_main.o(i.wdt_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = wdt_init &rArr; xc_wdt_init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_start
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_init
+<BR>[Calls]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_start
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_wdt_init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
@@ -2590,10 +2591,10 @@ Global Symbols
 <P><STRONG><a name="[108]"></a>xc_adc_channel_gpio_config</STRONG> (Thumb, 106 bytes, Stack size 16 bytes, xc_drv_adc.o(i.xc_adc_channel_gpio_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = xc_adc_channel_gpio_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<BR>[Calls]<UL><LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
 <LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
+<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_adc_init
 </UL>
 
@@ -2602,58 +2603,58 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
+<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;adc_intr_callback
 </UL>
 
 <P><STRONG><a name="[107]"></a>xc_adc_init</STRONG> (Thumb, 210 bytes, Stack size 16 bytes, xc_drv_adc.o(i.xc_adc_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = xc_adc_init
 </UL>
-<BR>[Calls]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
+<BR>[Calls]<UL><LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
+<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;battery_adc_init
 </UL>
 
-<P><STRONG><a name="[16d]"></a>xc_adc_start_get_value</STRONG> (Thumb, 182 bytes, Stack size 32 bytes, xc_drv_adc.o(i.xc_adc_start_get_value))
+<P><STRONG><a name="[16e]"></a>xc_adc_start_get_value</STRONG> (Thumb, 182 bytes, Stack size 32 bytes, xc_drv_adc.o(i.xc_adc_start_get_value))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = xc_adc_start_get_value &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[cf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_data_average
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_fifo_flush
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
+<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;read_battery_voltage
 </UL>
 
 <P><STRONG><a name="[1a6]"></a>xc_adc_wakeup</STRONG> (Thumb, 12 bytes, Stack size 0 bytes, xc_drv_pwr.o(i.xc_adc_wakeup))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
 </UL>
 
 <P><STRONG><a name="[f0]"></a>xc_ble_activity_delete</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, xc_gap_api.o(i.xc_ble_activity_delete))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = xc_ble_activity_delete
 </UL>
-<BR>[Calls]<UL><LI><a href="#[14a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
-<LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
+<LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
 </UL>
 <BR>[Called By]<UL><LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_delete_advertising
 </UL>
 
-<P><STRONG><a name="[157]"></a>xc_bor_init</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, xc_drv_bor.o(i.xc_bor_init))
+<P><STRONG><a name="[158]"></a>xc_bor_init</STRONG> (Thumb, 40 bytes, Stack size 0 bytes, xc_drv_bor.o(i.xc_bor_init))
 <BR><BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
 <P><STRONG><a name="[18b]"></a>xc_clock_bbpll_common_cfg</STRONG> (Thumb, 50 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_bbpll_common_cfg))
-<BR><BR>[Called By]<UL><LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<BR><BR>[Called By]<UL><LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 </UL>
 
-<P><STRONG><a name="[183]"></a>xc_clock_bbpll_freq_cfg</STRONG> (Thumb, 224 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg))
+<P><STRONG><a name="[184]"></a>xc_clock_bbpll_freq_cfg</STRONG> (Thumb, 224 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_bbpll_freq_cfg))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
-<LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<BR>[Calls]<UL><LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
 </UL>
-<BR>[Called By]<UL><LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<BR>[Called By]<UL><LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 </UL>
 
 <P><STRONG><a name="[131]"></a>xc_clock_hfclk_in_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_hfclk_in_get))
@@ -2663,13 +2664,13 @@ Global Symbols
 <LI><a href="#[18c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_vol_set
 <LI><a href="#[190]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_rc32k_soft_calib_set
 <LI><a href="#[18f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_rc32k_calib_init
-<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
 </UL>
 
-<P><STRONG><a name="[184]"></a>xc_clock_hfclk_set</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_hfclk_set))
+<P><STRONG><a name="[185]"></a>xc_clock_hfclk_set</STRONG> (Thumb, 192 bytes, Stack size 32 bytes, xc_drv_clock.o(i.xc_clock_hfclk_set))
 <BR><BR>[Stack]<UL><LI>Max Depth = 88<LI>Call Chain = xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<BR>[Calls]<UL><LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 <LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 </UL>
 <BR>[Called By]<UL><LI><a href="#[130]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_init_cfg
@@ -2678,17 +2679,17 @@ Global Symbols
 <P><STRONG><a name="[130]"></a>xc_clock_init_cfg</STRONG> (Thumb, 22 bytes, Stack size 8 bytes, xc_drv_clock.o(i.xc_clock_init_cfg))
 <BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = xc_clock_init_cfg &rArr; xc_clock_hfclk_set &rArr; xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
-<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set
+<BR>[Calls]<UL><LI><a href="#[187]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
+<LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set
 </UL>
 <BR>[Called By]<UL><LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;clock_init
 </UL>
 
-<P><STRONG><a name="[16a]"></a>xc_clock_lfclk_in_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_lfclk_in_get))
-<BR><BR>[Called By]<UL><LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
+<P><STRONG><a name="[16b]"></a>xc_clock_lfclk_in_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_lfclk_in_get))
+<BR><BR>[Called By]<UL><LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
 </UL>
 
-<P><STRONG><a name="[186]"></a>xc_clock_lfclk_set</STRONG> (Thumb, 96 bytes, Stack size 16 bytes, xc_drv_clock.o(i.xc_clock_lfclk_set))
+<P><STRONG><a name="[187]"></a>xc_clock_lfclk_set</STRONG> (Thumb, 96 bytes, Stack size 16 bytes, xc_drv_clock.o(i.xc_clock_lfclk_set))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = xc_clock_lfclk_set &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
@@ -2697,7 +2698,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[18d]"></a>xc_clock_lfclk_src_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_clock_lfclk_src_get))
-<BR><BR>[Called By]<UL><LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
+<BR><BR>[Called By]<UL><LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
 </UL>
 
 <P><STRONG><a name="[c2]"></a>xc_gpio_direction_config</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, xc_drv_gpio.o(i.xc_gpio_direction_config))
@@ -2705,7 +2706,7 @@ Global Symbols
 <LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Int_Init
 </UL>
 
-<P><STRONG><a name="[188]"></a>xc_gpio_fun_sel</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_fun_sel))
+<P><STRONG><a name="[189]"></a>xc_gpio_fun_sel</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_fun_sel))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = xc_gpio_fun_sel
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
@@ -2714,40 +2715,41 @@ Global Symbols
 <P><STRONG><a name="[c3]"></a>xc_gpio_init</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
-<BR>[Calls]<UL><LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_direction_config
-<LI><a href="#[18a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_pull_config
-<LI><a href="#[187]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_mux_ctl
-<LI><a href="#[189]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_it_config
-<LI><a href="#[188]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_fun_sel
+<BR>[Calls]<UL><LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_pull_config
+<LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_direction_config
+<LI><a href="#[188]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_mux_ctl
+<LI><a href="#[18a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_it_config
+<LI><a href="#[189]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_fun_sel
 </UL>
 <BR>[Called By]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_business_init
-<LI><a href="#[135]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
-<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
+<LI><a href="#[136]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_pwrkey_deepsleep_wake_config
+<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_gpio_sleep_config
 <LI><a href="#[de]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;power_on_check_s1s2
 <LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_uart_init
 <LI><a href="#[108]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_channel_gpio_config
 <LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_init
 <LI><a href="#[c0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Int_Init
-<LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_pin_set
+<LI><a href="#[187]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_set
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_pin_set
 </UL>
 
-<P><STRONG><a name="[189]"></a>xc_gpio_it_config</STRONG> (Thumb, 46 bytes, Stack size 12 bytes, xc_drv_gpio.o(i.xc_gpio_it_config))
+<P><STRONG><a name="[18a]"></a>xc_gpio_it_config</STRONG> (Thumb, 46 bytes, Stack size 12 bytes, xc_drv_gpio.o(i.xc_gpio_it_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = xc_gpio_it_config
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
 
-<P><STRONG><a name="[187]"></a>xc_gpio_mux_ctl</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_mux_ctl))
+<P><STRONG><a name="[188]"></a>xc_gpio_mux_ctl</STRONG> (Thumb, 70 bytes, Stack size 8 bytes, xc_drv_gpio.o(i.xc_gpio_mux_ctl))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = xc_gpio_mux_ctl
 </UL>
 <BR>[Called By]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
 
-<P><STRONG><a name="[18a]"></a>xc_gpio_pull_config</STRONG> (Thumb, 228 bytes, Stack size 12 bytes, xc_drv_gpio.o(i.xc_gpio_pull_config))
+<P><STRONG><a name="[135]"></a>xc_gpio_pull_config</STRONG> (Thumb, 228 bytes, Stack size 12 bytes, xc_drv_gpio.o(i.xc_gpio_pull_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = xc_gpio_pull_config
 </UL>
-<BR>[Called By]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
+<BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;cpu_enter_deepsleep
+<LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 </UL>
 
 <P><STRONG><a name="[c5]"></a>xc_gpio_read_pin</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, xc_drv_gpio.o(i.xc_gpio_read_pin))
@@ -2759,63 +2761,63 @@ Global Symbols
 <LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;charging_Status_detection
 </UL>
 
-<P><STRONG><a name="[185]"></a>xc_hfclk_set</STRONG> (Thumb, 58 bytes, Stack size 16 bytes, xc_drv_clock.o(i.xc_hfclk_set))
+<P><STRONG><a name="[186]"></a>xc_hfclk_set</STRONG> (Thumb, 58 bytes, Stack size 16 bytes, xc_drv_clock.o(i.xc_hfclk_set))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = xc_hfclk_set &rArr; xc_clock_bbpll_freq_cfg &rArr; __ARM_common_switch8
 </UL>
 <BR>[Calls]<UL><LI><a href="#[18c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwr_vol_set
-<LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
-<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
+<LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_freq_cfg
 <LI><a href="#[18b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_bbpll_common_cfg
 </UL>
-<BR>[Called By]<UL><LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set
+<BR>[Called By]<UL><LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_set
 </UL>
 
-<P><STRONG><a name="[174]"></a>xc_pwm_dutycycle_set</STRONG> (Thumb, 104 bytes, Stack size 20 bytes, xc_drv_pwm.o(i.xc_pwm_dutycycle_set))
+<P><STRONG><a name="[175]"></a>xc_pwm_dutycycle_set</STRONG> (Thumb, 104 bytes, Stack size 20 bytes, xc_drv_pwm.o(i.xc_pwm_dutycycle_set))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = xc_pwm_dutycycle_set
 </UL>
-<BR>[Called By]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
-<LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
+<BR>[Called By]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
+<LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
 </UL>
 
-<P><STRONG><a name="[15e]"></a>xc_pwm_init</STRONG> (Thumb, 208 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.xc_pwm_init))
+<P><STRONG><a name="[15f]"></a>xc_pwm_init</STRONG> (Thumb, 208 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.xc_pwm_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 200 + Unknown Stack Size
 <LI>Call Chain = xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_dutycycle_set
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_pin_set
-<LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
+<BR>[Calls]<UL><LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_dutycycle_set
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_pin_set
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;pwm_freq_to_period
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
+<BR>[Called By]<UL><LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_init
 </UL>
 
-<P><STRONG><a name="[15d]"></a>xc_pwm_start</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, xc_drv_pwm.o(i.xc_pwm_start))
-<BR><BR>[Called By]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
-<LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
+<P><STRONG><a name="[15e]"></a>xc_pwm_start</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, xc_drv_pwm.o(i.xc_pwm_start))
+<BR><BR>[Called By]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
+<LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
 </UL>
 
-<P><STRONG><a name="[15c]"></a>xc_pwm_stop</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, xc_drv_pwm.o(i.xc_pwm_stop))
-<BR><BR>[Called By]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
-<LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
+<P><STRONG><a name="[15d]"></a>xc_pwm_stop</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, xc_drv_pwm.o(i.xc_pwm_stop))
+<BR><BR>[Called By]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_init_channel
+<LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_init
 </UL>
 
 <P><STRONG><a name="[1a5]"></a>xc_pwr_ao_timer_pclk32m_Set</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, xc_drv_pwr.o(i.xc_pwr_ao_timer_pclk32m_Set))
-<BR><BR>[Called By]<UL><LI><a href="#[137]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
+<BR><BR>[Called By]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_deep_sleep (via Veneer)
 </UL>
 
-<P><STRONG><a name="[17e]"></a>xc_pwr_gpio_sleep_config</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config))
+<P><STRONG><a name="[17f]"></a>xc_pwr_gpio_sleep_config</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, xc_drv_pwr.o(i.xc_pwr_gpio_sleep_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 44<LI>Call Chain = xc_pwr_gpio_sleep_config &rArr; xc_gpio_init &rArr; xc_gpio_pull_config
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_gpio_init
 <LI><a href="#[18d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_src_get
 </UL>
-<BR>[Called By]<UL><LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init
+<BR>[Called By]<UL><LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_sleep_init
 <LI><a href="#[132]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;system_deepsleep_init
 </UL>
 
-<P><STRONG><a name="[135]"></a>xc_pwr_pwrkey_deepsleep_wake_config</STRONG> (Thumb, 308 bytes, Stack size 40 bytes, xc_drv_pwr.o(i.xc_pwr_pwrkey_deepsleep_wake_config))
+<P><STRONG><a name="[136]"></a>xc_pwr_pwrkey_deepsleep_wake_config</STRONG> (Thumb, 308 bytes, Stack size 40 bytes, xc_drv_pwr.o(i.xc_pwr_pwrkey_deepsleep_wake_config))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176 + Unknown Stack Size
 <LI>Call Chain = xc_pwr_pwrkey_deepsleep_wake_config &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2834,7 +2836,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_in_get
 </UL>
-<BR>[Called By]<UL><LI><a href="#[185]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
+<BR>[Called By]<UL><LI><a href="#[186]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_hfclk_set
 </UL>
 
 <P><STRONG><a name="[12b]"></a>xc_rc32k_calib_by_soft</STRONG> (Thumb, 270 bytes, Stack size 24 bytes, xc_drv_calib.o(i.xc_rc32k_calib_by_soft))
@@ -2875,7 +2877,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[24]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RTC_Handler (via Veneer)
 </UL>
 
-<P><STRONG><a name="[158]"></a>xc_system_param_check</STRONG> (Thumb, 230 bytes, Stack size 24 bytes, xc_drv_clock.o(i.xc_system_param_check))
+<P><STRONG><a name="[159]"></a>xc_system_param_check</STRONG> (Thumb, 230 bytes, Stack size 24 bytes, xc_drv_clock.o(i.xc_system_param_check))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160 + Unknown Stack Size
 <LI>Call Chain = xc_system_param_check &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -2884,18 +2886,18 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[13e]"></a>xc_systick_unit_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_systick_unit_get))
-<BR><BR>[Called By]<UL><LI><a href="#[13d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
+<P><STRONG><a name="[13f]"></a>xc_systick_unit_get</STRONG> (Thumb, 6 bytes, Stack size 0 bytes, xc_drv_clock.o(i.xc_systick_unit_get))
+<BR><BR>[Called By]<UL><LI><a href="#[13e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_us
 </UL>
 
-<P><STRONG><a name="[175]"></a>xc_timer_init</STRONG> (Thumb, 274 bytes, Stack size 20 bytes, xc_drv_timer.o(i.xc_timer_init))
+<P><STRONG><a name="[176]"></a>xc_timer_init</STRONG> (Thumb, 274 bytes, Stack size 20 bytes, xc_drv_timer.o(i.xc_timer_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = xc_timer_init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
+<BR>[Called By]<UL><LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sleep_init
 <LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_timer_init
 </UL>
 
-<P><STRONG><a name="[176]"></a>xc_timer_set_value</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, xc_drv_timer.o(i.xc_timer_set_value))
+<P><STRONG><a name="[177]"></a>xc_timer_set_value</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, xc_drv_timer.o(i.xc_timer_set_value))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = xc_timer_set_value &rArr; xc_timer_us_to_ticks
 </UL>
 <BR>[Calls]<UL><LI><a href="#[191]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_us_to_ticks
@@ -2903,7 +2905,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_timer_init
 </UL>
 
-<P><STRONG><a name="[177]"></a>xc_timer_start</STRONG> (Thumb, 48 bytes, Stack size 16 bytes, xc_drv_timer.o(i.xc_timer_start))
+<P><STRONG><a name="[178]"></a>xc_timer_start</STRONG> (Thumb, 48 bytes, Stack size 16 bytes, xc_drv_timer.o(i.xc_timer_start))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = xc_timer_start
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;scheduler_timer_init
@@ -2918,12 +2920,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[103]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_uart_init
 </UL>
 
-<P><STRONG><a name="[145]"></a>xc_unique_identification_read</STRONG> (Thumb, 228 bytes, Stack size 64 bytes, xc_drv_fmc_spi.o(i.xc_unique_identification_read))
+<P><STRONG><a name="[146]"></a>xc_unique_identification_read</STRONG> (Thumb, 228 bytes, Stack size 64 bytes, xc_drv_fmc_spi.o(i.xc_unique_identification_read))
 <BR><BR>[Stack]<UL><LI>Max Depth = 456<LI>Call Chain = xc_unique_identification_read &rArr; xc_fmc_spi_flash_read &rArr; xc_fmc_spi_flash_read_page &rArr; xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Calls]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
-<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
+<BR>[Calls]<UL><LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt (via Veneer)
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up (via Veneer)
+<LI><a href="#[144]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_size_and_type_get
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read (via Veneer)
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page (via Veneer)
 <LI><a href="#[193]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reverse_verif_is_true
@@ -2932,10 +2934,10 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[120]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_init
 </UL>
 
-<P><STRONG><a name="[180]"></a>xc_wdt_init</STRONG> (Thumb, 94 bytes, Stack size 8 bytes, xc_drv_wdt.o(i.xc_wdt_init))
+<P><STRONG><a name="[181]"></a>xc_wdt_init</STRONG> (Thumb, 94 bytes, Stack size 8 bytes, xc_drv_wdt.o(i.xc_wdt_init))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = xc_wdt_init
 </UL>
-<BR>[Called By]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
+<BR>[Called By]<UL><LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
 </UL>
 
 <P><STRONG><a name="[ce]"></a>xc_wdt_refresh</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, xc_drv_wdt.o(i.xc_wdt_refresh))
@@ -2951,8 +2953,8 @@ Global Symbols
 <LI><a href="#[85]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[181]"></a>xc_wdt_start</STRONG> (Thumb, 44 bytes, Stack size 0 bytes, xc_drv_wdt.o(i.xc_wdt_start))
-<BR><BR>[Called By]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
+<P><STRONG><a name="[182]"></a>xc_wdt_start</STRONG> (Thumb, 44 bytes, Stack size 0 bytes, xc_drv_wdt.o(i.xc_wdt_start))
+<BR><BR>[Called By]<UL><LI><a href="#[156]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;wdt_init
 </UL>
 
 <P><STRONG><a name="[7f]"></a>_get_lc_numeric</STRONG> (Thumb, 44 bytes, Stack size 8 bytes, lc_numeric_c.o(locale$$code))
@@ -3044,25 +3046,25 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 232 + Unknown Stack Size
 <LI>Call Chain = gapc_callback &rArr; app_ble_vibe_on_waiting &rArr; app_ble_refresh_service_state &rArr; motor_set_mode &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_set_dev_info_cfm
-<LI><a href="#[14f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_param_update_cfm
-<LI><a href="#[14c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_cli_mtu_exch
-<LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_conn_cfm
+<BR>[Calls]<UL><LI><a href="#[14f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_set_dev_info_cfm
+<LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_param_update_cfm
+<LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_gatt_cli_mtu_exch
+<LI><a href="#[14c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_conn_cfm
 <LI><a href="#[dc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_vibe_on_waiting
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_start_advertising
-<LI><a href="#[14d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
+<LI><a href="#[14e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_device_info_req_ind
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_msg_handler
 </UL>
 
-<P><STRONG><a name="[14d]"></a>gapc_get_device_info_req_ind</STRONG> (Thumb, 132 bytes, Stack size 24 bytes, app_task.o(i.gapc_get_device_info_req_ind))
+<P><STRONG><a name="[14e]"></a>gapc_get_device_info_req_ind</STRONG> (Thumb, 132 bytes, Stack size 24 bytes, app_task.o(i.gapc_get_device_info_req_ind))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = gapc_get_device_info_req_ind &rArr; app_get_dev_name &rArr; __aeabi_memcpy
 </UL>
-<BR>[Calls]<UL><LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_get_dev_info_cfm
+<BR>[Calls]<UL><LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_get_dev_info_cfm
 <LI><a href="#[f1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_get_dev_name
-<LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
+<LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
 </UL>
 <BR>[Called By]<UL><LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_callback
 </UL>
@@ -3071,21 +3073,21 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 240 + Unknown Stack Size
 <LI>Call Chain = gapm_callback &rArr; gapm_cmp_evt &rArr; custom_svc_add &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_state_get (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[154]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_state_get (via Veneer)
 <LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_set_adv_data
-<LI><a href="#[152]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
+<LI><a href="#[153]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapm_cmp_evt
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_msg_handler
 </UL>
 
-<P><STRONG><a name="[152]"></a>gapm_cmp_evt</STRONG> (Thumb, 98 bytes, Stack size 56 bytes, app_task.o(i.gapm_cmp_evt))
+<P><STRONG><a name="[153]"></a>gapm_cmp_evt</STRONG> (Thumb, 98 bytes, Stack size 56 bytes, app_task.o(i.gapm_cmp_evt))
 <BR><BR>[Stack]<UL><LI>Max Depth = 224 + Unknown Stack Size
 <LI>Call Chain = gapm_cmp_evt &rArr; custom_svc_add &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[154]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_set_dev_config
-<LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
+<BR>[Calls]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_ble_set_dev_config
+<LI><a href="#[139]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_svc_add
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_start_advertising
 <LI><a href="#[ef]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_delete_advertising
 <LI><a href="#[ec]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_create_advertising
@@ -3105,8 +3107,8 @@ Local Symbols
 <BR>[Calls]<UL><LI><a href="#[da]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;get_app_env
 <LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_del
-<LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_bdaddr
-<LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;gapc_get_bdaddr
+<LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_sec.o(.constdata)
@@ -3115,12 +3117,12 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 400 + Unknown Stack Size
 <LI>Call Chain = gapc_bond_req_ind_handler &rArr; nvds_put &rArr; nvds_purge &rArr; nvds_walk_tag
 </UL>
-<BR>[Calls]<UL><LI><a href="#[14a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
-<LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
+<LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
 <LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_put
 <LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_get
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_del
-<LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;co_rand_word
+<LI><a href="#[14a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;co_rand_word
 <LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 <LI><a href="#[f3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr (via Veneer)
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
@@ -3140,11 +3142,11 @@ Local Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 192 + Unknown Stack Size
 <LI>Call Chain = gapc_encrypt_req_ind_handler &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[14a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
-<LI><a href="#[148]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
+<BR>[Calls]<UL><LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_send (via Veneer)
+<LI><a href="#[149]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ke_msg_alloc (via Veneer)
 <LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;nvds_get
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
-<LI><a href="#[150]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
+<LI><a href="#[151]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;memcmp
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_sec.o(.constdata)
@@ -3224,7 +3226,7 @@ Local Symbols
 <LI>Call Chain = motor_rgb_task_process &rArr; app_ble_pairing_indication_stop &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
-<LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_update
+<LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_update
 <LI><a href="#[d5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;app_ble_pairing_indication_stop
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
@@ -3293,67 +3295,67 @@ Local Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Key_Int_Process
 </UL>
 
-<P><STRONG><a name="[15a]"></a>motor_apply_mode</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, motor_driver.o(i.motor_apply_mode))
+<P><STRONG><a name="[15b]"></a>motor_apply_mode</STRONG> (Thumb, 26 bytes, Stack size 8 bytes, motor_driver.o(i.motor_apply_mode))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = motor_apply_mode &rArr; motor_enter_phase
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
+<BR>[Calls]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_enter_phase
 </UL>
 <BR>[Called By]<UL><LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_set_mode_force
 <LI><a href="#[d8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_set_mode
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_init
 </UL>
 
-<P><STRONG><a name="[15b]"></a>motor_enter_phase</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, motor_driver.o(i.motor_enter_phase))
+<P><STRONG><a name="[15c]"></a>motor_enter_phase</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, motor_driver.o(i.motor_enter_phase))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = motor_enter_phase
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
-<LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_start
+<BR>[Calls]<UL><LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
+<LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_start
 </UL>
-<BR>[Called By]<UL><LI><a href="#[15a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
-<LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_update
+<BR>[Called By]<UL><LI><a href="#[15b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_apply_mode
+<LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;motor_update
 </UL>
 
-<P><STRONG><a name="[16e]"></a>rgb_color_to_levels</STRONG> (Thumb, 86 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_color_to_levels))
+<P><STRONG><a name="[16f]"></a>rgb_color_to_levels</STRONG> (Thumb, 86 bytes, Stack size 8 bytes, rgb_led.o(i.rgb_color_to_levels))
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = rgb_color_to_levels &rArr; __ARM_common_switch8
 </UL>
-<BR>[Calls]<UL><LI><a href="#[146]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
+<BR>[Calls]<UL><LI><a href="#[147]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__ARM_common_switch8
 </UL>
-<BR>[Called By]<UL><LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
+<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
 </UL>
 
-<P><STRONG><a name="[16f]"></a>rgb_pwm_init_channel</STRONG> (Thumb, 66 bytes, Stack size 32 bytes, rgb_led.o(i.rgb_pwm_init_channel))
+<P><STRONG><a name="[170]"></a>rgb_pwm_init_channel</STRONG> (Thumb, 66 bytes, Stack size 32 bytes, rgb_led.o(i.rgb_pwm_init_channel))
 <BR><BR>[Stack]<UL><LI>Max Depth = 232 + Unknown Stack Size
 <LI>Call Chain = rgb_pwm_init_channel &rArr; xc_pwm_init &rArr; pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
-<LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
+<BR>[Calls]<UL><LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
+<LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
 <LI><a href="#[ed]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4 (via Veneer)
 </UL>
 <BR>[Called By]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_init
 </UL>
 
-<P><STRONG><a name="[173]"></a>rgb_pwm_set_duty</STRONG> (Thumb, 42 bytes, Stack size 16 bytes, rgb_led.o(i.rgb_pwm_set_duty))
+<P><STRONG><a name="[174]"></a>rgb_pwm_set_duty</STRONG> (Thumb, 42 bytes, Stack size 16 bytes, rgb_led.o(i.rgb_pwm_set_duty))
 <BR><BR>[Stack]<UL><LI>Max Depth = 36<LI>Call Chain = rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
-<BR>[Calls]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_dutycycle_set
-<LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
-<LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_start
+<BR>[Calls]<UL><LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_dutycycle_set
+<LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_stop
+<LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_start
 </UL>
-<BR>[Called By]<UL><LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
+<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_show_color
 </UL>
 
-<P><STRONG><a name="[170]"></a>rgb_show_color</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, rgb_led.o(i.rgb_show_color))
+<P><STRONG><a name="[171]"></a>rgb_show_color</STRONG> (Thumb, 40 bytes, Stack size 16 bytes, rgb_led.o(i.rgb_show_color))
 <BR><BR>[Stack]<UL><LI>Max Depth = 52<LI>Call Chain = rgb_show_color &rArr; rgb_pwm_set_duty &rArr; xc_pwm_dutycycle_set
 </UL>
-<BR>[Calls]<UL><LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_color_to_levels
+<BR>[Calls]<UL><LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_pwm_set_duty
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_color_to_levels
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
 <LI><a href="#[d2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_set_effect
 <LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_init
 </UL>
 
-<P><STRONG><a name="[172]"></a>scheduler_tick_elapsed</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, rgb_led.o(i.scheduler_tick_elapsed))
+<P><STRONG><a name="[173]"></a>scheduler_tick_elapsed</STRONG> (Thumb, 22 bytes, Stack size 0 bytes, rgb_led.o(i.scheduler_tick_elapsed))
 <BR><BR>[Called By]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rgb_led_update
 </UL>
 
@@ -3362,16 +3364,16 @@ Local Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 </UL>
-<BR>[Called By]<UL><LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_set_value
+<BR>[Called By]<UL><LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_timer_set_value
 </UL>
 
 <P><STRONG><a name="[1ae]"></a>ram_memcpy_bytes</STRONG> (Thumb, 62 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = ram_memcpy_bytes
 </UL>
-<BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[192]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 </UL>
@@ -3379,11 +3381,11 @@ Local Symbols
 <P><STRONG><a name="[1a9]"></a>xc_fmc_spi_write_nbyte</STRONG> (Thumb, 142 bytes, Stack size 20 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = xc_fmc_spi_write_nbyte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 <LI><a href="#[1ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_enable
 <LI><a href="#[1ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wait_busy
@@ -3392,9 +3394,9 @@ Local Symbols
 <P><STRONG><a name="[1ac]"></a>xc_fmc_spi_read_nbyte</STRONG> (Thumb, 120 bytes, Stack size 24 bytes, xc_drv_fmc_spi.o(ram_code))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = xc_fmc_spi_read_nbyte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR>[Called By]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 <LI><a href="#[1ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wait_busy
 </UL>
@@ -3408,9 +3410,9 @@ Local Symbols
 <LI><a href="#[1ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_read_nbyte
 <LI><a href="#[1a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_write_nbyte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 </UL>
 
 <P><STRONG><a name="[1ad]"></a>xc_fmc_spi_flash_write_enable</STRONG> (Thumb, 42 bytes, Stack size 8 bytes, xc_drv_fmc_spi.o(ram_code))
@@ -3421,58 +3423,58 @@ Local Symbols
 <LI><a href="#[1a7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_status_wait_idle
 <LI><a href="#[1a9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_write_nbyte
 </UL>
-<BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
 </UL>
 
 <P><STRONG><a name="[1a7]"></a>xc_fmc_status_wait_idle</STRONG> (Thumb, 10 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(ram_code))
-<BR><BR>[Called By]<UL><LI><a href="#[13f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt
-<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR><BR>[Called By]<UL><LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_init_oprt
+<LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 <LI><a href="#[1ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_enable
 <LI><a href="#[1ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wait_busy
 </UL>
 
 <P><STRONG><a name="[1a8]"></a>xc_fmc_spi_enable</STRONG> (Thumb, 28 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(ram_code))
-<BR><BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR><BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 <LI><a href="#[1ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_enable
 <LI><a href="#[1ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wait_busy
 </UL>
 
 <P><STRONG><a name="[1aa]"></a>xc_fmc_spi_disable</STRONG> (Thumb, 24 bytes, Stack size 0 bytes, xc_drv_fmc_spi.o(ram_code))
-<BR><BR>[Called By]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
-<LI><a href="#[140]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
-<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
-<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
+<BR><BR>[Called By]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_page
+<LI><a href="#[141]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wake_up
+<LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_ruid
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_read_page
+<LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_rdid
 <LI><a href="#[194]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_otp_read_page
 <LI><a href="#[1ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_write_enable
 <LI><a href="#[1ab]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_fmc_spi_flash_wait_busy
 </UL>
 
-<P><STRONG><a name="[182]"></a>xc_adc_fifo_flush</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, xc_drv_adc.o(i.xc_adc_fifo_flush))
-<BR><BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
+<P><STRONG><a name="[183]"></a>xc_adc_fifo_flush</STRONG> (Thumb, 20 bytes, Stack size 0 bytes, xc_drv_adc.o(i.xc_adc_fifo_flush))
+<BR><BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_start_get_value
 <LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_adc_init
 </UL>
 
-<P><STRONG><a name="[169]"></a>pwm_freq_to_period</STRONG> (Thumb, 148 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.pwm_freq_to_period))
+<P><STRONG><a name="[16a]"></a>pwm_freq_to_period</STRONG> (Thumb, 148 bytes, Stack size 32 bytes, xc_drv_pwm.o(i.pwm_freq_to_period))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
 <LI>Call Chain = pwm_freq_to_period &rArr; __2printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[131]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_hfclk_in_get
-<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_in_get
+<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_clock_lfclk_in_get
 <LI><a href="#[110]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uidivmod (via Veneer)
 <LI><a href="#[8c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
+<BR>[Called By]<UL><LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;xc_pwm_init
 </UL>
 
 <P><STRONG><a name="[19a]"></a>_fadd1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, faddsub.o(x$fpl$fadd), UNUSED)

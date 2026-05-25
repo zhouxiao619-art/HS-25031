@@ -382,11 +382,13 @@ void cpu_enter_deepsleep()
     // PWRKEY Initialization is required after deep sleep wakeup
     xc_pwr_pwrkey_init();
 	   xc_wdt_reload();
-//	printf("xc_pwr_pwrkey_init\n");
-   // ????????:swck????????(????????)
+    //gpio27上拉,gpio4下拉
+    xc_gpio_pull_config(GPIO_5, GPIO_PULLUP);
+
    xc_pwr_pwrkey_deepsleep_wake_config(GPIO_5, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL); 
 //	printf("LOW_POWER_WAKE\n");
 	rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
+    xc_gpio_pull_config(GPIO_6, GPIO_PULLUP);
 xc_pwr_pwrkey_deepsleep_wake_config(GPIO_6, DEEP_SLEEP_GPIO_WAKE_LOW_LEVEL);
 rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 //    printf("GPIO_4\n");
@@ -399,7 +401,6 @@ rtc_pwrkey_ctrl2__powkey_inten__setf(DISABLE);
 
 #endif
             delay_ms(500);         
-//xc_pwr_gpio_sleep_config();
 
 
     system_deepsleep_cfg();

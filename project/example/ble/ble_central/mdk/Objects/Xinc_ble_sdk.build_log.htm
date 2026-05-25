@@ -39,37 +39,30 @@ compiling sleep.c...
       system_lightsleep_cfg();
 ..\app\src\sleep.c(359): warning:  #223-D: function "xc_fmc_spi_init_oprt" declared implicitly
       xc_fmc_spi_init_oprt();
-..\app\src\sleep.c(386): warning:  #2532-D: support for trigraphs is disabled
-     // ????????:swck????????(????????)
-..\app\src\sleep.c: 3 warnings, 0 errors
+..\app\src\sleep.c: 2 warnings, 0 errors
 compiling ringbuffer.c...
+compiling key_interrupt.c...
+compiling motor_driver.c...
+..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\motor_driver.c: 1 warning, 0 errors
+compiling rgb_led.c...
+..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
+      PWM_InitCfg_t pwm_cfg = {0};
+..\app\src\rgb_led.c: 1 warning, 0 errors
 compiling arch_main.c...
 ..\app\src\arch_main.c(263): warning:  #223-D: function "rf_tx_power_set" declared implicitly
       rf_tx_power_set(TRANS_POWER_13_35DBM);
 ..\app\src\arch_main.c(440): warning:  #223-D: function "sleep_init" declared implicitly
   	  sleep_init();
 ..\app\src\arch_main.c: 2 warnings, 0 errors
+compiling usr_server.c...
+compiling usr_client.c...
+..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
+      uint16_t status;
+..\app\src\usr_client.c: 1 warning, 0 errors
 compiling app_sec.c...
-compiling key_interrupt.c...
 compiling ble_central_data_handler.c...
-compiling app_task.c...
-..\app\src\app_task.c(148): warning:  #223-D: function "app_create_scan" declared implicitly
-          app_create_scan();
-..\app\src\app_task.c(149): warning:  #223-D: function "app_start_scan" declared implicitly
-          app_start_scan();
-..\app\src\app_task.c(203): warning:  #223-D: function "app_start_init" declared implicitly
-      app_start_init(addr_type, (uint8_t *)addr);
-..\app\src\app_task.c(223): warning:  #223-D: function "app_start_init" declared implicitly
-      app_start_init(addr_type, (uint8_t *)addr);
-..\app\src\app_task.c(433): warning:  #159-D: declaration is incompatible with previous "app_create_scan"  (declared at line 148)
-  void app_create_scan(void)
-..\app\src\app_task.c(444): warning:  #159-D: declaration is incompatible with previous "app_start_scan"  (declared at line 149)
-  void app_start_scan(void)
-..\app\src\app_task.c(485): warning:  #159-D: declaration is incompatible with previous "app_start_init"  (declared at line 203)
-  void app_start_init(uint8_t addr_type, uint8_t *addr)
-..\app\src\app_task.c(923): warning:  #550-D: variable "connected"  was set but never used
-              bool connected = false;
-..\app\src\app_task.c: 8 warnings, 0 errors
 compiling app_business.c...
 ..\app\src\check_port_voltage.h(21): warning:  #47-D: incompatible redefinition of macro "ADC_REF_VOLTAGE"  (declared at line 22 of "..\app\src\battery_voltage.h")
   #define ADC_REF_VOLTAGE       3.0f                     // ADC鍙傝�冪數鍘?
@@ -100,66 +93,71 @@ compiling app_business.c...
 ..\app\src\app_business.c(88): warning:  #177-D: variable "g_sn_loaded_from_nvds"  was declared but never referenced
   static bool g_sn_loaded_from_nvds = false;
 ..\app\src\app_business.c: 14 warnings, 0 errors
-compiling usr_client.c...
-..\app\src\usr_client.c(132): warning:  #550-D: variable "status"  was set but never used
-      uint16_t status;
-..\app\src\usr_client.c: 1 warning, 0 errors
-compiling usr_server.c...
-compiling rgb_led.c...
-..\app\src\rgb_led.c(34): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\rgb_led.c: 1 warning, 0 errors
-compiling motor_driver.c...
-..\app\src\motor_driver.c(84): warning:  #188-D: enumerated type mixed with another type
-      PWM_InitCfg_t pwm_cfg = {0};
-..\app\src\motor_driver.c: 1 warning, 0 errors
+compiling app_task.c...
+..\app\src\app_task.c(148): warning:  #223-D: function "app_create_scan" declared implicitly
+          app_create_scan();
+..\app\src\app_task.c(149): warning:  #223-D: function "app_start_scan" declared implicitly
+          app_start_scan();
+..\app\src\app_task.c(203): warning:  #223-D: function "app_start_init" declared implicitly
+      app_start_init(addr_type, (uint8_t *)addr);
+..\app\src\app_task.c(223): warning:  #223-D: function "app_start_init" declared implicitly
+      app_start_init(addr_type, (uint8_t *)addr);
+..\app\src\app_task.c(433): warning:  #159-D: declaration is incompatible with previous "app_create_scan"  (declared at line 148)
+  void app_create_scan(void)
+..\app\src\app_task.c(444): warning:  #159-D: declaration is incompatible with previous "app_start_scan"  (declared at line 149)
+  void app_start_scan(void)
+..\app\src\app_task.c(485): warning:  #159-D: declaration is incompatible with previous "app_start_init"  (declared at line 203)
+  void app_start_init(uint8_t addr_type, uint8_t *addr)
+..\app\src\app_task.c(923): warning:  #550-D: variable "connected"  was set but never used
+              bool connected = false;
+..\app\src\app_task.c: 8 warnings, 0 errors
 compiling xc_drv_clock.c...
+compiling xc_drv_gpio.c...
+compiling xc_drv_pwr.c...
+compiling xc_drv_wdt.c...
+compiling xc_drv_systick.c...
+compiling xc_drv_bor.c...
 compiling xc_drv_timer.c...
 compiling xc_drv_uart.c...
-compiling xc_drv_pwr.c...
-compiling xc_drv_systick.c...
-compiling xc_drv_wdt.c...
-compiling xc_drv_gpio.c...
-compiling xc_drv_pwm.c...
-compiling xc_drv_bor.c...
 compiling xc_drv_fmc_spi.c...
 compiling xc_drv_adc.c...
+compiling xc_drv_pwm.c...
 compiling xc_gap_api.c...
 compiling xc_gatt_client_api.c...
-compiling nvds.c...
 compiling xc_gatt_server_api.c...
+compiling nvds.c...
 linking...
 .\Linker\cpu_xip.scat(21): warning: L6314W: No section matches pattern uread4.o(.text).
-Program Size: Code=35500 RO-data=2568 RW-data=872 ZI-data=2036  
+Program Size: Code=35516 RO-data=2568 RW-data=872 ZI-data=2036  
 Finished: 0 information, 1 warning and 0 error messages.
 After Build - User command #1: fromelf --bin --output=app.bin .\Objects\Xinc_ble_sdk.axf
 After Build - User command #2: .\output_tool\BAT\ge_ota.bat
 子目录或文件 output_bin 已经存在。
-Size of file: 38156 bytes.
-all_size=38156
-size:38156 PageCNT150
+Size of file: 38172 bytes.
+all_size=38172
+size:38172 PageCNT150
 dual_xip
 length:38664
 size:38664
 Addr:16000
             Size:0x9600
             BAddr:0x12000
-            Acheck:0x395890c0
+            Acheck:0x6d107fe0
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
             Is xip ota?:1
 ota_data.bin success已复制         1 个文件。
-Size of file: 38156 bytes.
-all_size=38156
-size:38156 PageCNT150
+Size of file: 38172 bytes.
+all_size=38172
+size:38172 PageCNT150
 dual_xip
 length:38664
 size:38664
 Addr:16000
             Size:0x9600
             BAddr:0x1e000
-            Acheck:0x395890c0
+            Acheck:0x6d107fe0
             SoftVer:0x10
             RomVer:0x20
             LoadAddr:0x11016000
@@ -193,10 +191,10 @@ is_db=1
 is_th=0
 需要填充0个sector
 all_size:20000
-size: 38156
+size: 38172
 updata file success !
 已复制         1 个文件。
-".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 32 Warning(s).
+".\Objects\Xinc_ble_sdk.axf" - 0 Error(s), 31 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -209,7 +207,7 @@ Package Vendor: ARM
   C:\Users\Administrator\AppData\Local\Arm\Packs\ARM\CMSIS\5.9.0\Device\ARM\ARMCM0\Include
 
 <h2>Collection of Component Files used:</h2>
-Build Time Elapsed:  00:00:25
+Build Time Elapsed:  00:00:10
 </pre>
 </body>
 </html>
