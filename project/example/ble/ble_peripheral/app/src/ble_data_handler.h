@@ -3,7 +3,7 @@
  * @file ble_data_handler.h
  * @brief 体温计 BLE 业务协议（与协议表一致）
  *
- * - 指令1：模式设置（[4]=0/1/2，[5..10] 预留）
+ * - 指令1：模式设置（[4]=0/1/2/3，[5..10] 预留）
  * - 指令2：配对（MAC 地址，12 字节）
  ****************************************************************************************
  */
@@ -27,11 +27,12 @@
 #define BLE_CMD2_MAC_REQ_FLAG  0x01
 #define BLE_CMD2_MAC_RSP_FLAG  0x00
 
-/** 协议模式值 0/1/2 */
-/** CMD1 [4]：0=待机灭灯，1=1s 间隔闪，2=0.5s 间隔闪（与主机马达模式同步） */
-#define BLE_MODE_OFF           0
-#define BLE_MODE_BREATH        1
-#define BLE_MODE_ON            2
+/** CMD1 [4]：0=常震+白常亮，1=1s交替+蓝，2=0.5s交替+粉，3=待机+白常亮 */
+#define BLE_MODE_CONTINUOUS    0
+#define BLE_MODE_ALT_1S        1
+#define BLE_MODE_ALT_500MS     2
+#define BLE_MODE_STANDBY       3
+#define BLE_MODE_MAX           BLE_MODE_STANDBY
 
 void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len);
 

@@ -121,9 +121,15 @@ uint8_t app_business_get_oxygen_time(void);
  */
 int app_business_set_oxygen_time(uint8_t time_minutes);
 
-/** 根据 CMD1 模式值(0/1/2)同步本地马达/RGB 及单击档位索引 */
+/** 根据 CMD1 模式值(0/1/2/3)同步本地马达/RGB 及单击档位索引 */
 void app_vibe_sync_from_ble_mode(uint8_t mode);
 
 extern volatile bool g_app_standby_mode;
+
+extern volatile bool g_app_vibe_key_enabled;
+
+void app_ble_vibe_on_waiting(void);
+
+void app_ble_vibe_on_link_ready(void);
 
 #endif /* _APP_BUSINESS_H_ */

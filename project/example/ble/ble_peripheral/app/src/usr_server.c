@@ -12,6 +12,7 @@
  ****************************************************************************************
  */
 #include "usr_server.h"
+#include "app_business.h"
 #include "ble_data_handler.h"
 #if (BLE_APP_PRESENT)
 
@@ -115,9 +116,11 @@ __STATIC void custom_svc_cb_att_val_set(uint8_t conidx, uint8_t user_lid,
         if ((co_buf_data(p_data)[0] == 0) && (co_buf_data(p_data)[1] == 0)) {
             LOGI("notify DISABLE\r\n");
             custom_svc_tx_char_notify = DISABLE;
+            app_ble_vibe_on_waiting();
         } else {
             LOGI("notify ENABLE\r\n");
             custom_svc_tx_char_notify = ENABLE;
+            app_ble_vibe_on_link_ready();
         }
     } else if (hdl == srv_get_hdl_from_att_idx(CUSTOM_SVC_RX_CHAR_VAL)) {
         // 手机写入 RX 特征 -> 下发控制帧

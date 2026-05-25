@@ -78,25 +78,32 @@ typedef struct {
     rgb_effect_t rgb;
 } vibe_profile_t;
 
-/* 单击轮询 3 档：1s震+蓝 -> 0.5s震+粉 -> 待机白常亮 */
+/* 单击轮询 4 档：常震+白 -> 1s震+蓝 -> 0.5s震+粉 -> 待机白常亮 */
 static const vibe_profile_t s_vibe_click_cycle[] = {
+    { MOTOR_MODE_CONTINUOUS,  RGB_EFFECT_WHITE_SOLID },
     { MOTOR_MODE_ALT_1S,      RGB_EFFECT_MOTOR_SYNC_BLUE },
     { MOTOR_MODE_ALT_500MS,   RGB_EFFECT_MOTOR_SYNC_PINK },
     { MOTOR_MODE_STANDBY,     RGB_EFFECT_WHITE_SOLID },
 };
 #define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
 static uint8_t s_vibe_click_idx;
+static bool s_ble_link_mode_applied = false;
+
+static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
+static void app_apply_vibe_profile(const vibe_profile_t *profile);
 
 static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
 {
     switch (mode) {
+    case MOTOR_MODE_CONTINUOUS:
+        return 0;
     case MOTOR_MODE_ALT_1S:
         return 1;
     case MOTOR_MODE_ALT_500MS:
         return 2;
     case MOTOR_MODE_STANDBY:
     default:
-        return 0;
+        return 3;
     }
 }
 
@@ -106,6 +113,9 @@ static void motor_on_vibe_start_sync_peer(void)
     motor_mode_t motor = motor_get_mode();
     uint8_t ble_mode;
 
+    if (!s_ble_link_mode_applied || !g_app_vibe_key_enabled) {
+        return;
+    }
     if (motor != MOTOR_MODE_ALT_1S && motor != MOTOR_MODE_ALT_500MS) {
         return;
     }
@@ -118,18 +128,35 @@ static void motor_on_vibe_start_sync_peer(void)
 
 static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
 {
-    switch (mode) {
-    case 1:
-        return 0;
-    case 2:
-        return 1;
-    case 0:
-    default:
-        return 2;
+    if (mode <= 3) {
+        return (int8_t)mode;
     }
+    return -1;
 }
 
 volatile bool g_app_standby_mode = false;
+volatile bool g_app_vibe_key_enabled = false;
+
+void app_ble_vibe_on_waiting(void)
+{
+    g_app_vibe_key_enabled = false;
+    g_app_standby_mode = false;
+    s_ble_link_mode_applied = false;
+    motor_set_mode(MOTOR_MODE_STANDBY);
+    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+}
+
+void app_ble_vibe_on_link_ready(void)
+{
+    if (s_ble_link_mode_applied) {
+        return;
+    }
+    s_ble_link_mode_applied = true;
+    g_app_vibe_key_enabled = true;
+    s_vibe_click_idx = 1;
+    app_apply_vibe_profile(&s_vibe_click_cycle[0]);
+    printf("[VIBE] BLE link ready -> mode0 (continuous+white)\r\n");
+}
 
 static uint32_t s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
 
@@ -202,6 +229,9 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
 
 void callback(KeyIntEventType_t event) {
     if (event == KEY_INT_EVENT_FIRST_CLICK) {
+        if (!g_app_vibe_key_enabled) {
+            return;
+        }
         const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
         s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
         app_apply_vibe_profile(profile);
@@ -216,10 +246,8 @@ void callback(KeyIntEventType_t event) {
  */
 void app_ble_connection_update(bool connected)
 {
-    if (connected) {
-   //     (void)scheduler_task_suspend(STATUS_UPLOAD_TASK_INDEX);
-    } else {
-    //    (void)scheduler_task_resume(STATUS_UPLOAD_TASK_INDEX);
+    if (!connected) {
+        app_ble_vibe_on_waiting();
     }
 }
  void key_int_process()
@@ -445,7 +473,7 @@ int app_business_init(void)
      motor_set_vibe_on_cb(motor_on_vibe_start_sync_peer);
      rgb_led_init();
      s_vibe_click_idx = 0;
-     app_apply_vibe_profile(&s_vibe_click_cycle[2]);
+     app_ble_vibe_on_waiting();
       // 初始化任务调度器
  ret = scheduler_init(g_business_tasks, task_size);
 	if (ret != 0) {

@@ -133,4 +133,5 @@
 .\objects\usr_client.o: ..\..\..\..\..\component\ble\ip\ble\api\xc_gap_api.h
 .\objects\usr_client.o: ..\..\..\..\..\component\ble\ip\ble\hl\api\gapc_msg.h
 .\objects\usr_client.o: ..\..\..\..\..\component\ble\modules\nvds\api\nvds.h
+.\objects\usr_client.o: ..\app\src\app_business.h
 .\objects\usr_client.o: ..\app\src\ble_central_data_handler.h

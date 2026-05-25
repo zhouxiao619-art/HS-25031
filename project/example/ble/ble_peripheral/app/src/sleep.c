@@ -486,57 +486,28 @@ void power_off_check()
 #endif // (POWER_ON)
 void power_on_check_s1s2(void)
 {
-    int ret = 0;
     GPIO_InitCfg_t gpio_cfg = {0};
-gpio_cfg.Pin = GPIO_12;
-//-    gpio_cfg.Mux = GPIO_Mux0;  
-   gpio_cfg.Mux = GPIO_Mux1;  // mux=1?GPIO12???swck
-gpio_cfg.Dir = GPIO_DIR_INPUT;
-gpio_cfg.FunSel = GPIO_Dx;
-//-    gpio_cfg.Pull = GPIO_PULLDOWN;  // ?????
-   gpio_cfg.Pull = GPIO_PULLUP;  // ?????
-gpio_cfg.Int = NOT_INT;
-xc_gpio_init(&gpio_cfg);
 
-    while (1) {
-       
-        uint8_t gpio6_level = xc_gpio_read_pin(GPIO_12);
-  //      printf("gpio6_level=%d\r\n", gpio6_level);
-        if (gpio6_level == 1) {  
-     //       printf("[POWER_ON] Charging detected (GPIO6=HIGH), waiting 200ms for stable...\r\n");
-            
-           
-            uint32_t stable_duration = 0;
-            bool charge_stable = true;
-            
-            // 稳定性检测：持续监测20ms，确保充电信号稳定
-            while (stable_duration < 10) {  // 20ms
-                delay_ms(50);  // 每次延时10ms
-                stable_duration += 1;  // 累计10ms
-                
-                // 每次检测GPIO2状态
-                gpio6_level = xc_gpio_read_pin(GPIO_12);
-//							 printf("gpio6_level=%d\r\n", gpio6_level);
-                if (gpio6_level == 0) {  
-                    // 如果变为低电平，认为信号不稳定
-                    charge_stable = false;
-                    break;
-                }
-            }
-            
-            
-            if (charge_stable) {
- //               printf("[POWER_ON] Charging stable for 200ms, power on by charge\r\n");
+    gpio_cfg.Pin = GPIO_12;
+    gpio_cfg.Mux = GPIO_Mux1;
+    gpio_cfg.Dir = GPIO_DIR_INPUT;
+    gpio_cfg.FunSel = GPIO_Dx;
+    /* 下拉：GPIO12 与 RGB 蓝灯复用，上拉会在 pwm 初始化前误亮蓝灯 */
+    gpio_cfg.Pull = GPIO_PULLDOWN;
+    gpio_cfg.Int = NOT_INT;
+    xc_gpio_init(&gpio_cfg);
 
-                break;  
-            } else {
-                 
-                printf("[POWER_ON] Charging not stable (GPIO_2 went LOW), enter deep sleep\r\n");
-                delay_ms(50);
-                cpu_enter_deepsleep();  
-                
-                continue;
-            }
+    if (xc_gpio_read_pin(GPIO_12) == 0) {
+        return;
+    }
+
+    /* S1/S2 为高：短稳定检测（原约 500ms 会长时间保持输入模式并亮蓝灯） */
+    for (uint8_t i = 0; i < 4; i++) {
+        delay_ms(10);
+        if (xc_gpio_read_pin(GPIO_12) == 0) {
+            printf("[POWER_ON] GPIO12 unstable, deep sleep\r\n");
+            cpu_enter_deepsleep();
+            return;
         }
     }
 }

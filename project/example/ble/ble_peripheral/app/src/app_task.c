@@ -533,7 +533,7 @@ static uint8_t gapc_callback(ke_msg_id_t const msgid, void const *param,
             app_env.slave_conidx    = conidx;
             app_env.slave_connected = true;
             if (!s_lights_only_mode) {
- //               breathing_light_apply_connection_state(true);
+                app_ble_vibe_on_waiting();
             }
         }
         // Check if the received connection index is valid
@@ -561,7 +561,7 @@ static uint8_t gapc_callback(ke_msg_id_t const msgid, void const *param,
             app_env.slave_conidx    = INVALID_DATA;
             app_env.slave_connected = false;
             if (!s_lights_only_mode) {
- //               breathing_light_apply_connection_state(false);
+                app_ble_vibe_on_waiting();
             }
             app_start_advertising();
         }

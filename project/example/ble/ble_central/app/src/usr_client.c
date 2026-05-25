@@ -1,4 +1,5 @@
 #include "usr_client.h"
+#include "app_business.h"
 #include "ble_central_data_handler.h"
 
 uint8_t cli_user_lid     = GATT_INVALID_USER_LID;
@@ -29,9 +30,9 @@ void cli_discover_cmp_cb(uint8_t conidx, uint8_t user_lid, uint16_t dummy,
         LOGI("enable peer Notify CCC hdl=0x%x status=0x%x\r\n",
              cli_ntf_ccc_hdl, status);
     }
-    connect_idle=true;
     if (status != GATT_NO_ERROR) {
-        LOGI_ERR("xc_ble_gatt_cli_write error 0x%x", status);
+        LOGI_ERR("xc_ble_gatt_cli_write CCC error 0x%x", status);
+        app_ble_vibe_on_waiting();
     }
 }
 
@@ -45,10 +46,19 @@ void cli_read_cmp_cb(uint8_t conidx, uint8_t user_lid, uint16_t dummy,
 
 void cli_write_cmp_cb(uint8_t conidx, uint8_t user_lid, uint16_t dummy,
                       uint16_t status)
-{/*
-    LOGI("[%s] conidx = 0x%x, user_lid = 0x%x, dummy = 0x%x, status = 0x%x\r\n",
-         __func__, conidx, user_lid, dummy, status);
-*/}
+{
+    (void)conidx;
+    (void)user_lid;
+    (void)dummy;
+    connect_idle = true;
+    if (status == GATT_NO_ERROR) {
+        LOGI("[%s] peer Notify CCC ok, enter linked mode\r\n", __func__);
+        app_ble_vibe_on_link_ready();
+    } else {
+        LOGI_ERR("[%s] peer Notify CCC fail 0x%x\r\n", __func__, status);
+        app_ble_vibe_on_waiting();
+    }
+}
 
 void cli_svc_cb(uint8_t conidx, uint8_t user_lid, uint16_t dummy, uint16_t hdl,
                 uint8_t disc_info, uint8_t nb_att, const gatt_svc_att_t *p_atts)

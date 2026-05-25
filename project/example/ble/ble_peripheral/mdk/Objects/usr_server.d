@@ -128,4 +128,5 @@
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\modules\nvds\api\nvds.h
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\ip\ble\api\xc_gatt_server_api.h
 .\objects\usr_server.o: ..\..\..\..\..\component\ble\ip\ble\hl\src\gatt\gatt_db.h
+.\objects\usr_server.o: ..\app\src\app_business.h
 .\objects\usr_server.o: ..\app\src\ble_data_handler.h

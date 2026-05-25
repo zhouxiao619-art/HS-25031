@@ -59,10 +59,19 @@ void app_business_task_exec(void);
  */
 void app_ble_connection_update(bool connected);
 
-/** 根据 CMD1 模式值(0/1/2)同步本地马达/RGB 及单击档位索引 */
+/** 根据 CMD1 模式值(0/1/2/3)同步本地马达/RGB 及单击档位索引 */
 void app_vibe_sync_from_ble_mode(uint8_t mode);
 
 /** 待机标志：切模式时赋值，待机关机任务只读此变量 */
 extern volatile bool g_app_standby_mode;
+
+/** 为 true 时允许短按切换震动档位 */
+extern volatile bool g_app_vibe_key_enabled;
+
+/** 未连接/连接中：白灯闪烁，禁止短按切档 */
+void app_ble_vibe_on_waiting(void);
+
+/** 链路就绪：自动进入 CMD1 模式1，允许短按切档 */
+void app_ble_vibe_on_link_ready(void);
 
 #endif /* _APP_BUSINESS_H_ */

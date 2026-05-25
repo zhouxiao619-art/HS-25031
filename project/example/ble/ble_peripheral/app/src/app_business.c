@@ -68,8 +68,9 @@ typedef struct {
     rgb_effect_t rgb;
 } vibe_profile_t;
 
-/* 单击轮询 3 档：1s震+蓝 -> 0.5s震+粉 -> 待机白常亮（与主机一致） */
+/* 单击轮询 4 档：常震+白 -> 1s震+蓝 -> 0.5s震+粉 -> 待机白常亮（与主机一致） */
 static const vibe_profile_t s_vibe_click_cycle[] = {
+    { MOTOR_MODE_CONTINUOUS,  RGB_EFFECT_WHITE_SOLID },
     { MOTOR_MODE_ALT_1S,      RGB_EFFECT_MOTOR_SYNC_BLUE },
     { MOTOR_MODE_ALT_500MS,   RGB_EFFECT_MOTOR_SYNC_PINK },
     { MOTOR_MODE_STANDBY,     RGB_EFFECT_WHITE_SOLID },
@@ -77,33 +78,54 @@ static const vibe_profile_t s_vibe_click_cycle[] = {
 #define VIBE_CLICK_CYCLE_CNT  (sizeof(s_vibe_click_cycle) / sizeof(s_vibe_click_cycle[0]))
 static uint8_t s_vibe_click_idx;
 
+static void app_apply_vibe_profile_local(const vibe_profile_t *profile);
+
 static uint8_t motor_mode_to_ble_cmd1(motor_mode_t mode)
 {
     switch (mode) {
+    case MOTOR_MODE_CONTINUOUS:
+        return 0;
     case MOTOR_MODE_ALT_1S:
         return 1;
     case MOTOR_MODE_ALT_500MS:
         return 2;
     case MOTOR_MODE_STANDBY:
     default:
-        return 0;
+        return 3;
     }
 }
 
 static int8_t ble_cmd1_to_cycle_idx(uint8_t mode)
 {
-    switch (mode) {
-    case 1:
-        return 0;
-    case 2:
-        return 1;
-    case 0:
-    default:
-        return 2;
+    if (mode <= 3) {
+        return (int8_t)mode;
     }
+    return -1;
 }
 
 volatile bool g_app_standby_mode = false;
+volatile bool g_app_vibe_key_enabled = false;
+
+void app_ble_vibe_on_waiting(void)
+{
+    if (s_lights_only_mode) {
+        return;
+    }
+    g_app_vibe_key_enabled = false;
+    g_app_standby_mode = false;
+    motor_set_mode(MOTOR_MODE_STANDBY);
+    rgb_led_set_effect(RGB_EFFECT_WHITE_BLINK);
+}
+
+void app_ble_vibe_on_link_ready(void)
+{
+    if (s_lights_only_mode) {
+        return;
+    }
+    /* Notify 已开，仍白灯闪烁，等主机下发 CMD1 后再切模式（与主机同步） */
+    g_app_vibe_key_enabled = false;
+    printf("[VIBE] BLE notify ready, wait host CMD1\r\n");
+}
 
 static uint32_t s_standby_shutdown_remain_ms = STANDBY_SHUTDOWN_TIMEOUT_MS;
 
@@ -162,6 +184,7 @@ void app_vibe_sync_from_ble_mode(uint8_t mode)
     motor_set_mode_force(s_vibe_click_cycle[idx].motor);
     rgb_led_set_effect(s_vibe_click_cycle[idx].rgb);
     g_app_standby_mode = !s_lights_only_mode && (motor_get_mode() == MOTOR_MODE_STANDBY);
+    g_app_vibe_key_enabled = true;
     printf("[VIBE] sync from host CMD1=%d -> motor=%d rgb=%d\r\n", mode,
            (int)s_vibe_click_cycle[idx].motor, (int)s_vibe_click_cycle[idx].rgb);
 }
@@ -175,6 +198,9 @@ static void key_int_process(void)
 void callback(KeyIntEventType_t event)
 {
     if (event == KEY_INT_EVENT_FIRST_CLICK) {
+        if (!g_app_vibe_key_enabled) {
+            return;
+        }
         const vibe_profile_t *profile = &s_vibe_click_cycle[s_vibe_click_idx];
         s_vibe_click_idx = (uint8_t)((s_vibe_click_idx + 1) % VIBE_CLICK_CYCLE_CNT);
         app_apply_vibe_profile_local(profile);
@@ -372,20 +398,9 @@ static const uint16_t task_size = sizeof(g_business_tasks) / sizeof(scheduler_ta
 int app_business_init(void)
 {
     int ret = 0;
-	     GPIO_InitCfg_t gpio_cfg = {0};
-    gpio_cfg.Pin = GPIO_12;
-//-    gpio_cfg.Mux = GPIO_Mux0;  
-		gpio_cfg.Mux = GPIO_Mux1;  // mux=1?GPIO12???swck
-    gpio_cfg.Dir = GPIO_DIR_INPUT;
-    gpio_cfg.FunSel = GPIO_Dx;
-//-    gpio_cfg.Pull = GPIO_PULLDOWN;  // ?????
-		gpio_cfg.Pull = GPIO_PULLUP;  // ?????
-    gpio_cfg.Int = NOT_INT;
-    
-    xc_gpio_init(&gpio_cfg);
-			 power_on_check_s1s2();
-	    //电量测试初始化
-	battery_adc_init();
+    /* GPIO12 与 RGB 蓝灯(PWM2) 共用：上电检测在 power_on_check_s1s2 内短暂配输入，检测后由 rgb_led_init 切回 PWM */
+    power_on_check_s1s2();
+    battery_adc_init();
     
     // 统一在初始化阶段读取一次NVDS状态（后续仅使用全局变量）
     ble_data_handler_init_nvds_state();
@@ -409,8 +424,9 @@ int app_business_init(void)
 
     motor_init();
     rgb_led_init();
+    rgb_led_set_effect(RGB_EFFECT_OFF);
     s_vibe_click_idx = 0;
-    app_apply_vibe_profile_local(&s_vibe_click_cycle[2]);
+    app_ble_vibe_on_waiting();
 
  // 初始化任务调度器
  ret = scheduler_init(g_business_tasks, task_size);

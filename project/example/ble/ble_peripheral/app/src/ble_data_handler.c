@@ -36,7 +36,7 @@ extern uint8_t g_battery_level;  // 全局电池电量百分比
 
 static uint8_t g_last_reported_battery_level = 0xFF;  // 上次上报的电量值（0xFF表示未上报过）
 
-static uint8_t g_current_mode = BLE_MODE_OFF;
+static uint8_t g_current_mode = BLE_MODE_STANDBY;
 
 #define BLE_MAC_PAIRED_NVDS_TAG 0xA2
 #define BLE_MAC_PAIRED_FLAG_LEN 1
@@ -128,7 +128,7 @@ void ble_handle_downlink_cmd(const uint8_t *data, uint8_t len)
 
     // 根据指令类型处理
     switch (cmd_type) {
-    case BLE_CMD_MODE: { // 指令1：模式设置 [4]=0/1/2
+    case BLE_CMD_MODE: { // 指令1：模式设置 [4]=0/1/2/3
         if (data[1] != BLE_CMD_DOWNLINK) {
             break;
         }
@@ -243,7 +243,7 @@ static int ble_pack_mode_frame(uint8_t *packet, uint8_t dir, uint8_t mode)
 
 static void ble_apply_mode(uint8_t mode)
 {
-    if (mode > BLE_MODE_ON) {
+    if (mode > BLE_MODE_MAX) {
         printf("[BLE_PROTOCOL] CMD1 invalid mode=%d\r\n", mode);
         return;
     }
@@ -260,7 +260,7 @@ int ble_mode_report_uplink(uint8_t mode)
 {
     uint8_t packet[BLE_CMD_PACKET_SIZE];
 
-    if (mode > BLE_MODE_ON) {
+    if (mode > BLE_MODE_MAX) {
         printf("[BLE_PROTOCOL] CMD1 uplink invalid mode=%d\r\n", mode);
         return -1;
     }

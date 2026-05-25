@@ -173,6 +173,7 @@ static bool app_try_connect_to_addr(uint8_t addr_type, const uint8_t *addr)
          addr[3], addr[4], addr[5]);
 
     connect_idle = false;
+    app_ble_vibe_on_waiting();
     app_start_init(addr_type, (uint8_t *)addr);
     return true;
 }
@@ -192,6 +193,7 @@ static bool app_try_connect_by_name(uint8_t addr_type, const uint8_t *addr,
          addr[3], addr[4], addr[5]);
 
     connect_idle = false;
+    app_ble_vibe_on_waiting();
     app_start_init(addr_type, (uint8_t *)addr);
     return true;
 }
@@ -1000,7 +1002,7 @@ static uint8_t gapc_callback(ke_msg_id_t const msgid, void const *param,
             usr_cli_feat_enable(conidx);
         }
 
-        // BLE 连接建立后：暂停周期设备信息上报（收到数据后再即时上报）
+        app_ble_vibe_on_waiting();
         app_ble_connection_update(true);
     } break;
     case GAPC_DISCONNECT_IND: {
